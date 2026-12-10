@@ -154,13 +154,12 @@ Plochu odvozenou z podílu na společných částech (např. 551/364173 → 5,51
 ## Použití kalkulátoru
 
 Kostru srovnávací metody připravit z průzkumu trhu:
-`python3 scripts/vypocet.py --kostra "<složka>/pruzkum-trhu.json" > vstup.json`.
+`python3 scripts/vypocet.py --kostra "<složka>/pruzkum-trhu.json" --output vstup.json`.
 Kostra převezme zařazené prodeje se stejným typem plochy a ke každému přidá jedinou výchozí
 korekci rozdílu plochy (označenou jako odhad). Doplnit korekce stavu, podlaží, příslušenství
 atd. podle důkazů a výchozí korekci plochy upravit, pokud ji místní data nepodporují.
 
-Spustit `python3 scripts/vypocet.py vstup.json --output vypocet.json` z adresáře skillu;
-bez vstupní cesty lze poslat JSON na stdin. Poslat jen metody s vyplněnými vstupy.
+Spustit `python3 scripts/vypocet.py vstup.json --output vypocet.json` z adresáře skillu. Poslat jen metody s vyplněnými vstupy.
 Skript ověřuje aritmetiku, ne tržní pravdivost, fotky nebo vhodnost předpokladů.
 Všechny peníze zadat v Kč, sazby desetinně; náklady včetně nul vyplnit explicitně.
 Původ/jistotu vstupů uvést i v reportu. Pro každou alternativu použít oddělený běh.

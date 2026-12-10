@@ -67,7 +67,7 @@ podle [formátu](references/format.md). Vzor je v [assets/priklad.json](assets/p
 Mediány, rozpětí a duplicity **nepočítej z hlavy**. Spusť:
 
 ```bash
-python3 <cesta ke skillu>/scripts/souhrn.py "<složka nemovitosti>/pruzkum-trhu.json"
+python3 <cesta ke skillu>/scripts/souhrn.py "<složka nemovitosti>/pruzkum-trhu.json" --vystup "<složka nemovitosti>/pruzkum-trhu.md"
 ```
 
 Skript zvlášť spočítá prodej a pronájem a zvlášť nabídky a doložené prodeje, vyřadí jisté
@@ -76,7 +76,7 @@ vysoká hodnota jsou kvartily a medián ceny za m²; pod 4 srovnání minimum, m
 Když skript ohlásí možnou duplicitu nebo převažující projekt, rozhodni podle fotek a půdorysu,
 oprav JSON a spusť ho znovu.
 
-Výstup skriptu ulož jako `pruzkum-trhu.md` vedle JSON.
+Volba `--vystup` uloží souhrn jako `pruzkum-trhu.md` vedle JSON.
 
 ## 5. Předej výsledek
 

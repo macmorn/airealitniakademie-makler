@@ -1,39 +1,32 @@
 # Airealitniakademie Makléř: instalace, práce a testování
 
 Plugin pro Claude, který pomáhá českému realitnímu makléři od průzkumu trhu po inzerát.
-Mluví česky, vyká a řídí se českými pravidly a portály.
+Mluví česky, vyká a řídí se českými pravidly a portály. (English version: [GUIDE.md](GUIDE.md).)
 
 ## 1. Instalace
 
-### Claude Code (doporučeno)
+Plugin se instaluje v **aplikaci Claude Code** (desktop; Windows, macOS i Linux).
 
-V Claude Code napište:
-
-```
-/plugin marketplace add macmorn/airealitniakademie-makler
-/plugin install airealitniakademie-makler@airealitniakademie
-```
-
-Pak Claude Code restartujte. Aktualizace později: `/plugin marketplace update airealitniakademie`.
-
-Pro PDF a tabulky doinstalujte v terminálu (jednou):
-
-```bash
-pip install openpyxl weasyprint playwright
-playwright install chromium
-```
-
-Bez nich plugin funguje, jen místo PDF dodá HTML.
-
-### Aplikace Claude a Cowork
-
-1. Stáhněte soubor `airealitniakademie-makler.zip` (pošle vám ho Anton, nebo ho vytvořte
-   z repozitáře: `git archive --format=zip -o airealitniakademie-makler.zip HEAD`).
-2. V aplikaci Claude zvolte **Customize → Plugins → Add → Upload plugin** a nahrajte ZIP.
-3. Pro práci se soubory připojte složku, ve které má plugin vést nemovitosti
+1. Otevřete Claude Code a jako pracovní složku zvolte složku, kde chcete mít nemovitosti
    (třeba `Dokumenty/Reality`).
+2. Napište tyto dva příkazy:
 
-Bez připojené složky plugin funguje v konverzaci, ale nezakládá složky; výsledky dá ke stažení.
+   ```
+   /plugin marketplace add macmorn/airealitniakademie-makler
+   /plugin install airealitniakademie-makler@airealitniakademie
+   ```
+
+3. Restartujte Claude Code (nebo otevřete novou konverzaci).
+4. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (Python a
+   knihovny pro PDF a tabulky), **jednou se zeptá**, zda chybějící doinstalovat, a výsledek
+   si zapamatuje. Když Python chybí, nabídne jeho instalaci. Bez knihoven plugin funguje,
+   jen místo PDF dodá HTML.
+
+Aktualizace na novou verzi: `/plugin marketplace update airealitniakademie`.
+
+*Náhradní cesta:* tam, kde příkazy `/plugin` nejsou (aplikace Claude, Cowork), lze nahrát
+ZIP pluginu přes **Customize → Plugins → Add → Upload plugin**. Instalace knihoven tam
+nemusí být možná; plugin pak řekne, co nebude umět.
 
 ## 2. Jak se s pluginem pracuje
 
@@ -61,7 +54,7 @@ Po každém kroku si poznamenejte, co bylo dobře a co ne (viz bod 4).
 
 | # | Napište Claudovi | Co by se mělo stát |
 |---|---|---|
-| 1 | „Začít“ | Krátké české menu; nabídne založit první nemovitost |
+| 1 | „Začít“ | První nastavení (jedna otázka na instalaci knihoven), pak krátké české menu; nabídne založit první nemovitost |
 | 2 | „Nový prodej, byt 2+kk, Slezská 20, Praha 2, klient Dvořák“ | Založí složku `Nemovitosti/Dvořák – Slezská 20/` bez dalších otázek a řekne, kde je |
 | 3 | „Udělej průzkum trhu“ | Zeptá se jen na chybějící (plocha s typem, stav, vlastnictví); najde 5–8 srovnání na Sreality s odkazy, medián Kč/m², rozpětí a co nešlo ověřit; uloží `pruzkum-trhu.json` a `.md` |
 | 4 | „Kolik to stojí?“ | Nebude se ptát znovu na byt; korekce srovnání v Kč, hodnotu a zvlášť doporučenou nabídkovou cenu; „není znalecký posudek“; uloží `oceneni.md` |

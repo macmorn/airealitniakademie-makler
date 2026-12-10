@@ -95,7 +95,8 @@ Až po výslovném schválení.
 4. Značku kanceláře nastav v `:root` CSS a v `.brand-logo-text`; bez značky nech neutrální.
 5. Sestav: `python3 <cesta ke skillu>/scripts/build_pdf.py nabidka/oceneni.html nabidka/oceneni.pdf`
    (potřebuje Playwright s Chromiem; když chybí a nejde doinstalovat, předej HTML a řekni to).
-6. Převeď stránky na obrázky (`pdftoppm -png -r 70 …`) a **podívej se na ně**: přetečený text,
+6. Podívej se na výsledek: převeď stránky na obrázky (`pdftoppm -png -r 70 …`, je-li k dispozici)
+   nebo PDF otevři nástrojem pro čtení a **prohlédni ho**: přetečený text,
    useknuté tabulky, rozbitá diakritika. Stránka má pevnou výšku 297 mm; když se obsah nevejde,
    zkrať text.
 7. Předej PDF i podklad; podklad je verze, ze které se příště edituje.

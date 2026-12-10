@@ -86,3 +86,20 @@ class TestNemovitosti(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDiakritika(unittest.TestCase):
+    def test_nfd_slozka_se_neduplikuje(self):
+        import unicodedata
+
+        with tempfile.TemporaryDirectory() as tmp:
+            koren = Path(tmp) / "Nemovitosti"
+            nazev = unicodedata.normalize("NFD", "Novák – Vinohradská 12")
+            (koren / nazev).mkdir(parents=True)
+            _, nova = n.zalozit(koren, "Vinohradská 12", "Novák", "prodej")
+            self.assertFalse(nova)
+            rejstrik = json.loads((koren / n.REJSTRIK).read_text(encoding="utf-8"))
+            self.assertEqual(len(rejstrik["nemovitosti"]), 1)
+
+    def test_tecka_na_konci_se_odstrani(self):
+        self.assertEqual(n.nazev_slozky("Hlavní 5.", "Malý"), "Malý – Hlavní 5")

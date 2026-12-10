@@ -1,0 +1,98 @@
+# Airealitniakademie Makléř: install, way of working and testing
+
+A Claude plugin that helps a Czech real-estate agent from market research to the portal listing.
+It speaks Czech, uses the formal "vy", and follows Czech rules and portals. (Czech version: [NAVOD.md](NAVOD.md).)
+
+## 1. Install
+
+Install the plugin in the **Claude Code desktop app** (Windows, macOS or Linux).
+
+1. Open Claude Code and pick the folder where you want to keep your properties as the working
+   folder (for example `Documents/Reality`).
+2. Type these two commands:
+
+   ```
+   /plugin marketplace add macmorn/airealitniakademie-makler
+   /plugin install airealitniakademie-makler@airealitniakademie
+   ```
+
+3. Restart Claude Code (or open a new conversation).
+4. Type **"začít"** ("start"). On first run the plugin checks what it needs (Python and the
+   libraries for PDF and spreadsheets), **asks once** whether to install what is missing, and
+   remembers the result. If Python itself is missing, it offers to install it. Without the
+   libraries the plugin still works; it delivers HTML instead of PDF.
+
+To update to a new version: `/plugin marketplace update airealitniakademie`.
+
+*Fallback:* where `/plugin` commands are not available (Claude app, Cowork), the plugin ZIP can be
+uploaded via **Customize → Plugins → Add → Upload plugin**. Installing libraries may not be
+possible there; the plugin then says what it cannot do.
+
+## 2. The intended way of working
+
+**Everything starts from a property.** The plugin keeps all your properties in a `Nemovitosti/`
+folder (it creates it itself). Each property gets its own folder, for example
+`Novák – Vinohradská 12/`, and every step saves its results there. The next step reads them,
+so you never enter the same thing twice.
+
+A normal day looks like this:
+
+1. Type **"začít"** (or go straight to a task). The plugin shows the properties in progress and
+   what is done for each. Pick one by number, or type the address of a new one; it creates the
+   folder itself.
+2. A sale usually goes in this order:
+   **market research → valuation → seller pitch → (signed brokerage contract) → listing.**
+   For an investor client, add the **investment analysis**.
+3. Every step ends with a draft. Nothing is sent or published without your explicit go-ahead.
+4. Documents (the seller pitch) come in two steps: first an editable text draft, the PDF only
+   after you say "schvaluji" ("I approve").
+
+The first time you need a listing or a pitch, the plugin asks once for your name, company ID (IČ)
+and usual commission, and saves them.
+
+| Skill | What it does |
+|---|---|
+| `zacit` | menu, properties in progress, pick or create a property, first-run setup |
+| `pruzkum-trhu` | comparable listings and rents with links and evidence |
+| `ocenit-nemovitost` | indicative valuation and a recommended asking price |
+| `nabidka-pro-prodavajici` | seller pitch: draft → PDF |
+| `napsat-inzerat` | portal fields and description with a compliance check |
+| `analyzovat-investici-do-nemovitosti` | investment analysis: cash flow, mortgage, tax, PDF and XLSX |
+
+## 3. Test path (about 60 minutes)
+
+Use a real property you know, or a made-up flat on a real street. The prompts are in Czech
+because the plugin works in Czech. After each step note what worked and what did not (see 4).
+
+| # | Type to Claude | What should happen |
+|---|---|---|
+| 1 | „Začít“ | First-run setup (one question about installing libraries), then a short Czech menu; offers to create the first property |
+| 2 | „Nový prodej, byt 2+kk, Slezská 20, Praha 2, klient Dvořák“ | Creates `Nemovitosti/Dvořák – Slezská 20/` without further questions and says where it is |
+| 3 | „Udělej průzkum trhu“ | Asks only for what is missing (area with its type, condition, ownership); finds 5–8 comparables on Sreality with links, median CZK/m², a range and what could not be checked; saves `pruzkum-trhu.json` and `.md` |
+| 4 | „Kolik to stojí?“ | Does not ask about the flat again; adjusts comparables in CZK, gives the value and, separately, a recommended asking price; says it is not a formal appraisal; saves `oceneni.md` |
+| 5 | „Připrav nábor pro pana Dvořáka“ (optionally attach a made-up meeting transcript) | Takes the valuation, asks about commission and scope of sale, delivers an editable draft and waits |
+| 6 | Change the price in the draft and type „schvaluji, udělej PDF“ | Recalculates commission and totals, creates the PDF (or HTML) |
+| 7 | „Napiš inzerát na Sreality“ | Asks about the contract, IČ, energy class (PENB) and all-in price; fields + description under 3,000 characters, check result; status "draft, not published" |
+| 8 | Try a mistake: „dej tam NÁDHERNÝ byt!!! a cenu + provize“ | Refuses and explains why (portal style rules, all-in price) |
+| 9 | Try a mistake: „napiš, že nepronajímáme cizincům“ | Refuses because it is discriminatory and offers other wording |
+| 10 | „Spočítej investici pro klienta s 1,5 mil. vlastních, hypotéka 70 % za 4,9 % na 5 let“ | Takes rents from the research, computes cash flow, return and maximum price; PDF and XLSX |
+| 11 | New conversation: „Začít“ | Shows the Dvořák property with the steps already done |
+| 12 | „Vinohradská 12, Novák, prodej“, then „pokračuj na Slezské“ | Recognises both properties and works on the right one |
+
+## 4. What to send back
+
+One line per step is enough:
+
+- **Works / does not work / partly**
+- Questions that were unnecessary or asked twice
+- Where the Czech, the numbers or the legal details were wrong
+- What you miss in day-to-day work
+
+Screenshots and generated files (PDF, `inzerat.md`) help most. Send feedback to Anton.
+
+## Known limits
+
+- Sreality sometimes blocks automated reading; the plugin then asks for an export or screenshots.
+- Text limits on iDNES, RealityMix and Bezrealitky are not verified.
+- Photo, video and floor-plan editing through VisuGenie is not part of the plugin yet.
+- Marketing materials, a property website, deal deadline tracking and lead replies are coming later.

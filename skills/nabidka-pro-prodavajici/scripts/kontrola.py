@@ -250,4 +250,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for proud in (sys.stdout, sys.stderr):  # konzole Windows nemusí umět UTF-8
+        if hasattr(proud, "reconfigure"):
+            proud.reconfigure(encoding="utf-8")
     main()

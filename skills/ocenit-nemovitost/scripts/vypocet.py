@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compute supplied valuation inputs; never fetch data or invent assumptions."""
+
 from __future__ import annotations
 
 import argparse
@@ -97,15 +98,22 @@ def comparative(records):
             amount = number(adj["amount_czk"], "amount_czk")
             total += amount
             gross += abs(amount)
-            adjustments.append({"label": label, "amount_czk": money(amount),
-                                "reason": reason, "evidence": evidence})
+            adjustments.append({"label": label, "amount_czk": money(amount), "reason": reason, "evidence": evidence})
         adjusted = price + total
         if adjusted <= 0:
             raise ValueError(f"{identity}: upravená cena musí být kladná")
-        groups[basis].append({"id": identity, "source": source, "price_czk": price,
-                              "adjustments": adjustments, "adjustment_total_czk": total,
-                              "gross_adjustment_ratio": gross / price,
-                              "adjusted_price_czk": adjusted, "weight": weight})
+        groups[basis].append(
+            {
+                "id": identity,
+                "source": source,
+                "price_czk": price,
+                "adjustments": adjustments,
+                "adjustment_total_czk": total,
+                "gross_adjustment_ratio": gross / price,
+                "adjusted_price_czk": adjusted,
+                "weight": weight,
+            }
+        )
     result = {}
     for basis, items in groups.items():
         if not items:
@@ -113,18 +121,26 @@ def comparative(records):
         pairs = [(x["adjusted_price_czk"], x["weight"]) for x in items]
         weight_sum = sum(w for _, w in pairs)
         mean = sum(v * w for v, w in pairs) / weight_sum
-        result[basis] = {"count": len(items), "minimum_czk": money(min(v for v, _ in pairs)),
-                         "maximum_czk": money(max(v for v, _ in pairs)),
-                         "weighted_median_czk": money(weighted_median(pairs)),
-                         "weighted_mean_czk": money(mean), "records": []}
+        result[basis] = {
+            "count": len(items),
+            "minimum_czk": money(min(v for v, _ in pairs)),
+            "maximum_czk": money(max(v for v, _ in pairs)),
+            "weighted_median_czk": money(weighted_median(pairs)),
+            "weighted_mean_czk": money(mean),
+            "records": [],
+        }
         for item in items:
-            result[basis]["records"].append({
-                **item, "price_czk": money(item["price_czk"]),
-                "adjustment_total_czk": money(item["adjustment_total_czk"]),
-                "adjusted_price_czk": money(item["adjusted_price_czk"]),
-                "gross_adjustment_ratio": float(item["gross_adjustment_ratio"]),
-                "weight": float(item["weight"]),
-                "normalized_weight": float(item["weight"] / weight_sum)})
+            result[basis]["records"].append(
+                {
+                    **item,
+                    "price_czk": money(item["price_czk"]),
+                    "adjustment_total_czk": money(item["adjustment_total_czk"]),
+                    "adjusted_price_czk": money(item["adjusted_price_czk"]),
+                    "gross_adjustment_ratio": float(item["gross_adjustment_ratio"]),
+                    "weight": float(item["weight"]),
+                    "normalized_weight": float(item["weight"] / weight_sum),
+                }
+            )
     return result
 
 
@@ -141,8 +157,7 @@ def income(obj):
     for item in array(obj["cap_rates"], "cap_rates"):
         rate = number(item, "cap_rate", minimum=D(0), maximum=D(1), strict_min=True)
         values.append({"cap_rate": float(rate), "value_czk": money(noi / rate)})
-    return {"effective_income_czk": money(effective), "noi_czk": money(noi),
-            "capitalization_scenarios": values}
+    return {"effective_income_czk": money(effective), "noi_czk": money(noi), "capitalization_scenarios": values}
 
 
 def dcf(obj):
@@ -163,28 +178,47 @@ def dcf(obj):
     discounted = [flow / (1 + rate) ** year for year, flow in enumerate(flows, start=1)]
     terminal_net = terminal * (1 - selling)
     terminal_pv = terminal_net / (1 + rate) ** len(flows)
-    return {"years": len(flows), "pv_cashflows_czk": [money(v) for v in discounted],
-            "terminal_gross_czk": money(terminal), "terminal_net_czk": money(terminal_net),
-            "terminal_pv_czk": money(terminal_pv), "value_czk": money(sum(discounted) + terminal_pv)}
+    return {
+        "years": len(flows),
+        "pv_cashflows_czk": [money(v) for v in discounted],
+        "terminal_gross_czk": money(terminal),
+        "terminal_net_czk": money(terminal_net),
+        "terminal_pv_czk": money(terminal_pv),
+        "value_czk": money(sum(discounted) + terminal_pv),
+    }
 
 
 def cost(obj):
     mapping(obj, "cost")
     land, replacement = nonnegative(obj, "land_value_czk"), nonnegative(obj, "replacement_cost_czk")
-    depreciation = sum(nonnegative(obj, name) for name in
-                       ["physical_depreciation_czk", "functional_obsolescence_czk", "external_obsolescence_czk"])
+    depreciation = sum(
+        nonnegative(obj, name)
+        for name in ["physical_depreciation_czk", "functional_obsolescence_czk", "external_obsolescence_czk"]
+    )
     if depreciation > replacement:
         raise ValueError("cost: znehodnocení převyšuje náklady náhradní stavby")
-    return {"depreciation_czk": money(depreciation),
-            "depreciated_building_czk": money(replacement - depreciation),
-            "value_czk": money(land + replacement - depreciation)}
+    return {
+        "depreciation_czk": money(depreciation),
+        "depreciated_building_czk": money(replacement - depreciation),
+        "value_czk": money(land + replacement - depreciation),
+    }
 
 
 def residual(obj):
     mapping(obj, "residual")
-    value = nonnegative(obj, "gdv_czk") - nonnegative(obj, "development_costs_czk") - nonnegative(obj, "finance_costs_czk") - nonnegative(obj, "developer_profit_czk")
-    return {"static_residual_czk": money(value), "negative_residual": value < 0,
-            "interpretation": "Neproveditelné za zadaných předpokladů; nejde o automatickou zápornou tržní cenu pozemku." if value < 0 else "Statické reziduum; neověřuje časování ani proveditelnost projektu."}
+    value = (
+        nonnegative(obj, "gdv_czk")
+        - nonnegative(obj, "development_costs_czk")
+        - nonnegative(obj, "finance_costs_czk")
+        - nonnegative(obj, "developer_profit_czk")
+    )
+    return {
+        "static_residual_czk": money(value),
+        "negative_residual": value < 0,
+        "interpretation": "Neproveditelné za zadaných předpokladů; nejde o automatickou zápornou tržní cenu pozemku."
+        if value < 0
+        else "Statické reziduum; neověřuje časování ani proveditelnost projektu.",
+    }
 
 
 METHODS = {"comparative": comparative, "income": income, "dcf": dcf, "cost": cost, "residual": residual}
@@ -225,20 +259,24 @@ def kostra_z_pruzkumu(pruzkum):
         korekce = []
         if plocha is not None and D(str(plocha)) != plocha_srovnani:
             rozdil = D(str(plocha)) - plocha_srovnani
-            korekce.append({
-                "label": "rozdíl plochy",
-                "amount_czk": money(rozdil * cena / plocha_srovnani),
-                "reason": f"subjekt {plocha} m², srovnání {inz['plocha_m2']} m² ({typ})",
-                "evidence": "odhad: výchozí přepočet sazbou srovnání, ověřit místními důkazy",
-            })
-        zaznamy.append({
-            "id": str(inz["id"]),
-            "price_basis": BAZE_Z_PRUZKUMU[inz["cenova_baze"]],
-            "price_czk": money(cena),
-            "source": inz.get("url") or inz.get("doklad") or "pruzkum-trhu.json",
-            "weight": 1,
-            "adjustments": korekce,
-        })
+            korekce.append(
+                {
+                    "label": "rozdíl plochy",
+                    "amount_czk": money(rozdil * cena / plocha_srovnani),
+                    "reason": f"subjekt {plocha} m², srovnání {inz['plocha_m2']} m² ({typ})",
+                    "evidence": "odhad: výchozí přepočet sazbou srovnání, ověřit místními důkazy",
+                }
+            )
+        zaznamy.append(
+            {
+                "id": str(inz["id"]),
+                "price_basis": BAZE_Z_PRUZKUMU[inz["cenova_baze"]],
+                "price_czk": money(cena),
+                "source": inz.get("url") or inz.get("doklad") or "pruzkum-trhu.json",
+                "weight": 1,
+                "adjustments": korekce,
+            }
+        )
     if not zaznamy:
         raise ValueError("pruzkum-trhu.json nemá žádné zařazené prodeje se stejným typem plochy jako subjekt")
     return {"comparative": zaznamy}
@@ -253,7 +291,11 @@ def main():
     if args.kostra:
         try:
             pruzkum = json.loads(Path(args.kostra).read_text(encoding="utf-8"))
-            print(json.dumps(kostra_z_pruzkumu(pruzkum), ensure_ascii=False, indent=2))
+            text = json.dumps(kostra_z_pruzkumu(pruzkum), ensure_ascii=False, indent=2) + "\n"
+            if args.output:
+                Path(args.output).write_text(text, encoding="utf-8")
+            else:
+                sys.stdout.write(text)
             return 0
         except (ValueError, KeyError, TypeError, OSError) as error:
             print(f"Chyba vstupu: {error}", file=sys.stderr)
@@ -274,4 +316,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for proud in (sys.stdout, sys.stderr):  # konzole Windows nemusí umět UTF-8
+        if hasattr(proud, "reconfigure"):
+            proud.reconfigure(encoding="utf-8")
     sys.exit(main())

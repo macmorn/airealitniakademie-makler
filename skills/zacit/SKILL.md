@@ -11,6 +11,27 @@ na konkrétní zakázce. Žádné dlouhé vysvětlování, žádný dotazník.
 Přečti [pravidla](../../references/pravidla.md), [styl](../../references/styl.md)
 a [složku nemovitosti](../../references/slozka.md).
 
+## 0. První nastavení (jednou)
+
+Když v pracovním kořeni chybí `.priprava.json`, proveď první nastavení. Python najdi podle
+[pravidel](../../references/pravidla.md#spouštění-skriptů) a spusť:
+
+```bash
+python3 <cesta ke skillu>/scripts/priprava.py --koren "<kořen>" zkontrolovat
+```
+
+- Když nic nechybí, skript výsledek uloží a pokračuješ bez otázek.
+- Když něco chybí, **zeptej se jednou**: „Pro PDF a tabulky chybí knihovny (…). Mám je
+  nainstalovat? Bez nich dostanete HTML místo PDF.“ Po souhlasu spusť
+  `… priprava.py --koren "<kořen>" instalovat`; při odmítnutí spusť `… odmitnout`
+  (zapíše omezení) a dál se neptej.
+- Když instalace selže (bez sítě, uzavřené prostředí aplikace nebo Cowork), skript zapíše
+  `omezeni`. Řekni je jednou větou a pokračuj; dovednosti pak dodají HTML místo PDF.
+- Když Python vůbec není, postupuj podle pravidel (nabídni instalaci jednou) a pokračuj
+  v práci bez skriptů.
+
+Nastavení se opakuje jen na požádání („zkontroluj instalaci“).
+
 ## 1. Najdi pracovní kořen a ukaž nemovitosti
 
 Kořen najdi podle [složky nemovitosti](../../references/slozka.md#pracovní-kořen-a-rejstřík)

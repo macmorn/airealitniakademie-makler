@@ -28,7 +28,8 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 
 ## Instalace
 
-Podrobný návod k instalaci, práci a testování je v [NAVOD.md](NAVOD.md). V Claude Code:
+Podrobný návod k instalaci, práci a testování je v [NAVOD.md](NAVOD.md) (anglicky [GUIDE.md](GUIDE.md)).
+V aplikaci Claude Code:
 
 ```
 /plugin marketplace add macmorn/airealitniakademie-makler
@@ -50,7 +51,8 @@ done
 python3 skills/analyzovat-investici-do-nemovitosti/scripts/test_kontrolni.py
 ```
 
-Skripty rejstříku, průzkumu, ocenění a inzerátu potřebují jen Python 3.10+. Investiční analýza potřebuje
+Skripty běží na Windows, macOS i Linuxu a nepotřebují bash. Rejstřík, průzkum, ocenění a inzerát
+potřebují jen Python 3.10+; první nastavení (`zacit`, `scripts/priprava.py`) doinstaluje zbytek. Investiční analýza potřebuje
 `openpyxl` (XLSX) a `weasyprint` (PDF), náborová nabídka Playwright s Chromiem (PDF).
 
 ## Další vlny

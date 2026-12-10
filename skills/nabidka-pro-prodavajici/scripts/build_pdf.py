@@ -39,6 +39,9 @@ def build(html_path: str, pdf_path: str) -> None:
 
 
 if __name__ == "__main__":
+    for proud in (sys.stdout, sys.stderr):  # konzole Windows nemusí umět UTF-8
+        if hasattr(proud, "reconfigure"):
+            proud.reconfigure(encoding="utf-8")
     if len(sys.argv) != 3:
         sys.exit("Použití: build_pdf.py <vstup.html> <vystup.pdf>")
     build(sys.argv[1], sys.argv[2])
