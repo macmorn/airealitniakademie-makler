@@ -8,6 +8,10 @@ description: Investiční analýza nemovitosti v ČR ve dvou krocích – nejdř
 Než začneš, přečti [pravidla](../../references/pravidla.md), [styl](../../references/styl.md)
 a [složku nemovitosti](../../references/slozka.md). Výstupy ukládej do `investice/` ve složce nemovitosti.
 
+**Nejdřív urči nemovitost** podle kroku [Která nemovitost](../../references/slozka.md#která-nemovitost-stejně-ve-všech-dovednostech):
+najdi ji, nech makléře vybrat ze seznamu, nebo ji založ z adresy skriptem
+`../zacit/scripts/nemovitosti.py`. Teprve pak čti a ptej se.
+
 Skill pracuje ve dvou krocích:
 
 - **Krok A – karta nemovitosti** (jednou na nemovitost): všechno, co platí bez ohledu na kupujícího.

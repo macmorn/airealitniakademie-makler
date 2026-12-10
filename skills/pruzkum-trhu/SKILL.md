@@ -12,6 +12,10 @@ náborová nabídka, investiční analýza i inzerát, takže makléř průzkum 
 Než začneš, přečti [pravidla](../../references/pravidla.md), [styl](../../references/styl.md), [slovník](../../references/slovnik.md)
 a [složku nemovitosti](../../references/slozka.md). Piš česky, vykej, čísla ve formátech ze stylu.
 
+**Nejdřív urči nemovitost** podle kroku [Která nemovitost](../../references/slozka.md#která-nemovitost-stejně-ve-všech-dovednostech):
+najdi ji, nech makléře vybrat ze seznamu, nebo ji založ z adresy skriptem
+`../zacit/scripts/nemovitosti.py`. Teprve pak čti a ptej se.
+
 ## 1. Nejdřív čti, pak se ptej
 
 Projdi zprávu makléře, přílohy a složku nemovitosti (`nemovitost.md`, fotky, starší

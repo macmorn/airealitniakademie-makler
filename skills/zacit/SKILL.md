@@ -1,6 +1,6 @@
 ---
 name: zacit
-description: Úvodní menu pluginu pro realitní makléře – krátce ukáže, s čím pomůže (průzkum trhu, ocenění, náborová nabídka, investiční analýza, inzerát), založí složku nemovitosti a profil makléře a předá práci správné dovednosti. Použij, když makléř začíná („začít“, „co umíš“, „pomoc“, „nová zakázka“, „mám nového klienta“, „jak s tím pracovat“), nebo když není jasné, kterou dovednost spustit.
+description: Úvodní menu pluginu pro realitní makléře – ukáže rozpracované nemovitosti a s čím pomůže (průzkum trhu, ocenění, náborová nabídka, investiční analýza, inzerát), nechá vybrat nemovitost nebo založí novou složku z adresy, vede profil makléře a předá práci správné dovednosti. Použij, když makléř začíná („začít“, „co umíš“, „pomoc“, „nová zakázka“, „mám nového klienta“, „moje nemovitosti“, „na čem pracujeme“), nebo když není jasné, kterou dovednost spustit.
 ---
 
 # Začít
@@ -11,15 +11,18 @@ na konkrétní zakázce. Žádné dlouhé vysvětlování, žádný dotazník.
 Přečti [pravidla](../../references/pravidla.md), [styl](../../references/styl.md)
 a [složku nemovitosti](../../references/slozka.md).
 
-## 1. Podívej se, co už je
+## 1. Najdi pracovní kořen a ukaž nemovitosti
 
-Než cokoli napíšeš, zjisti:
+Kořen najdi podle [složky nemovitosti](../../references/slozka.md#pracovní-kořen-a-rejstřík)
+(paměť → `Nemovitosti/` v pracovní složce → založit). Pak spusť:
 
-- jestli existuje `makler.md` (profil makléře) v pracovní složce,
-- které složky nemovitostí už existují a co v nich je hotové.
+```bash
+python3 <cesta ke skillu>/scripts/nemovitosti.py --koren "<kořen>" seznam
+```
 
-Když něco najdeš, začni tím: „Vidím rozpracované zakázky Novák – Vinohradská 12 (průzkum
-trhu hotový, ocenění chybí) a …“ a nabídni pokračování.
+Když jsou rozpracované nemovitosti, začni jimi: „Rozpracované zakázky: 1. Novák –
+Vinohradská 12 (průzkum trhu a ocenění hotové), 2. … Na které pokračujeme, nebo zakládáme
+novou?“ Když nejsou, rovnou ukaž menu.
 
 ## 2. Ukaž menu
 
@@ -40,7 +43,7 @@ Když makléř rovnou napíše úkol, menu přeskoč a předej práci.
 ## 3. Profil makléře (jednou)
 
 Při první zakázce, která ho potřebuje (inzerát, náborová nabídka), se zeptej jednou
-a ulož do `makler.md` v pracovní složce:
+a ulož do `makler.md` v pracovním kořeni:
 
 ```markdown
 # Makléř
@@ -53,12 +56,22 @@ a ulož do `makler.md` v pracovní složce:
 
 Ostatní dovednosti `makler.md` čtou a na tyto údaje se už neptají.
 
-## 4. Založ složku nemovitosti
+## 4. Vyber nebo založ nemovitost
 
-Když makléř zmíní novou nemovitost a pracuje v prostředí se soubory, navrhni název složky
-podle [pravidel](../../references/slozka.md) (`Příjmení – Ulice číslo/`) a po souhlasu ji založ
-s `nemovitost.md`, do kterého zapíšeš, co už víš, se štítky původu. Bez souborů (běžná
-konverzace) složku nezakládej a pokračuj v konverzaci.
+Postupuj podle kroku [Která nemovitost](../../references/slozka.md#která-nemovitost-stejně-ve-všech-dovednostech).
+Novou nemovitost založ hned, jakmile znáš adresu (a ideálně příjmení klienta a druh):
+
+```bash
+python3 <cesta ke skillu>/scripts/nemovitosti.py --koren "<kořen>" zalozit \
+  --adresa "Vinohradská 12, Praha 2" --klient "Novák" --druh prodej --typ byt
+```
+
+Nepotvrzuj název složky předem, jen řekni, kde je. Do `nemovitost.md` dopiš, co už víš,
+se štítky původu. Při prvním založení kořene nabídni uložení cesty do paměti (viz
+[Paměť](../../references/slozka.md#paměť)).
+
+V běžné konverzaci bez přístupu ke složkám složky nezakládej; doporuč jeden projekt Claude
+na nemovitost a pokračuj v konverzaci.
 
 ## 5. Předej práci
 

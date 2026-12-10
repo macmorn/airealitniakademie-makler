@@ -7,7 +7,7 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 
 | Dovednost | K čemu |
 |---|---|
-| `zacit` | úvodní menu, profil makléře, založení složky nemovitosti |
+| `zacit` | úvodní menu, rozpracované nemovitosti, výběr nebo založení nemovitosti, profil makléře |
 | `pruzkum-trhu` | srovnatelné nabídky a nájmy jako doložené důkazy |
 | `ocenit-nemovitost` | orientační cenová analýza; jediná oceňovací metodika pluginu |
 | `nabidka-pro-prodavajici` | náborová nabídka pro vlastníka: podklad → PDF |
@@ -16,8 +16,10 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 
 ## Jak to drží pohromadě
 
-- **Složka nemovitosti** (`references/slozka.md`): každá dovednost ji nejdřív přečte, ptá se jen
-  na to, co chybí, a výsledek do ní uloží. Průzkum trhu tak teče do ocenění, nabídky i investice.
+- **Práce začíná nemovitostí** (`references/slozka.md`): všechny nemovitosti leží v `Nemovitosti/`
+  s rejstříkem `nemovitosti.json`. Každá dovednost nejdřív určí nemovitost (najde ji, nechá vybrat
+  ze seznamu, nebo založí složku z adresy), pak ji přečte, ptá se jen na to, co chybí, a výsledek
+  do ní uloží. Složky zakládá Claude. Průzkum trhu tak teče do ocenění, nabídky i investice.
 - **Sdílené podklady** v `references/`: `styl.md` (jazyk, formáty, štítky původu), `slovnik.md`
   (číselníky, plochy, PENB), `slozka.md` (složka nemovitosti), `pravidla.md` (svolení, inzerce,
   zákon 39/2020, diskriminace, AML, osobní údaje, jak mluvíme o právu; datum ověření).
@@ -41,13 +43,13 @@ claude --plugin-dir .
 ## Testy
 
 ```bash
-for s in pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat; do
+for s in zacit pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat; do
   python3 -m unittest discover -s "skills/$s/scripts"
 done
 python3 skills/analyzovat-investici-do-nemovitosti/scripts/test_kontrolni.py
 ```
 
-Skripty průzkumu, ocenění a inzerátu potřebují jen Python 3.10+. Investiční analýza potřebuje
+Skripty rejstříku, průzkumu, ocenění a inzerátu potřebují jen Python 3.10+. Investiční analýza potřebuje
 `openpyxl` (XLSX) a `weasyprint` (PDF), náborová nabídka Playwright s Chromiem (PDF).
 
 ## Další vlny
