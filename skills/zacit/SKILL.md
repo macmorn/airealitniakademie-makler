@@ -56,6 +56,7 @@ Krátce, česky, vykej. Ukazuj **jen dovednosti, které v pluginu jsou**:
 > 3. **Náborová nabídka**: podklad a PDF pro schůzku s vlastníkem.
 > 4. **Inzerát**: pole a popis pro Sreality s kontrolou povinných údajů.
 > 5. **Investiční analýza**: vyplatí se byt investorovi, peněžní tok, hypotéka, daně.
+> 6. **Asistentka**: několikrát denně projde poštu, připraví odpovědi, naplánuje prohlídky a vede přehled zakázek a klientů.
 >
 > Stačí napsat, o jakou nemovitost jde, třeba „byt 2+kk, Vinohradská 12, prodej“.
 
@@ -103,10 +104,10 @@ na nemovitost a pokračuj v konverzaci.
 | nábor, schůzku s vlastníkem, přepis schůzky | `nabidka-pro-prodavajici` |
 | inzerát, popis, kontrolu inzerátu | `napsat-inzerat` |
 | investici, nájem pro investora, hypotéku | `analyzovat-investici-do-nemovitosti` |
+| poštu, odpovědi, prohlídky, kalendář, úkoly, přehled klientů | `asistentka` |
 
 Typické pořadí u prodeje: průzkum trhu → ocenění → náborová nabídka → (podpis smlouvy) →
 inzerát. Každý krok čte výsledky předchozích ze složky, takže makléř nic nezadává dvakrát.
 
-Na věci, které plugin zatím neumí (marketingové materiály, web nemovitosti, hlídání termínů
-obchodu, odpovědi zájemcům, úpravy fotek), odpověz jednou větou, že se připravují, a nabídni,
-s čím pomoct hned.
+Na věci, které plugin zatím neumí (marketingové materiály, web nemovitosti, úpravy fotek),
+odpověz jednou větou, že se připravují, a nabídni, s čím pomoct hned.

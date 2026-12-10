@@ -12,6 +12,8 @@ Všechny nemovitosti makléře leží v jedné složce **`Nemovitosti/`** (praco
 Nemovitosti/
 ├── nemovitosti.json           # rejstřík: zdroj pravdy o tom, jaké nemovitosti existují
 ├── makler.md                  # profil makléře
+├── asistentka.md              # nastavení asistentky
+├── .asistentka/               # pracovní soubory asistentky
 ├── Novák – Vinohradská 12/
 └── Dvořák – Slezská 5/
 ```
@@ -92,6 +94,9 @@ Novák – Vinohradská 12/
 ├── inzerat.json               # pole a popis pro kontrolu (napsat-inzerat)
 ├── inzerat.md                 # pole pro portály + popis (napsat-inzerat)
 ├── marketing/                 # leták, exposé, příspěvky
+├── stav.md                    # stav zakázky (asistentka, přepisuje se)
+├── katastr.md                 # veřejné údaje z katastru (asistentka)
+├── okoli.md                   # veřejné údaje o okolí a územním plánu (asistentka)
 └── terminy.md                 # termíny obchodu (hlidat-terminy)
 ```
 
@@ -131,6 +136,7 @@ dovednosti přijde později a bude bydlet ve stejné složce.
 | `napsat-inzerat` | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | vlna 1 |
 | `marketingove-materialy` | `inzerat.md`, fotky | `marketing/` | vlna 2 |
 | `hlidat-terminy` | `doklady/` (smlouvy) | `terminy.md` | vlna 2 |
+| `asistentka` | `nemovitost.md`, `inzerat.md` | `stav.md`, `katastr.md`, `okoli.md`, `doklady/`, `fotky/` | vlna 2 |
 
 ## Pravidla
 

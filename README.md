@@ -13,6 +13,7 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 | `nabidka-pro-prodavajici` | náborová nabídka pro vlastníka: podklad → PDF |
 | `analyzovat-investici-do-nemovitosti` | investiční analýza: peněžní tok, hypotéka, daně, PDF a XLSX |
 | `napsat-inzerat` | pole a popis pro portály s kontrolou povinných údajů |
+| `asistentka` | několikrát denně projde poštu (Gmail / Outlook), připraví koncepty odpovědí, naplánuje prohlídky podle kalendáře a dojezdů, vede přehled zakázek a klientů v artefaktu a hlídá, co zapadlo. Spusťte „nastav asistentku“. |
 
 ## Jak to drží pohromadě
 

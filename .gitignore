@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 *.zip
+skills/asistentka/evals/vysledek.md
+skills/asistentka/evals/.prac/
+.asistentka/
