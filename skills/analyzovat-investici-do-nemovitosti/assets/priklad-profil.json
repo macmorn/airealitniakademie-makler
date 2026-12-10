@@ -1,0 +1,29 @@
+{
+  "schema": "profil-investora/1",
+  "jmeno": "Investor A (ukázka)",
+  "datum_nakupu": "2027-01-01",
+  "kupni_cena": 4400000,
+  "varianta": "lehka",
+  "kapital": 2200000,
+  "uver": {
+    "pouzit": true,
+    "ltv": 0.7,
+    "sazba": 0.049,
+    "fixace_let": 5,
+    "splatnost_let": 30,
+    "sazba_po_fixaci": null,
+    "poplatky_jednorazove": [
+      { "nazev": "Odhad banky", "castka": 5000 },
+      { "nazev": "Katastr – vklad zástavního práva", "castka": 2000 }
+    ],
+    "poplatky_mesicne": 0
+  },
+  "dane": { "rezim": "FO_par9", "metoda": "porovnat", "sazba": 0.15 },
+  "horizont_let": 10,
+  "kriteria": { "max_doplatek_mesicne": 3000, "min_xirr": 0.07, "min_dscr": 1.0 },
+  "rezerva": { "mesicu": 6 },
+  "sprava": { "typ": "vlastni", "pct": 0.0, "vyhledani_najemce": 0 },
+  "diskontni_sazba": 0.07,
+  "prepisy": {},
+  "zdroje": [{ "popis": "Zadáno uživatelem v konverzaci (ukázka)", "datum": "2026-10-16" }]
+}

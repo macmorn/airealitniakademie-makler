@@ -1,0 +1,87 @@
+{
+  "schema": "karta-nemovitosti/1",
+  "id": "ukazka-brno-2kk",
+  "nazev": "Byt 2+kk, 54 m² (ukázková karta)",
+  "adresa": "Brno – ukázková lokalita (smyšlená data)",
+  "datum_overeni": "2026-10-16",
+  "typ": "byt",
+  "vlastnictvi": "osobní",
+  "popis": {
+    "dispozice": "2+kk",
+    "plocha_m2": 54,
+    "balkon_m2": 4,
+    "sklep_m2": 2,
+    "patro": "3. z 5",
+    "vytah": true,
+    "stav": "původní jádro, okna vyměněna",
+    "penb": "D",
+    "vytapeni": "ústřední",
+    "parkovani": "na ulici",
+    "poznamka": "UKÁZKA – všechna čísla jsou smyšlená a slouží jen k vyzkoušení skillu."
+  },
+  "inzerovana_cena": 4590000,
+  "trzni_hodnota": { "nizka": 4300000, "zakladni": 4500000, "vysoka": 4700000 },
+  "transakcni_naklady": [
+    { "nazev": "Právní služby a úschova", "castka": 15000, "stav": "odhad" },
+    { "nazev": "Katastr – vklad vlastnického práva", "castka": 2000, "stav": "externě ověřeno" },
+    { "nazev": "Technická prohlídka", "castka": 6000, "stav": "odhad" }
+  ],
+  "varianty": [
+    {
+      "id": "bez-uprav", "nazev": "Pronájem bez úprav",
+      "rekonstrukce": 0, "vybaveni": 30000, "odstavka_mesice": 1,
+      "najem_mesicne": { "nizky": 15500, "zakladni": 16500, "vysoky": 17500 },
+      "hodnota_po_dokonceni": { "nizka": 4300000, "zakladni": 4500000, "vysoka": 4700000 },
+      "rekonstrukce_danove": "oprava",
+      "poznamka": "Malování, úklid, drobné opravy v rámci vybavení."
+    },
+    {
+      "id": "lehka", "nazev": "Lehká rekonstrukce (koupelna, kuchyň, podlahy)",
+      "rekonstrukce": 380000, "vybaveni": 60000, "odstavka_mesice": 3,
+      "najem_mesicne": { "nizky": 17500, "zakladni": 18500, "vysoky": 19500 },
+      "hodnota_po_dokonceni": { "nizka": 4750000, "zakladni": 4950000, "vysoka": 5150000 },
+      "rekonstrukce_danove": "zhodnoceni",
+      "poznamka": "Rozpočet z fotek – nutno potvrdit prohlídkou a nabídkou řemeslníka."
+    }
+  ],
+  "zakladni_varianta": "lehka",
+  "provoz": {
+    "svj_vlastnik_mesicne": 2300,
+    "pojisteni_rocne": 2500,
+    "dan_z_nemovitosti_rocne": 900,
+    "udrzba_rocne": 6000,
+    "ostatni_rocne": 1200,
+    "naklady_prazdny_byt_mesicne": 1500
+  },
+  "obnova": [
+    { "rok": 6, "castka": 45000, "nazev": "Spotřebiče a drobná obnova vybavení" }
+  ],
+  "trh": {
+    "rust_najmu_rocne": { "nizky": 0.0, "zakladni": 0.03, "vysoky": 0.045 },
+    "rust_cen_rocne": { "nizky": 0.0, "zakladni": 0.03, "vysoky": 0.05 },
+    "neobsazenost_mesicu_rocne": { "nizka": 0.25, "zakladni": 0.5, "vysoka": 1.0 },
+    "neplaceni_podil": 0.01,
+    "inflace_nakladu_rocne": 0.025,
+    "stridani_najemniku_let": 3,
+    "prodej_naklady_pct": 0.0363,
+    "prodej_naklady_fixni": 15000,
+    "srovnani_najem": [
+      { "zdroj": "ukázka", "datum": "2026-10", "plocha_m2": 52, "stav": "po rekonstrukci", "najem": 18900, "typ": "nabídka" },
+      { "zdroj": "ukázka", "datum": "2026-10", "plocha_m2": 56, "stav": "dobrý", "najem": 17500, "typ": "nabídka" },
+      { "zdroj": "ukázka", "datum": "2026-09", "plocha_m2": 50, "stav": "po rekonstrukci", "najem": 18000, "typ": "nabídka" }
+    ],
+    "srovnani_prodej": [
+      { "zdroj": "ukázka", "datum": "2026-10", "plocha_m2": 55, "stav": "původní", "cena": 4490000, "typ": "nabídka" },
+      { "zdroj": "ukázka", "datum": "2026-09", "plocha_m2": 53, "stav": "po rekonstrukci", "cena": 4990000, "typ": "nabídka" }
+    ]
+  },
+  "danove": { "podil_pozemku": 0.1 },
+  "chybejici": [
+    "Potvrzení SVJ o neexistenci dluhů a plánu oprav domu",
+    "Skutečný rozpočet rekonstrukce od řemeslníka",
+    "Více srovnatelných nájmů (zatím 3, cíl ≥ 5)"
+  ],
+  "zdroje": [
+    { "popis": "Ukázková data – nevycházejí ze skutečných inzerátů", "datum": "2026-10-16" }
+  ]
+}

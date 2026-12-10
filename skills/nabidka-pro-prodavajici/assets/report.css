@@ -1,0 +1,256 @@
+/* ============================================================
+   Tržní ocenění – tisková šablona A4
+   Barvy a logo se mění jen zde v :root a v .brand-logo.
+   ============================================================ */
+
+:root {
+  --brand-dark:   #12385F;   /* hlavní tmavá (nadpisy, tmavé bloky) */
+  --brand-accent: #F5851F;   /* akcent (eyebrow popisky, čísla kroků) */
+  --ink:          #1F2933;
+  --ink-soft:     #5A6873;
+  --rule:         #D8DEE4;
+  --box-gray:     #F1F4F7;
+  --box-warm:     #FDF3E7;
+  --box-green:    #EAF4EC;
+  --green-ink:    #1F6B3A;
+
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --pad-x: 16mm;
+  --pad-y: 14mm;
+}
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Carlito", "Calibri", "DejaVu Sans", "Liberation Sans", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- stránka ---------- */
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--pad-y) var(--pad-x);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  background: #fff;
+}
+.page:last-child { page-break-after: auto; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9mm;
+}
+.page-header .runner {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+.brand-logo { height: 11mm; }
+.brand-logo-text {
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--brand-dark);
+  letter-spacing: -.01em;
+}
+
+.page-footer {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 9mm;
+  text-align: right;
+  font-size: 7.5pt;
+  color: var(--ink-soft);
+  letter-spacing: .03em;
+}
+
+/* ---------- typografie ---------- */
+.eyebrow {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: 1.5mm;
+}
+h1 {
+  font-size: 25pt;
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin: 0 0 2mm;
+  line-height: 1.12;
+}
+h2 {
+  font-size: 15pt;
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin: 7mm 0 3mm;
+}
+h3 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin: 0 0 2mm;
+}
+.dek {
+  color: var(--ink-soft);
+  font-size: 9.5pt;
+  margin: 0 0 6mm;
+}
+p { margin: 0 0 3mm; }
+.small { font-size: 8.5pt; }
+.muted { color: var(--ink-soft); }
+strong { font-weight: 700; }
+
+/* ---------- titulní strana ---------- */
+.cover-title { font-size: 34pt; margin-bottom: 1mm; }
+.cover-sub {
+  font-size: 15pt;
+  font-weight: 700;
+  color: var(--brand-accent);
+  margin: 0 0 1mm;
+}
+.cover-addr {
+  font-size: 12pt;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 6mm;
+}
+.rule { height: 1.5px; background: var(--rule); margin: 3mm 0 4mm; }
+.cover-photo {
+  width: 100%;
+  height: 88mm;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 6mm;
+}
+.disclaimer {
+  text-align: center;
+  font-size: 8pt;
+  color: var(--ink-soft);
+  margin-top: 5mm;
+}
+
+/* ---------- boxy ---------- */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.grid-2-gap { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+
+.box { padding: 5mm 6mm; }
+.box-gray  { background: var(--box-gray); }
+.box-warm  { background: var(--box-warm); }
+.box-dark  { background: var(--brand-dark); color: #fff; }
+.box-dark .box-label, .box-dark h3 { color: var(--brand-accent); }
+.box-green { background: var(--box-green); padding: 5mm 6mm; }
+.box-green h3 { color: var(--green-ink); }
+
+.box-label {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: 2mm;
+}
+.box-gray .box-label { color: var(--ink-soft); }
+
+.figure {
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--brand-dark);
+  line-height: 1.1;
+  margin-bottom: 1mm;
+}
+.box-dark .figure { color: #fff; }
+.figure-note { font-size: 8.5pt; color: var(--ink-soft); }
+.box-dark .figure-note { color: #C7D4E0; }
+
+.bullets { margin: 0; padding-left: 4.5mm; }
+.bullets li { margin-bottom: 1.5mm; }
+.box-dark .bullets li { color: #fff; }
+
+/* ---------- tabulky ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+thead th {
+  background: var(--brand-dark);
+  color: #fff;
+  text-align: left;
+  padding: 3mm 4mm;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+tbody td {
+  padding: 2.8mm 4mm;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #F7F9FB; }
+td.num { text-align: right; white-space: nowrap; }
+td.strong, th.strong { font-weight: 700; }
+
+/* fakta (levý sloupec popisek / pravý hodnota) */
+.facts td:first-child { font-weight: 700; color: var(--brand-dark); width: 38%; }
+.facts tbody tr:nth-child(even) { background: transparent; }
+
+/* číslovaný postup / časová osa */
+.steps td:first-child {
+  background: var(--brand-accent);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  width: 9mm;
+}
+.steps td:nth-child(2) { font-weight: 700; color: var(--brand-accent); width: 30%; }
+.steps tbody tr:nth-child(even) { background: transparent; }
+.steps tbody td { border-bottom: 1px solid var(--rule); }
+
+.timeline td:first-child {
+  background: var(--brand-accent);
+  color: #fff;
+  font-weight: 700;
+  width: 22mm;
+  font-size: 8.5pt;
+}
+.timeline td:nth-child(2) { font-weight: 700; color: var(--brand-dark); width: 32%; }
+.timeline tbody tr:nth-child(even) { background: transparent; }
+
+/* pruh nadpisu varianty */
+.variant-bar {
+  background: var(--brand-dark);
+  color: #fff;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 2mm 4mm;
+  margin: 4mm 0 2mm;
+}
+
+/* fotogalerie */
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 5mm 0; }
+.photo-grid img { width: 100%; height: 56mm; object-fit: cover; display: block; }
+
+/* kontakty */
+.contact-strip { display: grid; grid-template-columns: 1fr 1fr; background: var(--brand-dark); color: #fff; }
+.contact-strip .who { padding: 5mm 6mm; }
+.contact-strip .name { font-size: 13pt; font-weight: 700; margin-bottom: 1mm; }
+.contact-strip .role { color: var(--brand-accent); font-weight: 700; font-size: 9pt; }
+.contact-strip .line { font-size: 9pt; }
+
+.sources { font-size: 8.5pt; color: var(--ink-soft); }
+.sources li { margin-bottom: 1mm; }

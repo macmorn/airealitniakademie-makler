@@ -109,7 +109,7 @@ Zdroj z webu má odkaz a datum, kdy jsme ho otevřeli.
   ani nápis „prodáno“ nedokládají kupní cenu.
 - Údaje z LV, které nemáme v dokumentu (vlastníci, zástavy, věcná břemena).
 - Že jsme otevřeli stránku, soubor nebo fotku, kterou jsme neotevřeli.
-- Právní závěr. U práva platí pravidla v `pravidla.md` (připravuje se ve vlně 1):
+- Právní závěr. U práva platí [pravidla](pravidla.md#jak-mluvíme-o-právu):
   uvádíme paragraf, říkáme „stojí za kontrolu s advokátem“ a jednou za výstup připojíme
   větu „Vychází z právní úpravy ke dni [datum]; podrobné posouzení vám dá váš advokát
   nebo notář.“

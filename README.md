@@ -1,30 +1,28 @@
 # Airealitniakademie Makléř
 
 Plugin pro Claude, který provází českého realitního makléře běžnou prací při prodeji
-a pronájmu: průzkum trhu, ocenění, náborová nabídka, inzerát, marketing a termíny obchodu.
-Česky, podle českých pravidel a portálů.
+a pronájmu. Česky, podle českých pravidel a portálů.
 
-Stav: **vlna 0** (základy). Hotová je dovednost `pruzkum-trhu` a sdílené podklady,
-ze kterých čtou všechny další dovednosti.
+Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 
-## Obsah
+| Dovednost | K čemu |
+|---|---|
+| `zacit` | úvodní menu, profil makléře, založení složky nemovitosti |
+| `pruzkum-trhu` | srovnatelné nabídky a nájmy jako doložené důkazy |
+| `ocenit-nemovitost` | orientační cenová analýza; jediná oceňovací metodika pluginu |
+| `nabidka-pro-prodavajici` | náborová nabídka pro vlastníka: podklad → PDF |
+| `analyzovat-investici-do-nemovitosti` | investiční analýza: peněžní tok, hypotéka, daně, PDF a XLSX |
+| `napsat-inzerat` | pole a popis pro portály s kontrolou povinných údajů |
 
-```
-.claude-plugin/plugin.json      # manifest pluginu (airealitniakademie-makler)
-.claude-plugin/marketplace.json # katalog, ze kterého se plugin instaluje
-references/
-  styl.md                       # jak dovednosti píšou: jazyk, formáty, štítky původu
-  slovnik.md                    # číselníky a pojmy: dispozice, plochy, PENB, vlastnictví
-  slozka.md                     # složka nemovitosti: co kde leží, kdo co čte a zapisuje
-skills/
-  pruzkum-trhu/                 # srovnatelné nabídky a nájmy jako důkazy
-    SKILL.md
-    references/postup.md        # jak hledat a dokládat
-    references/format.md        # tvar souboru pruzkum-trhu.json
-    scripts/souhrn.py           # mediány, rozpětí, duplicity
-    scripts/test_souhrn.py
-    assets/priklad.json         # smyšlený vzor
-```
+## Jak to drží pohromadě
+
+- **Složka nemovitosti** (`references/slozka.md`): každá dovednost ji nejdřív přečte, ptá se jen
+  na to, co chybí, a výsledek do ní uloží. Průzkum trhu tak teče do ocenění, nabídky i investice.
+- **Sdílené podklady** v `references/`: `styl.md` (jazyk, formáty, štítky původu), `slovnik.md`
+  (číselníky, plochy, PENB), `slozka.md` (složka nemovitosti), `pravidla.md` (svolení, inzerce,
+  zákon 39/2020, diskriminace, AML, osobní údaje, jak mluvíme o právu; datum ověření).
+- **Počítají skripty**, ne model: `souhrn.py` (průzkum), `vypocet.py` (metody ocenění),
+  `kontrola.py` (čísla náborové nabídky), `engine.py` (investice), `kontrola_inzeratu.py` (inzerát).
 
 ## Instalace
 
@@ -37,25 +35,27 @@ V Claude Code (repozitář je zatím soukromý, je potřeba k němu mít příst
 Pro vývoj z místního adresáře:
 
 ```bash
-claude --plugin-dir .            # načte plugin z tohoto adresáře
+claude --plugin-dir .
 ```
 
 ## Testy
 
 ```bash
-python3 -m unittest discover -s skills/pruzkum-trhu/scripts
+for s in pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat; do
+  python3 -m unittest discover -s "skills/$s/scripts"
+done
+python3 skills/analyzovat-investici-do-nemovitosti/scripts/test_kontrolni.py
 ```
 
-Skripty potřebují jen Python 3.10+ bez dalších knihoven.
+Skripty průzkumu, ocenění a inzerátu potřebují jen Python 3.10+. Investiční analýza potřebuje
+`openpyxl` (XLSX) a `weasyprint` (PDF), náborová nabídka Playwright s Chromiem (PDF).
 
 ## Další vlny
 
-1. `pravidla.md`, převod dovedností `ocenit-nemovitost`, `nabidka-pro-prodavajici`,
-   `analyzovat-investici-do-nemovitosti`, nové `napsat-inzerat` a `zacit`.
-2. `marketingove-materialy`, `web-nemovitosti`, `hlidat-terminy`.
-3. `odpovedi-zajemcum` po zkušenostech pilotních makléřů.
+1. `marketingove-materialy`, `web-nemovitosti`, `hlidat-terminy`.
+2. `odpovedi-zajemcum` po zkušenostech pilotních makléřů.
 
-Úpravy fotek a videa řeší samostatný plugin VisuGenie; tento plugin na něm nezávisí.
+Úpravy fotek, videa a půdorysů přes VisuGenie se do pluginu přidají, až bude spuštěný jeho konektor.
 
 ## Zdroje a licence
 
