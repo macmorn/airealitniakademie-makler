@@ -1,0 +1,16 @@
+{
+  "name": "airealitniakademie",
+  "owner": {
+    "name": "AI Realitní akademie"
+  },
+  "metadata": {
+    "description": "Pluginy AI Realitní akademie pro české realitní makléře."
+  },
+  "plugins": [
+    {
+      "name": "airealitniakademie-makler",
+      "source": "./",
+      "description": "Dovednosti pro české realitní makléře: průzkum trhu, ocenění, nábor, investice a inzerát."
+    }
+  ]
+}
