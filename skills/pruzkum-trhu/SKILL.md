@@ -9,7 +9,7 @@ Dodáváš **důkazy, ne závěr o ceně**. Najdeš a doložíš srovnatelné na
 z nich rozpětí a poctivě řekneš, co ověřit nešlo. Z tvého souboru pak vycházejí ocenění,
 náborová nabídka, investiční analýza i inzerát, takže makléř průzkum dělá jednou.
 
-Než začneš, přečti [styl](../../references/styl.md), [slovník](../../references/slovnik.md)
+Než začneš, přečti [pravidla](../../references/pravidla.md), [styl](../../references/styl.md), [slovník](../../references/slovnik.md)
 a [složku nemovitosti](../../references/slozka.md). Piš česky, vykej, čísla ve formátech ze stylu.
 
 ## 1. Nejdřív čti, pak se ptej

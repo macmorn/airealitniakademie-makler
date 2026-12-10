@@ -12,6 +12,12 @@ dvakrát a všechny dovednosti pracují se stejnými čísly.
   Dovednost čte projekt a přílohy konverzace a výsledek nabídne ke stažení se stejným
   názvem souboru, aby ho makléř mohl do složky uložit sám.
 
+## Profil makléře
+
+V pracovní složce (nad složkami nemovitostí) leží `makler.md`: jméno, firma, IČ, obvyklá
+provize a značka do dokumentů. Zakládá ho dovednost `zacit` nebo první dovednost, která ho
+potřebuje; ostatní ho čtou a na tyto údaje se znovu neptají.
+
 ## Název složky
 
 `Příjmení – Ulice číslo/`, například `Novák – Vinohradská 12/`.
@@ -31,6 +37,7 @@ Novák – Vinohradská 12/
 ├── oceneni.md                 # orientační cenová analýza (ocenit-nemovitost, vlna 1)
 ├── nabidka/                   # podklad a PDF náborové nabídky (nabidka-pro-prodavajici)
 ├── investice/                 # karta a analýzy pro investory
+├── inzerat.json               # pole a popis pro kontrolu (napsat-inzerat)
 ├── inzerat.md                 # pole pro portály + popis (napsat-inzerat)
 ├── marketing/                 # leták, exposé, příspěvky
 └── terminy.md                 # termíny obchodu (hlidat-terminy)
@@ -65,10 +72,11 @@ dovednosti přijde později a bude bydlet ve stejné složce.
 | Dovednost | Čte | Zapisuje | Stav |
 |---|---|---|---|
 | `pruzkum-trhu` | `nemovitost.md`, fotky, starší `pruzkum-trhu.json` | `pruzkum-trhu.json`, `pruzkum-trhu.md` | vlna 0 |
+| `zacit` | `makler.md`, seznam složek | `makler.md`, nová složka s `nemovitost.md` | vlna 1 |
 | `ocenit-nemovitost` | `nemovitost.md`, `pruzkum-trhu.json`, fotky, doklady | `oceneni.md` | vlna 1 |
-| `nabidka-pro-prodavajici` | vše výše, `oceneni.md` | `nabidka/` | vlna 1 |
-| `analyzovat-investici-do-nemovitosti` | `nemovitost.md`, `pruzkum-trhu.json` (nájmy) | `investice/` | vlna 1 |
-| `napsat-inzerat` | `nemovitost.md`, doklady, fotky | `inzerat.md` | vlna 1 |
+| `nabidka-pro-prodavajici` | vše výše, `oceneni.md`, `makler.md` | `nabidka/` | vlna 1 |
+| `analyzovat-investici-do-nemovitosti` | `nemovitost.md`, `pruzkum-trhu.json` (nájmy), `oceneni.md` | `investice/` | vlna 1 |
+| `napsat-inzerat` | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | vlna 1 |
 | `marketingove-materialy` | `inzerat.md`, fotky | `marketing/` | vlna 2 |
 | `hlidat-terminy` | `doklady/` (smlouvy) | `terminy.md` | vlna 2 |
 

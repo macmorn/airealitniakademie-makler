@@ -1,0 +1,370 @@
+<!--
+  Knihovna bloků pro tržní ocenění.
+  Nekopíruj celý soubor slepě – vyber bloky, které daná zakázka potřebuje,
+  a nepoužité stránky vynech. Placeholdery {{...}} nahraď hodnotami z podkladu.
+  Každá stránka = jeden <section class="page">. Výška je pevná (297 mm),
+  takže když se obsah nevejde, uber text – nepřidávej stránku uprostřed bloku.
+-->
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>{{TITUL}}</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<!-- ============ 1 · TITULNÍ STRANA ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+    <div class="runner" style="text-align:right">TRŽNÍ OCENĚNÍ<br>{{MM / RRRR}}</div>
+  </div>
+
+  <h1 class="cover-title">TRŽNÍ OCENĚNÍ</h1>
+  <p class="cover-sub">{{TYP NEMOVITOSTI, NAPŘ. BYTU 2+KK S TERASOU}}</p>
+  <p class="cover-addr">{{Ulice čp.}} · {{Část obce}} · {{Město}}</p>
+
+  <img class="cover-photo" src="{{foto1.jpg}}" alt="">
+
+  <div class="grid-2">
+    <div class="box box-gray">
+      <div class="box-label">Předmět ocenění</div>
+      <div class="small">{{jednotka č.}}<br>{{užitná plocha}}<br>{{příslušenství}}<br>{{vlastník}}</div>
+    </div>
+    <div class="box box-warm">
+      <div class="box-label">Zpracoval</div>
+      <div class="small"><strong>{{Jméno makléře}}</strong><br>{{role}}<br>{{telefon}}<br>{{e-mail}}</div>
+    </div>
+  </div>
+
+  <p class="disclaimer">Orientační tržní ocenění pro účely stanovení prodejní strategie. Nejde o znalecký posudek.</p>
+</section>
+
+<!-- ============ 2 · VÝSLEDEK / CENOVÉ NASTAVENÍ ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Výsledek</div>
+  <h1>Doporučené cenové nastavení</h1>
+  <p class="dek">{{Jedna věta, proč je cena rozdělená právě takto.}}</p>
+
+  <table>
+    <thead>
+      <tr><th>Položka</th><th>Tržní rozpětí</th><th>Střed odhadu</th><th class="strong">Nabídková cena</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="strong">{{hlavní jednotka}}</td><td>{{rozpětí}}</td><td>{{střed}}</td><td class="strong">{{nabídka}}</td></tr>
+      <!-- další řádky jen pro samostatně prodejné jednotky (sklep, stání, zahrada…) -->
+    </tbody>
+  </table>
+
+  <div class="grid-2-gap" style="margin-top:6mm">
+    <div class="box box-gray">
+      <div class="box-label">Součet středů odhadu</div>
+      <div class="figure">{{X Kč}}</div>
+      <div class="figure-note">{{co je v součtu}}</div>
+    </div>
+    <div class="box box-warm">
+      <div class="box-label">Doporučená cena celku</div>
+      <div class="figure">{{Y Kč}}</div>
+      <div class="figure-note">zvýhodněná společná nabídka</div>
+    </div>
+  </div>
+  <p class="small muted" style="text-align:center;margin-top:2mm">Tržní hodnota celku podle součtu rozpětí: {{od–do}}.</p>
+
+  <div class="box-green" style="margin-top:5mm">
+    <h3>Doporučení pro jednání</h3>
+    <p class="small" style="margin:0">{{Co dělat podle toho, jaký rozsah vlastník zvolí. Konkrétní částky tučně.}}</p>
+  </div>
+
+  <h2>Komentář k ocenění</h2>
+  <ul class="bullets small">
+    <li>{{proč je bodový odhad tam, kde je}}</li>
+    <li>{{proč je nabídková cena vyšší – prostor pro vyjednávání}}</li>
+    <li>{{proč jsou vedlejší jednotky oceněny zvlášť}}</li>
+  </ul>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 2</div>
+</section>
+
+<!-- ============ 3 · POPIS NEMOVITOSTI ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Nemovitost</div>
+  <h1>{{Nadpis prodávající jednou silnou vlastností}}</h1>
+  <p class="dek">{{Věta, co je hlavní kombinace předností.}}</p>
+
+  <div class="grid-2-gap">
+    <div class="box box-gray">
+      <div class="box-label">Základní parametry</div>
+      <div class="small">
+        <strong>Dispozice:</strong> {{...}}<br>
+        <strong>Užitná plocha:</strong> {{...}}<br>
+        <strong>Umístění:</strong> {{...}}<br>
+        <strong>Stav:</strong> {{...}}<br>
+        <strong>Vlastnictví:</strong> {{...}}
+      </div>
+    </div>
+    <div>
+      <div class="box-label">Vybavení a provedení</div>
+      <ul class="bullets small">{{položky}}</ul>
+    </div>
+  </div>
+
+  <div class="photo-grid">
+    <img src="{{foto1.jpg}}" alt=""><img src="{{foto2.jpg}}" alt="">
+  </div>
+
+  <div class="grid-2-gap">
+    <img src="{{foto3.jpg}}" alt="" style="width:100%;height:56mm;object-fit:cover">
+    <div class="box box-dark">
+      <div class="box-label">Hlavní prodejní argumenty</div>
+      <ul class="bullets small">{{3–5 argumentů}}</ul>
+    </div>
+  </div>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 3</div>
+</section>
+
+<!-- ============ 4 · ANALÝZA TRHU ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Analýza trhu</div>
+  <h1>{{Syntéza dvou cenových pohledů}}</h1>
+  <p class="dek">Výsledná hodnota není mechanickým průměrem. Každý podklad je korigován podle srovnatelnosti.</p>
+
+  <div class="grid-2" style="border:1px solid var(--rule)">
+    <div class="box box-gray">
+      <div class="box-label">{{Zdroj 1, např. cenová mapa}}</div>
+      <div class="figure">{{částka}}</div>
+      <div class="figure-note">{{Kč/m² · počet srovnání}}</div>
+      <p class="small" style="margin-top:2mm">{{k čemu je to dobrá opora a co to nezachycuje}}</p>
+    </div>
+    <div class="box box-warm">
+      <div class="box-label">{{Zdroj 2, např. přímé srovnání}}</div>
+      <div class="figure">{{rozpětí}}</div>
+      <div class="figure-note">{{poznámka k metodě}}</div>
+      <p class="small" style="margin-top:2mm">{{jaké korekce byly použity}}</p>
+    </div>
+  </div>
+
+  <div class="box box-gray" style="margin-top:5mm">
+    <h3>{{Kontrolní přepočet, např. vážená plocha terasy}}</h3>
+    <p class="small" style="margin:0">{{koeficient, výsledek, k čemu slouží}}</p>
+  </div>
+
+  <!-- volitelně: tabulka srovnatelných nabídek -->
+  <h2>Srovnatelné nabídky</h2>
+  <table>
+    <thead><tr><th>Nabídka</th><th>Plocha</th><th>Cena</th><th>Kč/m²</th><th>Poznámka</th></tr></thead>
+    <tbody>{{řádky}}</tbody>
+  </table>
+  <p class="small muted">Jde o nabídkové ceny, nikoli realizované kupní ceny.</p>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 4</div>
+</section>
+
+<!-- ============ 5 · ROZSAH PRODEJE + POSTUP ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Rozsah prodeje</div>
+  <h1>{{Nadpis rámující volbu vlastníka}}</h1>
+  <p class="dek">{{Proč má smysl mít varianty.}}</p>
+
+  <div class="variant-bar">Varianta A · {{název}}</div>
+  <p class="small">{{doporučená cena + co zůstává vlastníkovi}}</p>
+  <div class="variant-bar">Varianta B · {{název}}</div>
+  <p class="small">{{...}}</p>
+  <div class="variant-bar">Varianta C · {{název}}</div>
+  <p class="small">{{...}}</p>
+
+  <div class="grid-2" style="margin-top:5mm;border:1px solid var(--rule)">
+    <div class="box box-gray">
+      <div class="box-label">{{vedlejší jednotka 1}}</div>
+      <div class="figure">{{částka}}</div>
+      <p class="small" style="margin-top:2mm">{{jak byla odvozena}}</p>
+    </div>
+    <div class="box box-warm">
+      <div class="box-label">{{vedlejší jednotka 2}}</div>
+      <div class="figure">{{částka}}</div>
+      <p class="small" style="margin-top:2mm">{{jak byla odvozena}}</p>
+    </div>
+  </div>
+
+  <h2>Navržený prodejní postup</h2>
+  <table class="steps">
+    <tbody>
+      <tr><td>1</td><td>{{krok}}</td><td>{{obsah}}</td></tr>
+      <tr><td>2</td><td>{{krok}}</td><td>{{obsah}}</td></tr>
+      <tr><td>3</td><td>{{krok}}</td><td>{{obsah}}</td></tr>
+      <tr><td>4</td><td>{{krok}}</td><td>{{obsah}}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 5</div>
+</section>
+
+<!-- ============ 6 · NÁVAZNOST OBCHODŮ (jen když řetězec existuje) ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Návaznost obchodů</div>
+  <h1>Pracovní harmonogram {{počet}} propojených transakcí</h1>
+  <p class="dek">{{Jedna věta, co co financuje.}}</p>
+
+  <div class="grid-3" style="border:1px solid var(--rule)">
+    <div class="box box-dark">
+      <div class="box-label">1 · Prodej</div>
+      <div style="font-size:14pt;font-weight:700">{{co}}</div>
+      <div class="figure-note">{{cena}}</div>
+    </div>
+    <div class="box box-gray">
+      <div class="box-label">2 · Koupě</div>
+      <div style="font-size:14pt;font-weight:700;color:var(--brand-dark)">{{co}}</div>
+      <div class="figure-note">{{cena}}</div>
+    </div>
+    <div class="box box-warm">
+      <div class="box-label">3 · Návazná koupě</div>
+      <div style="font-size:14pt;font-weight:700;color:var(--brand-dark)">{{co}}</div>
+      <div class="figure-note">{{čí transakce}}</div>
+    </div>
+  </div>
+
+  <h2>Orientační časová osa</h2>
+  <table class="timeline">
+    <tbody>
+      <tr><td>{{termín}}</td><td>{{milník}}</td><td>{{co se děje}}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box-green" style="margin-top:4mm">
+    <h3>Pracovní scénář, nikoli garance termínů</h3>
+    <p class="small" style="margin:0">{{Na čem harmonogram stojí + jaké jsou záložní varianty.}}</p>
+  </div>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 6</div>
+</section>
+
+<!-- ============ 7 · SLUŽBY A ODMĚNA RK ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Služby realitní kanceláře</div>
+  <h1>{{Nadpis pojmenující rozsah služby}}</h1>
+  <p class="dek">{{Pro jaký rozsah prodeje je nabídka postavená.}}</p>
+
+  <div class="grid-3" style="border:1px solid var(--rule)">
+    <div class="box box-gray">
+      <div class="box-label">Nabídková cena</div>
+      <div class="figure">{{cena}}</div>
+      <div class="figure-note">{{co se prodává}}</div>
+    </div>
+    <div class="box box-warm">
+      <div class="box-label">Odměna RK</div>
+      <div class="figure">{{X % + DPH}}</div>
+      <div class="figure-note">tj. {{Y %}} z kupní ceny</div>
+    </div>
+    <div class="box box-gray">
+      <div class="box-label">Model při {{ceně}}</div>
+      <div class="figure">{{částka}}</div>
+      <div class="figure-note">provize včetně DPH</div>
+    </div>
+  </div>
+
+  <h2>V odměně je zahrnuto</h2>
+  <div class="grid-2-gap">
+    <div>
+      <div class="box-label">Marketing a prezentace</div>
+      <ul class="bullets small">{{položky}}</ul>
+      <div class="box-label" style="margin-top:4mm">Právní a katastrální servis</div>
+      <ul class="bullets small">{{položky}}</ul>
+    </div>
+    <div>
+      <div class="box-label">Prodejní proces</div>
+      <ul class="bullets small">{{položky}}</ul>
+      <div class="box-label" style="margin-top:4mm">{{Návazná koupě / další blok}}</div>
+      <ul class="bullets small">{{položky}}</ul>
+    </div>
+  </div>
+
+  <div class="box box-warm" style="margin-top:5mm">
+    <h3>{{Předání a vystěhování}}</h3>
+    <p class="small" style="margin:0">{{...}}</p>
+  </div>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 7</div>
+</section>
+
+<!-- ============ 8 · PRÁVNÍ POZNÁMKY, LIMITY, PODKLADY ============ -->
+<section class="page">
+  <div class="page-header">
+    <div class="runner">Tržní ocenění · {{zkrácená adresa}}</div>
+    <div class="brand-logo-text">{{ZNACKA}}</div>
+  </div>
+
+  <div class="eyebrow">Právní a technické poznámky</div>
+  <h1>Co ověřit před podpisem zprostředkování</h1>
+  <p class="dek">Údaje níže vycházejí z poskytnutého listu vlastnictví a katastrálních výpisů.</p>
+
+  <table class="facts">
+    <tbody>
+      <tr><td>{{Jednotka}}</td><td>{{č. · způsob využití · LV · k. ú.}}</td></tr>
+      <tr><td>Zástavní věřitel</td><td>{{...}}</td></tr>
+      <tr><td>Vklad zástavního práva</td><td>{{V-… · právní účinky …}}</td></tr>
+      <tr><td>Omezení dispozice</td><td>{{...}}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box-warm" style="margin-top:4mm">
+    <h3>{{Klíčová podmínka, např. částečný výmaz zástavy}}</h3>
+    <p class="small" style="margin:0">{{...}}</p>
+  </div>
+
+  <h2>Limity ocenění</h2>
+  <p class="small">{{Co chybělo, které údaje jsou pracovní, odkud pocházejí, a že nabídkové ceny nejsou realizované.}}</p>
+
+  <h2>Použité podklady</h2>
+  <ul class="sources">{{položky s daty}}</ul>
+
+  <div class="contact-strip" style="margin-top:6mm">
+    <div class="who">
+      <div class="name">{{Jméno}}</div>
+      <div class="role">{{Role}}</div>
+      <div class="line">{{telefon}}</div>
+      <div class="line">{{e-mail}}</div>
+    </div>
+    <div class="who">
+      <div class="name">{{Jméno}}</div>
+      <div class="role">{{Role}}</div>
+      <div class="line">{{telefon}}</div>
+      <div class="line">{{e-mail}}</div>
+    </div>
+  </div>
+
+  <div class="page-footer">{{ZNACKA}} · {{datum}} · 8</div>
+</section>
+
+</body>
+</html>
