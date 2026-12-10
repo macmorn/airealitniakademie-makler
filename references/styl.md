@@ -1,4 +1,4 @@
-# Styl: jak píšou všechny dovednosti VisuGenie Makléř
+# Styl: jak píšou všechny dovednosti Airealitniakademie Makléř
 
 Tento soubor čte každá dovednost dřív, než začne psát makléři nebo pro něj.
 Platí pro odpovědi v konverzaci, koncepty, souhrny i hotové soubory.

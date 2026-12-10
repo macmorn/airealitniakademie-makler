@@ -1,4 +1,4 @@
-# VisuGenie Makléř
+# Airealitniakademie Makléř
 
 Plugin pro Claude, který provází českého realitního makléře běžnou prací při prodeji
 a pronájmu: průzkum trhu, ocenění, náborová nabídka, inzerát, marketing a termíny obchodu.
@@ -10,7 +10,7 @@ ze kterých čtou všechny další dovednosti.
 ## Obsah
 
 ```
-.claude-plugin/plugin.json      # manifest pluginu (visugenie-makler)
+.claude-plugin/plugin.json      # manifest pluginu (airealitniakademie-makler)
 .claude-plugin/marketplace.json # katalog, ze kterého se plugin instaluje
 references/
   styl.md                       # jak dovednosti píšou: jazyk, formáty, štítky původu
@@ -31,7 +31,7 @@ skills/
 V Claude Code (repozitář je zatím soukromý, je potřeba k němu mít přístup):
 
 ```
-/plugin install visugenie-makler --marketplace macmorn/airealitniakademie-makler
+/plugin install airealitniakademie-makler --marketplace macmorn/airealitniakademie-makler
 ```
 
 Pro vývoj z místního adresáře:
@@ -52,10 +52,10 @@ Skripty potřebují jen Python 3.10+ bez dalších knihoven.
 
 1. `pravidla.md`, převod dovedností `ocenit-nemovitost`, `nabidka-pro-prodavajici`,
    `analyzovat-investici-do-nemovitosti`, nové `napsat-inzerat` a `zacit`.
-2. `marketingove-materialy`, `web-nemovitosti` (na VisuGenie), `hlidat-terminy`.
+2. `marketingove-materialy`, `web-nemovitosti`, `hlidat-terminy`.
 3. `odpovedi-zajemcum` po zkušenostech pilotních makléřů.
 
-Konektor VisuGenie (`.mcp.json`) se přidá, až poběží na produkci.
+Úpravy fotek a videa řeší samostatný plugin VisuGenie; tento plugin na něm nezávisí.
 
 ## Zdroje a licence
 

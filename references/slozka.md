@@ -25,7 +25,7 @@ výstupů se nikdy nepřenáší.
 Novák – Vinohradská 12/
 ├── nemovitost.md              # stručná karta případu (viz níže)
 ├── doklady/                   # LV, nabývací titul, PENB, potvrzení SVJ, smlouvy …
-├── fotky/                     # originální fotky; úpravy z VisuGenie v fotky/upravene/
+├── fotky/                     # originální fotky; upravené verze ve fotky/upravene/
 ├── pruzkum-trhu.json          # důkazy z průzkumu trhu (pruzkum-trhu)
 ├── pruzkum-trhu.md            # krátký souhrn průzkumu pro čtení
 ├── oceneni.md                 # orientační cenová analýza (ocenit-nemovitost, vlna 1)
