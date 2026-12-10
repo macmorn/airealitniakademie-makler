@@ -1,0 +1,9 @@
+{
+  "name": "visugenie-makler",
+  "displayName": "VisuGenie Makléř",
+  "version": "0.1.0",
+  "description": "Dovednosti pro české realitní makléře: průzkum trhu, ocenění, náborová nabídka, inzerát, marketing a hlídání termínů obchodu. Česky, podle českých pravidel a portálů.",
+  "author": { "name": "VisuGenie", "url": "https://visugenie.com" },
+  "license": "LicenseRef-Proprietary",
+  "keywords": ["reality", "makléř", "česko", "sreality", "ocenění", "visugenie"]
+}

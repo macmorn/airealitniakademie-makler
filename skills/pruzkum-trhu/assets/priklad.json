@@ -1,0 +1,89 @@
+{
+  "verze": 1,
+  "poznamka": "Smyšlený příklad pro ukázku formátu a pro test. Odkazy, ceny ani nemovitosti nejsou skutečné.",
+  "datum": "2026-12-10",
+  "druh_pruzkumu": ["prodej", "pronajem"],
+  "subjekt": {
+    "typ": "byt",
+    "dispozice": "2+kk",
+    "plocha_m2": 54.2,
+    "typ_plochy": "uzitna",
+    "vlastnictvi": "osobni",
+    "podlazi_np": 4,
+    "stav": "udržovaný",
+    "lokalita": "Praha 2 – Vinohrady",
+    "presnost_lokality": "ulice",
+    "zdroj": "nemovitost.md"
+  },
+  "kriteria": [
+    {"zmena": "plocha 43–65 m² (±20 %)", "duvod": "výchozí filtr"},
+    {"zmena": "přidány sousední Vršovice", "duvod": "na Vinohradech jen 4 vhodné nabídky"}
+  ],
+  "inzeraty": [
+    {
+      "id": "P1", "portal": "sreality", "url": "https://priklad.invalid/detail/P1",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "aktivni",
+      "druh": "prodej", "cenova_baze": "nabidka", "cena_kc": 7390000, "cena_konecna": true,
+      "plocha_m2": 55.0, "typ_plochy": "uzitna", "dispozice": "2+kk", "vlastnictvi": "osobni",
+      "podlazi_np": 3, "stav_objektu": "po_rekonstrukci", "konstrukce": "cihlova",
+      "lokalita": "Praha 2, Slezská", "fotky_prohlednute": ["1 obývací pokoj", "3 kuchyň", "5 koupelna", "8 dům"],
+      "zjisteni": "nová kuchyň, původní okna", "zarazeno": true, "duvod": "stejná ulice, podobná plocha"
+    },
+    {
+      "id": "P2", "portal": "sreality", "url": "https://priklad.invalid/detail/P2",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "aktivni",
+      "druh": "prodej", "cenova_baze": "nabidka", "cena_kc": 6490000, "cena_konecna": true,
+      "plocha_m2": 51.0, "typ_plochy": "uzitna", "dispozice": "2+kk", "vlastnictvi": "osobni",
+      "podlazi_np": 2, "stav_objektu": "dobry", "konstrukce": "cihlova",
+      "lokalita": "Praha 2, Mánesova", "fotky_prohlednute": ["1 obývací pokoj", "4 kuchyň", "6 koupelna"],
+      "zarazeno": true, "duvod": "podobný stav"
+    },
+    {
+      "id": "P3", "portal": "sreality", "url": "https://priklad.invalid/detail/P3",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "rezervovano",
+      "druh": "prodej", "cenova_baze": "nabidka", "cena_kc": 6990000, "cena_konecna": true,
+      "plocha_m2": 58.0, "typ_plochy": "uzitna", "dispozice": "2+1", "vlastnictvi": "osobni",
+      "lokalita": "Praha 10, Kodaňská", "fotky_prohlednute": ["2 kuchyň", "5 koupelna"],
+      "zarazeno": true, "duvod": "sousední lokalita po rozšíření"
+    },
+    {
+      "id": "P4", "portal": "sreality", "url": "https://priklad.invalid/detail/P4",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "aktivni",
+      "druh": "prodej", "cenova_baze": "nabidka", "cena_kc": 7850000, "cena_konecna": true,
+      "plocha_m2": 56.5, "typ_plochy": "uzitna", "dispozice": "2+kk", "vlastnictvi": "osobni",
+      "lokalita": "Praha 2, Římská", "fotky_prohlednute": ["1 obývací pokoj", "2 kuchyň", "4 koupelna"],
+      "zarazeno": true, "duvod": "nadstandardní rekonstrukce, horní hranice"
+    },
+    {
+      "id": "P5", "portal": "sreality", "url": "https://priklad.invalid/detail/P5",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "aktivni",
+      "druh": "prodej", "cenova_baze": "nabidka", "cena_kc": 6750000, "cena_konecna": null,
+      "plocha_m2": 49.0, "typ_plochy": "uzitna", "dispozice": "2+kk", "vlastnictvi": "osobni",
+      "lokalita": "Praha 10, Moskevská", "fotky_prohlednute": [],
+      "zarazeno": true, "duvod": "galerie se nenačetla"
+    },
+    {
+      "id": "P6", "portal": "sreality", "url": "https://priklad.invalid/detail/P6",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "aktivni",
+      "druh": "prodej", "cenova_baze": "nabidka", "cena_kc": 5200000, "cena_konecna": true,
+      "plocha_m2": 53.0, "typ_plochy": "uzitna", "dispozice": "2+kk", "vlastnictvi": "druzstevni",
+      "lokalita": "Praha 10, Ruská", "fotky_prohlednute": ["1 kuchyň"],
+      "zarazeno": false, "duvod": "družstevní vlastnictví, bez doložené korekce"
+    },
+    {
+      "id": "R1", "portal": "sreality", "url": "https://priklad.invalid/detail/R1",
+      "datum_pristupu": "2026-12-10", "stav_inzeratu": "aktivni",
+      "druh": "pronajem", "cenova_baze": "nabidka", "cena_kc": 21000, "sluzby_kc": 3500,
+      "plocha_m2": 52.0, "typ_plochy": "uzitna", "dispozice": "2+kk", "vlastnictvi": "osobni",
+      "lokalita": "Praha 2, Belgická", "fotky_prohlednute": ["1 obývací pokoj", "3 koupelna"],
+      "zarazeno": true, "duvod": "podobný byt k pronájmu"
+    }
+  ],
+  "regionalni_kontext": [
+    {"zdroj": "ČÚZK, statistika transakcí", "url": "https://cuzk.gov.cz/Katastr-nemovitosti/Statisticke-udaje-o-transakcich.aspx",
+     "obdobi": "příklad", "ukazatel": "počet převodů bytů v kraji", "hodnota": "doplní se ze skutečných dat"}
+  ],
+  "neovereno": [
+    "Realizované ceny v ulici nejsou veřejně dostupné."
+  ]
+}

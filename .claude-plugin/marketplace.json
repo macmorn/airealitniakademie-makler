@@ -1,0 +1,17 @@
+{
+  "name": "airealitniakademie",
+  "owner": {
+    "name": "VisuGenie",
+    "url": "https://visugenie.com"
+  },
+  "metadata": {
+    "description": "Pluginy AI Realitní akademie pro české realitní makléře."
+  },
+  "plugins": [
+    {
+      "name": "visugenie-makler",
+      "source": "./",
+      "description": "Dovednosti pro české realitní makléře: průzkum trhu, ocenění, nábor, inzerát, marketing a termíny obchodu."
+    }
+  ]
+}
