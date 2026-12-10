@@ -7,6 +7,7 @@ Použití:
 
 PDF vyžaduje weasyprint (pip install weasyprint --break-system-packages).
 """
+import sys
 import argparse
 import base64
 import html
@@ -514,4 +515,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for proud in (sys.stdout, sys.stderr):  # konzole Windows nemusí umět UTF-8
+        if hasattr(proud, "reconfigure"):
+            proud.reconfigure(encoding="utf-8")
     main()

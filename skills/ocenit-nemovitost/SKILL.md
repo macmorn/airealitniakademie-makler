@@ -55,7 +55,7 @@ Přečti [metody](references/metody.md). Postup:
 
 1. Kostra srovnávací metody z průzkumu:
    ```bash
-   python3 <cesta ke skillu>/scripts/vypocet.py --kostra "<složka>/pruzkum-trhu.json" > vstup.json
+   python3 <cesta ke skillu>/scripts/vypocet.py --kostra "<složka>/pruzkum-trhu.json" --output vstup.json
    ```
 2. Doplň korekce (stav, podlaží, příslušenství, poloha …) v Kč, každou se zdůvodněním
    a důkazem, a uprav výchozí korekci plochy, pokud ji místní data nepodporují.

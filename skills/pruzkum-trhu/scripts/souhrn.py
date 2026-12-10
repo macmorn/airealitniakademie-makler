@@ -314,18 +314,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Souhrn průzkumu trhu z pruzkum-trhu.json")
     parser.add_argument("soubor")
     parser.add_argument("--json", action="store_true", help="vypsat výsledek jako JSON")
+    parser.add_argument("--vystup", help="uložit výsledek do souboru (UTF-8) místo výpisu")
     args = parser.parse_args(argv)
     try:
         vysledek = spocitej(nacti(args.soubor))
     except (OSError, json.JSONDecodeError, ChybaVstupu) as e:
         print(f"Chyba: {e}", file=sys.stderr)
         return 2
-    if args.json:
-        print(json.dumps(vysledek, ensure_ascii=False, indent=2))
-    else:
-        print(markdown(vysledek))
+    text = json.dumps(vysledek, ensure_ascii=False, indent=2) if args.json else markdown(vysledek)
+    if args.vystup:
+        with open(args.vystup, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    print(text)
     return 0
 
 
 if __name__ == "__main__":
+    for proud in (sys.stdout, sys.stderr):  # konzole Windows nemusí umět UTF-8
+        if hasattr(proud, "reconfigure"):
+            proud.reconfigure(encoding="utf-8")
     sys.exit(main())

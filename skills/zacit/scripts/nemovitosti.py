@@ -50,7 +50,13 @@ def nazev_slozky(adresa: str, klient: str) -> str:
     """„Příjmení – Ulice číslo“: z adresy se bere část před první čárkou."""
     ulice = adresa.split(",")[0].strip()
     nazev = f"{klient.strip()} – {ulice}" if klient.strip() else ulice
-    return re.sub(r"\s+", " ", ZAKAZANE_ZNAKY.sub("-", nazev)).strip()
+    nazev = re.sub(r"\s+", " ", ZAKAZANE_ZNAKY.sub("-", nazev)).strip().rstrip(". ")
+    return nfc(nazev)
+
+
+def nfc(text: str) -> str:
+    """Jednotný zápis diakritiky; macOS může vracet názvy složek rozložené (NFD)."""
+    return unicodedata.normalize("NFC", text)
 
 
 def nacti(koren: Path) -> dict:
@@ -70,11 +76,11 @@ def uloz(koren: Path, rejstrik: dict) -> None:
 
 def srovnej(koren: Path, rejstrik: dict) -> bool:
     """Doplní do rejstříku složky, které na disku jsou a v rejstříku chybí. Vrátí, zda se něco změnilo."""
-    zname = {n["slozka"] for n in rejstrik["nemovitosti"]}
+    zname = {nfc(n["slozka"]) for n in rejstrik["nemovitosti"]}
     zmena = False
     if koren.exists():
         for slozka in sorted(p for p in koren.iterdir() if p.is_dir() and not p.name.startswith(".")):
-            if slozka.name not in zname:
+            if nfc(slozka.name) not in zname:
                 rejstrik["nemovitosti"].append(
                     {
                         "slozka": slozka.name,
@@ -135,7 +141,8 @@ def zalozit(koren: Path, adresa: str, klient: str, druh: str, typ: str = "") -> 
     srovnej(koren, rejstrik)
     nazev = nazev_slozky(adresa, klient)
     for n in rejstrik["nemovitosti"]:
-        if n["slozka"] == nazev:
+        if nfc(n["slozka"]) == nazev:
+            uloz(koren, rejstrik)
             return n, False
     slozka = koren / nazev
     slozka.mkdir(parents=True, exist_ok=True)
@@ -166,7 +173,7 @@ def zalozit(koren: Path, adresa: str, klient: str, druh: str, typ: str = "") -> 
 def uzavrit(koren: Path, slozka: str) -> dict:
     rejstrik = nacti(koren)
     for n in rejstrik["nemovitosti"]:
-        if n["slozka"] == slozka:
+        if nfc(n["slozka"]) == nfc(slozka):
             n["stav"] = "uzavreno"
             uloz(koren, rejstrik)
             return n
@@ -234,4 +241,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    for proud in (sys.stdout, sys.stderr):  # konzole Windows nemusí umět UTF-8
+        if hasattr(proud, "reconfigure"):
+            proud.reconfigure(encoding="utf-8")
     sys.exit(main())
