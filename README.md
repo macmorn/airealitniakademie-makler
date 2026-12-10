@@ -28,10 +28,11 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 
 ## Instalace
 
-V Claude Code (repozitář je zatím soukromý, je potřeba k němu mít přístup):
+Podrobný návod k instalaci, práci a testování je v [NAVOD.md](NAVOD.md). V Claude Code:
 
 ```
-/plugin install airealitniakademie-makler --marketplace macmorn/airealitniakademie-makler
+/plugin marketplace add macmorn/airealitniakademie-makler
+/plugin install airealitniakademie-makler@airealitniakademie
 ```
 
 Pro vývoj z místního adresáře:
