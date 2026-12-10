@@ -29,7 +29,7 @@ Bez nich plugin funguje, jen místo PDF dodá HTML.
 
 1. Stáhněte soubor `airealitniakademie-makler.zip` (pošle vám ho Anton, nebo ho vytvořte
    z repozitáře: `git archive --format=zip -o airealitniakademie-makler.zip HEAD`).
-2. V aplikaci Claude otevřete nastavení pluginů a nahrajte ZIP.
+2. V aplikaci Claude zvolte **Customize → Plugins → Add → Upload plugin** a nahrajte ZIP.
 3. Pro práci se soubory připojte složku, ve které má plugin vést nemovitosti
    (třeba `Dokumenty/Reality`).
 
