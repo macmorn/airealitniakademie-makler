@@ -3,7 +3,7 @@
 **The one guiding document for designing and building this plugin.** Every pull request that adds or
 changes a skill updates this file in the same PR. It is a working document for the people building
 the plugin, not for realtors: **delete it before the plugin is published** (realtor-facing text lives
-in `README.md`, `NAVOD.md` and `GUIDE.md`).
+in `README.md`, `NAVOD.md` and `GUIDE.md`). The same goes for `docs/research/`.
 
 Last updated 11. 12. 2026. State described: `main` after PR #5 (version 0.5.0). Written in English;
 skill texts stay Czech.
@@ -71,6 +71,7 @@ airealitniakademie-makler/
 │   └── marketplace.json                 # marketplace "airealitniakademie"
 ├── README.md · NAVOD.md (cs) · GUIDE.md (en)
 ├── ROADMAP.md                           # this file; deleted before publishing
+├── docs/research/                       # research report + notes; deleted before publishing
 ├── references/                          # shared by every skill
 │   ├── styl.md                          # language, formats, origin labels, how to ask and end
 │   ├── slovnik.md                       # Sreality codelists, areas, PENB, floors, price, listing state
@@ -229,7 +230,7 @@ name; the photo skill gets a Czech wording line.
 
 ### 4.6 Before publishing
 
-Delete this file; final pass on README / NAVOD / GUIDE; version 1.0.0; pilot sign-off.
+Delete this file and `docs/research/`; final pass on README / NAVOD / GUIDE; version 1.0.0; pilot sign-off.
 
 ---
 
@@ -464,7 +465,6 @@ Accepted as working: the artifact-database CRM from PR #5. Open, to settle after
 
 - Working name `prevzit-zakazku` and its scope (is it its own skill or part of `asistentka`?).
 - Where shared script code lives (`casy.py` used by two skills).
-- Should the background research (section 9) be copied into this repo for collaborators?
 
 ### 7.3 For pilot realtors
 
@@ -497,19 +497,19 @@ whether Czech realtors mostly work for the seller.
 | 11. 12. 2026 | `asistentka` takes over lead replies; the separate `odpovedi-zajemcum` skill is dropped |
 | 11. 12. 2026 | This ROADMAP.md is the single guiding document while building; deleted before publishing |
 | 11. 12. 2026 | PR #5 merged into main together with this roadmap and the four review fixes ([4.2](#42-done-wave-2a--asistentka-pr-5)) |
+| 11. 12. 2026 | Research report and notes added under `docs/research/`; flat layout kept, dev docs removed before sharing |
 
 ---
 
 ## 9. Background material
 
-Kept by Anton outside this repo (VisuGenie workspace, `artifacts/openai-real-estate-plugin/`):
-
-- **Research report** "Czech realtor practice for AI skills" (10. 12. 2026): law, training standard
-  PK 66-042-M, portals, deals, per-skill "what to encode" tables, questions for lawyers and pilots.
-  Sections 5.8–5.10 above draw on it.
-- **Audit** of OpenAI's realtor plugin for the Czech market, and an extracted copy of that plugin
-  (no licence; reference only, never copied).
-- The three original skills before porting.
+- **[docs/research/](docs/research/)**: research report "Czech realtor practice for AI skills"
+  (10. 12. 2026) — law, training standard PK 66-042-M, portals, deals, per-skill "what to encode"
+  tables, questions for lawyers and pilots — with its five evidence notes in `docs/research/notes/`.
+  Sections 5.8–5.10 draw on it.
+- Kept outside this repo by Anton: the audit of OpenAI's realtor plugin for the Czech market and an
+  extracted copy of that plugin (no licence; reference only, never copied), and the three original
+  skills before porting.
 
 Free Czech sources the skills cite (paraphrase and link): zakonyprolidi.cz for 39/2020, 89/2012,
 256/2013, 90/2012, 406/2000, 480/2004, 634/1992; MMR recommendation on adverts (2022); ČAK escrow sheet
