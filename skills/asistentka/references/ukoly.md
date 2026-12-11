@@ -83,7 +83,9 @@ koncepty k ní jen jednou (zkontroluj `komunikace.koncept`).
 - **Přílohy z pošty:** dokumenty (smlouvy, PENB, půdorysy, LV) ulož do
   `<kořen>/<slozka>/doklady/`, fotky do `<kořen>/<slozka>/fotky/` (viz
   [složka nemovitosti](../../../references/slozka.md#uspořádání)). Název je
-  `RRRR-MM-DD <původní název souboru>`, datum je datum zprávy.
+  `RRRR-MM-DD <původní název souboru>`, datum je datum zprávy. Na Google Disku přílohu otevři
+  v prostředí pro kód, ulož ji do pracovní kopie a na Disk ji dostane [Uložení](../../../references/slozka.md#uložení)
+  jako nový soubor; přílohu nikdy nepřesouvej odjinud z Disku.
 - **Veřejné údaje** při založení zakázky nebo na požádání: informativní údaje z Nahlížení
   do katastru (parcela, LV, vlastníci jen jménem a podílem – bez data narození a adresy,
   plomby, zástavy, věcná břemena) do `katastr.md`; odkaz na územní

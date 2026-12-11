@@ -15,11 +15,9 @@ počítači). Patří k vašemu účtu, takže ho pak máte všude, kde jste př
    **Airealitniakademie Makléř** klikněte na **Add**.
 3. **Připojte konektory** (Nastavení → Connectors): **Google Drive je povinný**, na něm plugin
    vede složku `Nemovitosti` se všemi vašimi nemovitostmi, dostupnou z počítače i z telefonu.
+   Založí ji sám; co do ní vložíte vy (fotky, doklady), jen čte a nepřesouvá.
    Pro asistentku dále Gmail a Google Kalendář, nebo Microsoft 365.
-4. **Zatím:** práce se složkou přes Google Drive se teprve připravuje. Do té doby v **Cowork**
-   zvolte složku na Google Disku synchronizovanou do počítače (Google Drive pro počítač);
-   v běžné konverzaci plugin pracuje s přiloženými soubory.
-5. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (knihovny pro
+4. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (knihovny pro
    PDF a tabulky), **jednou se zeptá**, zda chybějící doinstalovat, a výsledek si zapamatuje.
    Bez knihoven plugin funguje, jen místo PDF dodá HTML.
 
@@ -100,3 +98,5 @@ Zpětnou vazbu pošlete Antonovi.
 - Asistentka běží jen při otevřené aplikaci Claude (naplánované úlohy jinak počkají).
 - Přehled zakázek asistentky je artefakt ve vašem účtu Claude a obsahuje jména a kontakty
   klientů. Za tyto údaje odpovídáte vy; na žádost klienta jeho záznamy odstraňte.
+- Ukládání na Google Disk je nové a v aplikaci Claude zatím nevyzkoušené. Když se soubor
+  neuloží, plugin to řekne a nabídne ho ke stažení; napište nám, co se stalo.

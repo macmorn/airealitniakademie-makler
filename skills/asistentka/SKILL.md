@@ -11,7 +11,9 @@ koncepty v poště, předběžné rezervace v kalendáři, zápisy do CRM artefa
 
 Přečti [pravidla](../../references/pravidla.md), [styl](../../references/styl.md)
 a [složku nemovitosti](../../references/slozka.md). Pracovní kořen najdi podle složky
-nemovitosti; nastavení je v `<kořen>/asistentka.md`. Skripty jsou v `scripts/` tohoto skillu
+nemovitosti; na Google Disku pracuj v [pracovní kopii](../../references/slozka.md#google-disk-pracovní-kopie)
+(do kořene kopie stáhni i `asistentka.md`) a na konci běhu ulož změny zpět podle
+[Uložení](../../references/slozka.md#uložení). Nastavení je v `<kořen>/asistentka.md`. Skripty jsou v `scripts/` tohoto skillu
 (`<skill>` v referencích = složka tohoto souboru).
 
 ## Režimy

@@ -14,7 +14,9 @@ a [složku nemovitosti](../../references/slozka.md). Piš česky, vykej, čísla
 
 **Nejdřív urči nemovitost** podle kroku [Která nemovitost](../../references/slozka.md#která-nemovitost-stejně-ve-všech-dovednostech):
 najdi ji, nech makléře vybrat ze seznamu, nebo ji založ z adresy skriptem
-`../zacit/scripts/nemovitosti.py`. Teprve pak čti a ptej se.
+`../zacit/scripts/nemovitosti.py`. Na Google Disku pracuj v [pracovní kopii](../../references/slozka.md#google-disk-pracovní-kopie).
+Teprve pak čti a ptej se. **Každý výstup hned ulož** podle [Uložení](../../references/slozka.md#uložení)
+(`zaznamenat … --vystup pruzkum-trhu`).
 
 ## 1. Nejdřív čti, pak se ptej
 

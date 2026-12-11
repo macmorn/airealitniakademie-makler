@@ -5,7 +5,7 @@ changes a skill updates this file in the same PR. It is a working document for t
 the plugin, not for realtors: **delete it before the plugin is published** (realtor-facing text lives
 in `README.md`, `NAVOD.md` and `GUIDE.md`). The same goes for `docs/research/`.
 
-Last updated 11. 12. 2026. State described: `main` after PR #7 (version 0.5.1). Written in English;
+Last updated 11. 12. 2026. State described: `main` after PR #8 (version 0.6.0). Written in English;
 skill texts stay Czech.
 
 Contents: [1 Goal and focus](#1-goal-and-focus) · [2 Principles](#2-principles) ·
@@ -69,12 +69,12 @@ These are already written into the shared files; this is the short version.
 
 ## 3. Structure
 
-### 3.1 The plugin repository (main, 0.5.1)
+### 3.1 The plugin repository (main, 0.6.0)
 
 ```
 airealitniakademie-makler/
 ├── .claude-plugin/
-│   ├── plugin.json                      # airealitniakademie-makler, 0.5.1
+│   ├── plugin.json                      # airealitniakademie-makler, 0.6.0
 │   └── marketplace.json                 # marketplace "airealitniakademie"
 ├── README.md · NAVOD.md (cs) · GUIDE.md (en)
 ├── ROADMAP.md                           # this file; deleted before publishing
@@ -86,7 +86,7 @@ airealitniakademie-makler/
 │   └── pravidla.md                      # permission, law talk, advert slots, 39/2020, AML, GDPR, scripts
 └── skills/
     ├── zacit/                           # menu, registry, first setup
-    │   └── scripts/ nemovitosti.py priprava.py pdf.py (+ tests)   # pdf.py: shared HTML → PDF
+    │   └── scripts/ nemovitosti.py priprava.py pdf.py kopie.py (+ tests)   # shared: PDF, Drive working copy
     ├── pruzkum-trhu/                    # market evidence
     │   └── scripts/ souhrn.py (+ test) · references/ postup.md format.md
     ├── ocenit-nemovitost/               # the one valuation method
@@ -106,9 +106,9 @@ airealitniakademie-makler/
 
 ### 3.2 The realtor's working root (in their Google Drive)
 
-Today the skills look for this folder on the computer's disk. By the requirement in
-[3.7](#37-requirement-the-data-lives-in-google-drive) it lives in Google Drive, and skills reach it
-through the required Google Drive connector on every device.
+It lives in Google Drive ([3.7](#37-requirement-the-data-lives-in-google-drive)); skills reach it
+through the Google Drive connector and work in a copy inside the Claude app's container. A local
+folder is used only for development in Claude Code.
 
 ```
 Nemovitosti/
@@ -251,8 +251,22 @@ Drive app) all come from Drive, so the plugin builds none of that itself.
 - Creating a file inside a given subfolder (e.g. `doklady/`) and creating folders.
 - How the Drive app on the phone shows `.md` files.
 
-**Not built yet.** The skills still assume a folder on disk. Turning these rules into
-`references/slozka.md`, the scripts' input and output and the skills is open work.
+**Built in PR #8 (0.6.0), not yet tried in the Claude app.** How it works
+(`references/slozka.md`):
+
+1. **Working copy.** A skill downloads `nemovitosti.json`, `makler.md`, `.priprava.json` and an empty
+   folder for every case into `/tmp/Nemovitosti/`, then the text files of the case it works on.
+   Photos and PDFs are viewed through the connector and downloaded only when a script needs them.
+2. **`kopie.py zapamatovat`** records the copy's state right after download.
+3. Scripts run unchanged with `--koren /tmp/Nemovitosti`.
+4. **Save step** (every skill, after every output): `kopie.py zmeny` lists new and changed files;
+   new ones are created on Drive in the same path, changed ones replaced; nothing is deleted. The
+   registry is re-downloaded just before saving and the change replayed if someone else changed it.
+5. **`nemovitosti.py zaznamenat`** stores in the registry what is done and when the case was last
+   worked on, so the overview is right without downloading every folder. This also gives every work
+   skill a record of finishing ([gap 1](#33-where-state-lives) is still open for the CRM).
+6. Older versions are kept by saving the old content as a new dated file, never by renaming.
+7. A local folder (Claude Code) skips the copy; without Drive and folders, skills use attachments.
 ---
 
 ## 4. Roadmap
@@ -267,6 +281,7 @@ Drive app) all come from Drive, so the plugin builds none of that itself.
 | #4 | NAVOD (cs) / GUIDE (en), first setup, Windows / macOS / Linux |
 | #5 Vlna 2a | `asistentka` (mail, viewings, CRM, tasks), this roadmap, and the review fixes below |
 | #7 | Scripts run in the Claude app's cloud container: shared `pdf.py`, offline address lookup, first setup for the container (0.5.1) |
+| #8 | Property folders on Google Drive through the connector: working copy, `kopie.py`, save step in every skill, `nemovitosti.py zaznamenat` (0.6.0) |
 
 ### 4.2 Done: wave 2a — `asistentka` (PR #5)
 
@@ -592,6 +607,7 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 11. 12. 2026 | Designed from scratch: built skills and layouts may be rewritten until the owner says otherwise |
 | 11. 12. 2026 | **Main target is the Claude app** (computer and phone); Claude Code is for building and testing. Every script runs in the app's cloud container ([3.6](#36-where-it-runs)) |
 | 11. 12. 2026 | **Install through Add marketplace** in the Claude app from this repository (`macmorn/airealitniakademie-makler`); Claude Code commands only for developers |
+| 11. 12. 2026 | Skills work on Drive through a working copy in the container and a save step after every output (PR #8) |
 | 11. 12. 2026 | **Google Drive connector required**; skills reach the files only through it, so storage, sync, backup and phone access come from Drive ([3.7](#37-requirement-the-data-lives-in-google-drive)) |
 
 ---
