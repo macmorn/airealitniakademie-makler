@@ -5,28 +5,36 @@ Mluví česky, vyká a řídí se českými pravidly a portály. (English versio
 
 ## 1. Instalace
 
-Plugin se instaluje v **aplikaci Claude Code** (desktop; Windows, macOS i Linux).
+Plugin se instaluje v **aplikaci Claude** (claude.ai v prohlížeči nebo aplikace Claude na
+počítači). Patří k vašemu účtu, takže ho pak máte všude, kde jste přihlášeni.
 
-1. Otevřete Claude Code a jako pracovní složku zvolte složku, kde chcete mít nemovitosti
-   (třeba `Dokumenty/Reality`).
-2. Napište tyto dva příkazy:
+1. **Zapněte spouštění kódu:** Nastavení → Capabilities → **Code execution and file creation**.
+   Bez něj dovednosti neběží.
+2. **Přidejte plugin:** v levém panelu **Customize → Plugins → Add → Add marketplace → Add from
+   a repository**, zadejte `macmorn/airealitniakademie-makler` a potvrďte. Pak u pluginu
+   **Airealitniakademie Makléř** klikněte na **Add**.
+3. **Připojte konektory** (Nastavení → Connectors): **Google Drive je povinný**, na něm plugin
+   vede složku `Nemovitosti` se všemi vašimi nemovitostmi, dostupnou z počítače i z telefonu.
+   Pro asistentku dále Gmail a Google Kalendář, nebo Microsoft 365.
+4. **Zatím:** práce se složkou přes Google Drive se teprve připravuje. Do té doby v **Cowork**
+   zvolte složku na Google Disku synchronizovanou do počítače (Google Drive pro počítač);
+   v běžné konverzaci plugin pracuje s přiloženými soubory.
+5. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (knihovny pro
+   PDF a tabulky), **jednou se zeptá**, zda chybějící doinstalovat, a výsledek si zapamatuje.
+   Bez knihoven plugin funguje, jen místo PDF dodá HTML.
 
-   ```
-   /plugin marketplace add macmorn/airealitniakademie-makler
-   /plugin install airealitniakademie-makler@airealitniakademie
-   ```
+Nové verze vydáváme do stejného úložiště. V aplikaci Claude v telefonu by plugin měl být také,
+protože patří k účtu; to teprve ověřujeme.
 
-3. Restartujte Claude Code (nebo otevřete novou konverzaci).
-4. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (Python a
-   knihovny pro PDF a tabulky), **jednou se zeptá**, zda chybějící doinstalovat, a výsledek
-   si zapamatuje. Když Python chybí, nabídne jeho instalaci. Bez knihoven plugin funguje,
-   jen místo PDF dodá HTML.
+### Pro vývojáře: Claude Code
 
-Aktualizace na novou verzi: `/plugin marketplace update airealitniakademie`.
+```
+/plugin marketplace add macmorn/airealitniakademie-makler
+/plugin install airealitniakademie-makler@airealitniakademie
+```
 
-*Náhradní cesta:* tam, kde příkazy `/plugin` nejsou (aplikace Claude, Cowork), lze nahrát
-ZIP pluginu přes **Customize → Plugins → Add → Upload plugin**. Instalace knihoven tam
-nemusí být možná; plugin pak řekne, co nebude umět.
+Aktualizace: `/plugin marketplace update airealitniakademie`. Pluginy přidané v aplikaci Claude
+se do Claude Code přenesou samy po přihlášení stejným účtem.
 
 ## 2. Jak se s pluginem pracuje
 

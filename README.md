@@ -30,7 +30,11 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 ## Instalace
 
 Podrobný návod k instalaci, práci a testování je v [NAVOD.md](NAVOD.md) (anglicky [GUIDE.md](GUIDE.md)).
-V aplikaci Claude Code:
+V aplikaci Claude: **Customize → Plugins → Add → Add marketplace → Add from a repository**,
+zadat `macmorn/airealitniakademie-makler` a u pluginu kliknout na **Add** (zapnuté spouštění kódu,
+připojený konektor Google Drive).
+
+V Claude Code:
 
 ```
 /plugin marketplace add macmorn/airealitniakademie-makler

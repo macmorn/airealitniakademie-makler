@@ -107,8 +107,8 @@ airealitniakademie-makler/
 ### 3.2 The realtor's working root (in their Google Drive)
 
 Today the skills look for this folder on the computer's disk. By the requirement in
-[3.7](#37-requirement-the-data-lives-in-google-drive) it lives in Google Drive, synced to the computer
-and reached from the phone through the Drive connector.
+[3.7](#37-requirement-the-data-lives-in-google-drive) it lives in Google Drive, and skills reach it
+through the required Google Drive connector on every device.
 
 ```
 Nemovitosti/
@@ -185,7 +185,7 @@ between conversations.
 
 | Environment | What works |
 |---|---|
-| **Claude app, Chat and Cowork** (ZIP upload; main target) | Skills and scripts in the cloud container, connectors, artifact CRM; Cowork adds a local folder and **scheduled assistant runs** (only while the app is open) |
+| **Claude app, Chat and Cowork** (Add marketplace from this repository; main target) | Skills and scripts in the cloud container, connectors (Google Drive required), artifact CRM; Cowork adds **scheduled assistant runs** (only while the app is open) |
 | **Claude on the phone** (iOS / Android app) | Planned per [3.7](#37-requirement-the-data-lives-in-google-drive): look-ups and small additions through the Google Drive connector and the CRM; no scheduled runs. Whether uploaded skills appear in the phone app is unverified ([7.4](#74-still-unverified)) |
 | **Claude Code** (build and test) | Everything: folders, scripts, plugin install via marketplace |
 | **Plain chat without files** | Skills work from attachments; no folders; one Claude project per property recommended |
@@ -208,46 +208,51 @@ the realtor's Google Drive. The realtor and Claude must be able to reach it **fr
 the computer**. The CRM is a claude.ai artifact and is already reachable from both. Local-only storage
 is not a target.
 
-**Two ways Claude reaches the folder**
+**The Google Drive connector is required** and is the one way skills reach the files, on the computer
+and the phone alike. Install asks for it ([NAVOD.md](NAVOD.md)); without it the plugin works only with
+attached files. Storage, sync between devices, backup and access from the realtor's phone (Google
+Drive app) all come from Drive, so the plugin builds none of that itself.
 
-| | Computer | Phone (and claude.ai on the web) |
-|---|---|---|
-| How | Google Drive for desktop syncs `Nemovitosti/` to a normal path, e.g. `~/Library/CloudStorage/GoogleDrive-…/My Drive/Nemovitosti` | Claude's Google Drive connector |
-| What works | Everything that works today: scripts, registry, PDFs, the assistant's scheduled runs. Only the path changes. | Search, read, create files, upload any file type ([help article](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [connector docs](https://claude.com/docs/connectors/google/drive)). Scripts do not run on Drive directly: Claude copies a file into its sandbox and writes the result back. |
-| Used for | Heavy work: market research, valuation, seller pitch PDF, investment analysis, listing, scheduled assistant runs | Work away from the desk: case status and next viewing, read the property card, add a note or photo after a viewing, approve a draft reply |
+| | How it works |
+|---|---|
+| Reading | Search the `Nemovitosti` folder, read any file in it (Markdown, JSON, PDF, photos, documents the realtor added) |
+| Writing | Create files and update files Claude created ([help article](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [connector docs](https://claude.com/docs/connectors/google/drive)) |
+| Scripts | Claude copies the inputs from Drive into the app's cloud container, runs the script there ([3.6](#36-where-it-runs)) and saves the result back to Drive |
+| Computer sync (optional) | Google Drive for desktop may also sync the folder to the computer for the realtor's own use; skills still go through the connector |
 
 **Rules every skill follows** (to be written into `references/slozka.md` when built):
 
-1. **Finding the root.** On the computer: the synced Drive path first, then the existing search order.
-   On the phone: the folder named `Nemovitosti` through the connector. Remember where it was found.
-2. **Phone writes add files, never edit them.** A note or photo from the phone is a new file, e.g.
-   `poznamky/2026-12-11 prohlídka.md` or a photo in `fotky/`. The next computer-side run (the assistant
-   or the skill that owns the data) folds it into `nemovitost.md`, the CRM or `stav.md`.
-3. **Shared files survive two writers.** The registry and other shared files are small and rewritten
-   whole. A Drive conflict copy is detected and merged, not silently ignored.
-4. **Readable on the phone.** Whatever the realtor opens on the phone reads well in the Google Drive app:
+1. **Finding the root.** The folder `Nemovitosti` in the realtor's Drive, found through the connector;
+   created by `zacit` on first use. Remember its id.
+2. **Every write goes through the connector.** Then every file the plugin writes is one Claude created,
+   which the connector can update later. Writing the same files through a synced folder (Cowork,
+   Claude Code) would create files the connector may not be allowed to update, so skills don't.
+3. **What the realtor adds by hand is read-only.** Photos, scans and documents the realtor drops into
+   a folder were not created by Claude: the connector can read them but not move, rename or delete
+   them. Skills refer to them where they are and never reorganise them; a mail attachment the
+   assistant saves is a new file Claude creates in `doklady/`.
+4. **Shared files survive two writers.** The registry and other shared files are small and rewritten
+   whole. Before writing, read the current version; never write from a copy read earlier in the
+   conversation.
+5. **Readable on the phone.** Whatever the realtor opens in the Google Drive app reads well there:
    short, most important first. Which outputs need a PDF or Google Doc version instead of Markdown is
    open.
-5. **No script, no guess.** Scripts run in the app's cloud container on the phone too
-   ([3.6](#36-where-it-runs)): Claude copies the inputs from Drive into the container, runs the
-   script and saves the result back. If a script cannot run, the skill says so and leaves the step for
-   the computer or the next assistant run; it never computes in its head.
-6. **Scheduled runs stay on the computer.** The assistant's runs need the desktop app open; the phone
-   only triggers manual look-ups.
+6. **No script, no guess.** If a script cannot run, the skill says so and leaves the step for later; it
+   never computes in its head.
+7. **Scheduled runs stay on the computer.** The assistant's runs need the desktop app open; the phone
+   only triggers manual work.
 
 **Verify before building** (also in [7.4](#74-still-unverified)):
 
-- The connector can only change files Claude created; moving, sharing or deleting other files fails.
-  Do files written on the computer through Drive sync count as Claude's? If not, the phone can read
-  `stav.md` and the registry but not update them, and cannot move a mail attachment into `doklady/`.
-  This decides how much the phone can write and is the first thing to test.
-- Which Drive connector tools work in the Claude mobile app, and whether skills with scripts run there.
-- Uploading a photo taken on the phone into a given property folder.
+- Updating a file Claude created earlier, from a later conversation and from the phone.
+- That files the realtor added by hand can be read, including photos and PDFs, and copied into the
+  container for scripts.
+- Which Drive connector tools work in the Claude phone app.
+- Creating a file inside a given subfolder (e.g. `doklady/`) and creating folders.
 - How the Drive app on the phone shows `.md` files.
 
-**Not built yet.** The skills still assume a folder on the computer's disk. Turning these rules into
-`references/slozka.md` and the skills is open work.
-
+**Not built yet.** The skills still assume a folder on disk. Turning these rules into
+`references/slozka.md`, the scripts' input and output and the skills is open work.
 ---
 
 ## 4. Roadmap
@@ -559,7 +564,7 @@ Bezrealitky; Seznam IMAP and app passwords; WhatsApp export as an input; Outlook
 whether Czech realtors mostly work for the seller. Google Drive on the phone: whether the connector can
 update or move files written on the computer through sync, which connector tools and skill scripts
 work in the mobile app, photo upload into a property folder, `.md` display in the Drive app
-([3.7](#37-requirement-the-data-lives-in-google-drive)). Claude app container: which PDF route works there (Playwright, a system Chromium or WeasyPrint after
+([3.7](#37-requirement-the-data-lives-in-google-drive)). Plugin installed in the app: whether skills can read files outside their own folder (shared `references/`, `<skill>/../zacit/scripts/`); if not, a release must copy the shared files into each skill. Claude app container: which PDF route works there (Playwright, a system Chromium or WeasyPrint after
 `pip install`); whether skills reach ČÚZK and Mapy.com from the container. Phone app: the help pages
 list plugins for web chat, the desktop Chat tab and Cowork, and skills need code execution, which the
 phone app has; none says uploaded skills or plugins show up on the phone — test on a device.
@@ -583,9 +588,11 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 11. 12. 2026 | This ROADMAP.md is the single guiding document while building; deleted before publishing |
 | 11. 12. 2026 | PR #5 merged into main together with this roadmap and the four review fixes ([4.2](#42-done-wave-2a--asistentka-pr-5)) |
 | 11. 12. 2026 | Research report and notes added under `docs/research/`; flat layout kept, dev docs removed before sharing |
-| 11. 12. 2026 | **Data in Google Drive, reachable from phone and computer** ([3.7](#37-requirement-the-data-lives-in-google-drive)); computer via Drive sync, phone via the Drive connector |
+| 11. 12. 2026 | **Data in Google Drive, reachable from phone and computer** ([3.7](#37-requirement-the-data-lives-in-google-drive)); first planned as computer sync + phone connector, replaced the same day by the required connector (below) |
 | 11. 12. 2026 | Designed from scratch: built skills and layouts may be rewritten until the owner says otherwise |
 | 11. 12. 2026 | **Main target is the Claude app** (computer and phone); Claude Code is for building and testing. Every script runs in the app's cloud container ([3.6](#36-where-it-runs)) |
+| 11. 12. 2026 | **Install through Add marketplace** in the Claude app from this repository (`macmorn/airealitniakademie-makler`); Claude Code commands only for developers |
+| 11. 12. 2026 | **Google Drive connector required**; skills reach the files only through it, so storage, sync, backup and phone access come from Drive ([3.7](#37-requirement-the-data-lives-in-google-drive)) |
 
 ---
 

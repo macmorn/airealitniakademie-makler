@@ -5,28 +5,36 @@ It speaks Czech, uses the formal "vy", and follows Czech rules and portals. (Cze
 
 ## 1. Install
 
-Install the plugin in the **Claude Code desktop app** (Windows, macOS or Linux).
+Install the plugin in the **Claude app** (claude.ai in the browser or the Claude desktop app). It
+belongs to your account, so you then have it everywhere you are signed in.
 
-1. Open Claude Code and pick the folder where you want to keep your properties as the working
-   folder (for example `Documents/Reality`).
-2. Type these two commands:
+1. **Turn on code execution:** Settings → Capabilities → **Code execution and file creation**.
+   Skills do not run without it.
+2. **Add the plugin:** in the left sidebar **Customize → Plugins → Add → Add marketplace → Add from
+   a repository**, enter `macmorn/airealitniakademie-makler` and confirm. Then click **Add** on
+   **Airealitniakademie Makléř**.
+3. **Connect connectors** (Settings → Connectors): **Google Drive is required**; the plugin keeps
+   the `Nemovitosti` folder with all your properties there, reachable from computer and phone. For
+   the assistant also Gmail and Google Calendar, or Microsoft 365.
+4. **For now:** working with the folder through Google Drive is still being built. Until then, in
+   **Cowork** pick a Google Drive folder synced to your computer (Google Drive for desktop); in a
+   normal chat the plugin works from attached files.
+5. Type **"začít"** ("start"). On first run the plugin checks what it needs (libraries for PDF and
+   spreadsheets), **asks once** whether to install what is missing, and remembers the result.
+   Without the libraries the plugin still works; it delivers HTML instead of PDF.
 
-   ```
-   /plugin marketplace add macmorn/airealitniakademie-makler
-   /plugin install airealitniakademie-makler@airealitniakademie
-   ```
+New versions are released to the same repository. Because the plugin belongs to your account it
+should also be in the Claude phone app; we are still verifying that.
 
-3. Restart Claude Code (or open a new conversation).
-4. Type **"začít"** ("start"). On first run the plugin checks what it needs (Python and the
-   libraries for PDF and spreadsheets), **asks once** whether to install what is missing, and
-   remembers the result. If Python itself is missing, it offers to install it. Without the
-   libraries the plugin still works; it delivers HTML instead of PDF.
+### For developers: Claude Code
 
-To update to a new version: `/plugin marketplace update airealitniakademie`.
+```
+/plugin marketplace add macmorn/airealitniakademie-makler
+/plugin install airealitniakademie-makler@airealitniakademie
+```
 
-*Fallback:* where `/plugin` commands are not available (Claude app, Cowork), the plugin ZIP can be
-uploaded via **Customize → Plugins → Add → Upload plugin**. Installing libraries may not be
-possible there; the plugin then says what it cannot do.
+To update: `/plugin marketplace update airealitniakademie`. Plugins added in the Claude app reach
+Claude Code by themselves when you sign in with the same account.
 
 ## 2. The intended way of working
 
