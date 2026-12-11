@@ -10,6 +10,10 @@ Použití:
     python3 nemovitosti.py najit "vinohradska"
     python3 nemovitosti.py zalozit --adresa "Vinohradská 12, Praha 2" --klient Novák --druh prodej [--typ byt]
     python3 nemovitosti.py uzavrit "Novák – Vinohradská 12"
+    python3 nemovitosti.py zaznamenat "Novák – Vinohradská 12" --vystup oceneni
+
+Na Google Disku pracuje skript s pracovní kopií (viz references/slozka.md): co je hotové
+a kdy se naposledy pracovalo, si proto rejstřík pamatuje sám (`zaznamenat`), ne jen podle souborů.
 """
 
 from __future__ import annotations
@@ -101,8 +105,9 @@ def srovnej(koren: Path, rejstrik: dict) -> bool:
     return zmena
 
 
-def hotove(slozka: Path) -> list[str]:
-    return [nazev for soubor, nazev in VYSTUPY if (slozka / soubor).exists()]
+def hotove(slozka: Path, ulozene: list[str] | None = None) -> list[str]:
+    ulozene = ulozene or []
+    return [nazev for soubor, nazev in VYSTUPY if nazev in ulozene or (slozka / soubor).exists()]
 
 
 def posledni_zmena(slozka: Path) -> str | None:
@@ -116,7 +121,8 @@ def prehled(koren: Path, rejstrik: dict, vse: bool = False) -> list[dict]:
         if not vse and n.get("stav") == "uzavreno":
             continue
         slozka = koren / n["slozka"]
-        radky.append({**n, "hotovo": hotove(slozka), "posledni_zmena": posledni_zmena(slozka)})
+        zmena = max(filter(None, (n.get("posledni_zmena"), posledni_zmena(slozka))), default=None)
+        radky.append({**n, "hotovo": hotove(slozka, n.get("hotovo")), "posledni_zmena": zmena})
     radky.sort(key=lambda r: r["posledni_zmena"] or "", reverse=True)
     return radky
 
@@ -164,6 +170,7 @@ def zalozit(koren: Path, adresa: str, klient: str, druh: str, typ: str = "") -> 
         "typ": typ,
         "stav": "aktivni",
         "zalozeno": dnes(),
+        "posledni_zmena": dnes(),
     }
     rejstrik["nemovitosti"].append(zaznam)
     uloz(koren, rejstrik)
@@ -175,6 +182,22 @@ def uzavrit(koren: Path, slozka: str) -> dict:
     for n in rejstrik["nemovitosti"]:
         if nfc(n["slozka"]) == nfc(slozka):
             n["stav"] = "uzavreno"
+            uloz(koren, rejstrik)
+            return n
+    raise ValueError(f"Nemovitost „{slozka}“ v rejstříku není.")
+
+
+def zaznamenat(koren: Path, slozka: str, vystup: str = "") -> dict:
+    """Zapíše do rejstříku, že se na nemovitosti dnes pracovalo, a případně hotový výstup."""
+    nazvy = {Path(soubor).stem: nazev for soubor, nazev in VYSTUPY}
+    if vystup and vystup not in nazvy:
+        raise ValueError(f"Neznámý výstup „{vystup}“; povolené: {', '.join(nazvy)}.")
+    rejstrik = nacti(koren)
+    for n in rejstrik["nemovitosti"]:
+        if nfc(n["slozka"]) == nfc(slozka):
+            n["posledni_zmena"] = dnes()
+            if vystup and nazvy[vystup] not in n.setdefault("hotovo", []):
+                n["hotovo"].append(nazvy[vystup])
             uloz(koren, rejstrik)
             return n
     raise ValueError(f"Nemovitost „{slozka}“ v rejstříku není.")
@@ -212,6 +235,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--typ", default="")
     p = sub.add_parser("uzavrit")
     p.add_argument("slozka")
+    p = sub.add_parser("zaznamenat")
+    p.add_argument("slozka")
+    p.add_argument("--vystup", default="", help="pruzkum-trhu, oceneni, nabidka, investice nebo inzerat")
     args = parser.parse_args(argv)
     koren = Path(args.koren)
 
@@ -234,6 +260,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.prikaz == "uzavrit":
             zaznam = uzavrit(koren, args.slozka)
             print(f"Uzavřeno: {zaznam['slozka']}")
+        elif args.prikaz == "zaznamenat":
+            zaznam = zaznamenat(koren, args.slozka, args.vystup)
+            print(f"Zaznamenáno: {zaznam['slozka']} ({', '.join(zaznam.get('hotovo', [])) or 'bez výstupu'})")
     except (OSError, json.JSONDecodeError, ValueError) as e:
         print(f"Chyba: {e}", file=sys.stderr)
         return 2

@@ -14,12 +14,10 @@ belongs to your account, so you then have it everywhere you are signed in.
    a repository**, enter `macmorn/airealitniakademie-makler` and confirm. Then click **Add** on
    **Airealitniakademie Makléř**.
 3. **Connect connectors** (Settings → Connectors): **Google Drive is required**; the plugin keeps
-   the `Nemovitosti` folder with all your properties there, reachable from computer and phone. For
+   the `Nemovitosti` folder with all your properties there, reachable from computer and phone. It
+   creates the folder itself; what you put there yourself (photos, documents) it only reads, never moves. For
    the assistant also Gmail and Google Calendar, or Microsoft 365.
-4. **For now:** working with the folder through Google Drive is still being built. Until then, in
-   **Cowork** pick a Google Drive folder synced to your computer (Google Drive for desktop); in a
-   normal chat the plugin works from attached files.
-5. Type **"začít"** ("start"). On first run the plugin checks what it needs (libraries for PDF and
+4. Type **"začít"** ("start"). On first run the plugin checks what it needs (libraries for PDF and
    spreadsheets), **asks once** whether to install what is missing, and remembers the result.
    Without the libraries the plugin still works; it delivers HTML instead of PDF.
 
@@ -110,3 +108,5 @@ Screenshots and generated files (PDF, `inzerat.md`) help most. Send feedback to 
 - Deal deadline tracking is being prepared. Marketing materials and a property website will come
   later through the VisuGenie service.
 - The assistant runs only while the Claude app is open (scheduled tasks otherwise wait).
+- Saving to Google Drive is new and not yet tried in the Claude app. If a file is not saved, the
+  plugin says so and offers it for download; tell us what happened.

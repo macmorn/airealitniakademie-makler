@@ -34,8 +34,10 @@ Nastavení se opakuje jen na požádání („zkontroluj instalaci“).
 
 ## 1. Najdi pracovní kořen a ukaž nemovitosti
 
-Kořen najdi podle [složky nemovitosti](../../references/slozka.md#pracovní-kořen-a-rejstřík)
-(paměť → `Nemovitosti/` v pracovní složce → založit). Pak spusť:
+Kořen najdi podle [složky nemovitosti](../../references/slozka.md#pracovní-kořen-a-rejstřík):
+složka `Nemovitosti` na Google Disku (založ ji, když není), jinak místní složka. Na Disku nejdřív
+připrav [pracovní kopii](../../references/slozka.md#google-disk-pracovní-kopie) kořene; `<kořen>`
+je pak `/tmp/Nemovitosti`. Pak spusť:
 
 ```bash
 python3 <cesta ke skillu>/scripts/nemovitosti.py --koren "<kořen>" seznam
@@ -89,11 +91,12 @@ python3 <cesta ke skillu>/scripts/nemovitosti.py --koren "<kořen>" zalozit \
 ```
 
 Nepotvrzuj název složky předem, jen řekni, kde je. Do `nemovitost.md` dopiš, co už víš,
-se štítky původu. Při prvním založení kořene nabídni uložení cesty do paměti (viz
-[Paměť](../../references/slozka.md#paměť)).
+se štítky původu. Na Disku pak novou složku s `nemovitost.md` a rejstřík ulož zpět podle
+[Uložení](../../references/slozka.md#uložení). Při prvním založení kořene si zapamatuj, kde
+je (viz [Paměť](../../references/slozka.md#paměť)).
 
-V běžné konverzaci bez přístupu ke složkám složky nezakládej; doporuč jeden projekt Claude
-na nemovitost a pokračuj v konverzaci.
+Bez Disku i bez místní složky složky nezakládej a pokračuj s přílohami (viz
+[Bez Disku a bez složek](../../references/slozka.md#bez-disku-a-bez-složek)).
 
 ## 5. Předej práci
 

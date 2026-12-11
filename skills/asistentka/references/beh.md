@@ -2,7 +2,8 @@
 
 Spouští ho naplánovaná úloha („plánovaný běh“), makléř („projdi poštu“, „co je nového“)
 nebo zkušební sada („zkušební běh“, viz [evals](../evals/README.md)).
-Pracovní soubory dávej do `<kořen>/.asistentka/` (skrytá složka, rejstřík ji ignoruje).
+Pracovní soubory dávej do `<kořen>/.asistentka/` (skrytá složka, rejstřík ji ignoruje; na Disk
+se neukládá).
 
 **Nikdy:** neodesílej e-mail, nepotvrzuj pozvánky jménem makléře, nemaž zprávy, neměň
 `faze` ani pole z `upraveno_maklerem`.
@@ -115,6 +116,8 @@ Podle [úkolů](ukoly.md): úkoly z pošty, návrhy fází, `pripominky.py`, co 
    Texty připomínek piš lidsky: „Paní Malá čeká 3 pracovní dny na odpověď (Slezská 5).“
 4. `behy/b_…` s počty a `zmeny` (krátké věty: „Nový klient Jan Dvořák (Vinohradská 12)“).
 5. `stav/beh` → `posledni_beh` = začátek běhu; při úplném běhu `posledni_uplny` = dnešek.
+6. **Soubory ulož** podle [Uložení](../../../references/slozka.md#uložení): `stav.md`, přílohy,
+   `katastr.md`, `okoli.md`; u dotčených nemovitostí `zaznamenat` bez `--vystup`.
 
 ## 7. Co říct
 

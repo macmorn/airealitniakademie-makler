@@ -73,6 +73,21 @@ class TestNemovitosti(unittest.TestCase):
         _, text = self.spust("seznam", "--vse")
         self.assertIn("uzavřeno", text)
 
+    def test_zaznamenat_plati_i_v_pracovni_kopii_bez_souboru(self):
+        # pracovní kopie z Disku: složka je jen prázdná, hotové výstupy zná rejstřík
+        self.spust("zalozit", "--adresa", "Vinohradská 12, Praha 2", "--klient", "Novák")
+        self.assertEqual(self.spust("zaznamenat", "Novák – Vinohradská 12", "--vystup", "oceneni")[0], 0)
+        (self.koren / "Novák – Vinohradská 12" / "nemovitost.md").unlink()
+        _, out = self.spust("seznam", "--json")
+        radek = json.loads(out)[0]
+        self.assertEqual(radek["hotovo"], ["ocenění"])
+        self.assertEqual(radek["posledni_zmena"], n.dnes())
+        self.assertFalse(radek["chybi_na_disku"])
+
+    def test_zaznamenat_neznamy_vystup(self):
+        self.spust("zalozit", "--adresa", "Vinohradská 12, Praha 2", "--klient", "Novák")
+        self.assertEqual(self.spust("zaznamenat", "Novák – Vinohradská 12", "--vystup", "letak")[0], 2)
+
     def test_neznamy_druh(self):
         with redirect_stdout(io.StringIO()), unittest.mock.patch("sys.stderr", io.StringIO()):
             kod = n.main(["--koren", str(self.koren), "zalozit", "--adresa", "X 1", "--druh", "leasing"])
