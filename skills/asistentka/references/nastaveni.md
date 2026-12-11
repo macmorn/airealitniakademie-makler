@@ -14,8 +14,10 @@ Když už `asistentka.md` existuje, ukaž aktuální nastavení a zeptej se, co 
    Nastavení → Konektory a připojte <Gmail a Google Kalendář / Microsoft 365>. Pak napište
    ‚hotovo‘.“ Bez funkční pošty a kalendáře nastavení nedokončuj.
 2. **Výchozí místo.** „Odkud vyrážíte na prohlídky? Adresa kanceláře nebo domova.“
-   Spusť `python3 <skill>/scripts/dojezdy.py geokoduj "<adresa>"`. Když vrátí chybu,
-   požádej o přesnější adresu (ulice, číslo, obec). Ukaž makléři `adresa_ruian`
+   Spusť `python3 <skill>/scripts/dojezdy.py geokoduj "<adresa>"`. Když vrátí chybu
+   s `url` (skript nemá síť, např. v cloudovém kontejneru), stáhni tu adresu nástrojem pro web,
+   ulož odpověď do `.asistentka/ruian.json` a spusť znovu s `--odpoved` na ten soubor. Když
+   vrátí jinou chybu, požádej o přesnější adresu (ulice, číslo, obec). Ukaž makléři `adresa_ruian`
    z výsledku a nech ji potvrdit.
 3. **Prohlídky.** Nabídni výchozí a nech upravit: „Prohlídky dělám po–pá 9:00–18:00, trvají
    30 minut, mezi schůzkami chci 15 minut rezervu, jezdím autem. Sedí to?“

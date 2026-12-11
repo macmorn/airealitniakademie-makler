@@ -7,7 +7,8 @@
    načti kalendář na `dni_dopredu` (10) pracovních dní: Google `list_events` /
    Outlook `outlook_calendar_search`. Každá událost → `{zacatek, konec, misto_id}`;
    místo: událost na adrese některé nemovitosti dostane `misto_id` = id té nemovitosti
-   (ne `u_N`). Jiné adresy geokóduj (`dojezdy.py geokoduj`) a dej jim id `u_<pořadí>`, ale
+   (ne `u_N`). Jiné adresy geokóduj (`dojezdy.py geokoduj`; bez sítě ve skriptu přes `--odpoved` jako
+   v [nastavení](nastaveni.md)) a dej jim id `u_<pořadí>`, ale
    jen adresy, které obsahují obec; ověř, že `adresa_ruian` ve výsledku obsahuje stejnou
    obec, jinak místo ber jako neznámé (`misto_id: null`). Bez adresy také `misto_id: null`. Celodenní události, které nejsou „volno“,
    ber jako celý den obsazený. Předběžné rezervace (`? Prohlídka …`) jsou obsazené.

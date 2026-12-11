@@ -26,7 +26,7 @@ class TestPriprava(unittest.TestCase):
         vystup = io.StringIO()
         with (
             unittest.mock.patch.object(p, "modul_funguje", side_effect=funguje),
-            unittest.mock.patch.object(p, "chromium_je", return_value="playwright" not in chybi_moduly),
+            unittest.mock.patch.object(p.pdf, "dostupne", return_value=[] if "pdf" in chybi_moduly else ["x"]),
             unittest.mock.patch.object(
                 p, "instalovat", return_value={"nainstalovano": [], "selhalo": {"x": "bez sítě"}}
             ),
@@ -43,21 +43,21 @@ class TestPriprava(unittest.TestCase):
         self.assertTrue((self.koren / p.ZAZNAM).exists())
 
     def test_neco_chybi_kontrola_neulozi(self):
-        _, v = self.spust("zkontrolovat", chybi_moduly=("weasyprint",))
+        _, v = self.spust("zkontrolovat", chybi_moduly=("matplotlib",))
         self.assertFalse(v["hotovo"])
-        self.assertEqual(v["chybi"], ["weasyprint"])
+        self.assertEqual(v["chybi"], ["matplotlib"])
         self.assertFalse((self.koren / p.ZAZNAM).exists())
 
     def test_neuspesna_instalace_zapise_omezeni(self):
-        _, v = self.spust("instalovat", chybi_moduly=("playwright", "openpyxl"))
+        _, v = self.spust("instalovat", chybi_moduly=("pdf", "openpyxl"))
         self.assertTrue(v["hotovo"])
-        self.assertIn("náborová nabídka jako HTML místo PDF", v["omezeni"])
+        self.assertIn("náborová nabídka a investiční analýza jako HTML místo PDF", v["omezeni"])
         self.assertIn("investiční analýza bez XLSX", v["omezeni"])
         ulozeno = json.loads((self.koren / p.ZAZNAM).read_text(encoding="utf-8"))
         self.assertEqual(ulozeno["selhalo"], {"x": "bez sítě"})
 
     def test_odmitnuti_se_zapamatuje(self):
-        _, v = self.spust("odmitnout", chybi_moduly=("weasyprint",))
+        _, v = self.spust("odmitnout", chybi_moduly=("pdf",))
         self.assertTrue(v["odmitnuto"])
         self.assertTrue((self.koren / p.ZAZNAM).exists())
 

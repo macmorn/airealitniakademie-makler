@@ -2,6 +2,7 @@
 
 import unittest
 import unittest.mock
+from pathlib import Path
 
 import dojezdy
 
@@ -141,7 +142,25 @@ class TestDojezdy(unittest.TestCase):
                 contextlib.redirect_stdout(buf):
             návrat = dojezdy.main(["geokoduj", "X"])
         self.assertEqual(návrat, 2)
-        self.assertIn("chyba", json.loads(buf.getvalue()))
+        vystup = json.loads(buf.getvalue())
+        self.assertIn("chyba", vystup)
+        self.assertIn("SingleLine=X", vystup["url"])
+
+    def test_main_geokoduj_z_ulozene_odpovedi(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            soubor = Path(tmp) / "ruian.json"
+            soubor.write_text(json.dumps(RUIAN_ODPOVED), encoding="utf-8")
+            buf = io.StringIO()
+            with unittest.mock.patch.object(dojezdy, "_stahni_json", side_effect=AssertionError("bez sítě")), \
+                    contextlib.redirect_stdout(buf):
+                návrat = dojezdy.main(["geokoduj", "Vinohradská 12, Praha 2", "--odpoved", str(soubor)])
+        self.assertEqual(návrat, 0)
+        self.assertIn("1409/12", json.loads(buf.getvalue())["adresa_ruian"])
 
 
 if __name__ == "__main__":

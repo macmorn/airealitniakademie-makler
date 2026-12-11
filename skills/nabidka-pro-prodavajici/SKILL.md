@@ -93,8 +93,8 @@ Až po výslovném schválení.
 2. Postav HTML podle `assets/sablona.html`. Nepoužité stránky vynech, patičky přečísluj.
 3. Fotky odkazuj relativně; na titulní stranu nejlepší fotku interiéru.
 4. Značku kanceláře nastav v `:root` CSS a v `.brand-logo-text`; bez značky nech neutrální.
-5. Sestav: `python3 <cesta ke skillu>/scripts/build_pdf.py nabidka/oceneni.html nabidka/oceneni.pdf`
-   (potřebuje Playwright s Chromiem; když chybí a nejde doinstalovat, předej HTML a řekni to).
+5. Sestav: `python3 <cesta ke skillu>/../zacit/scripts/pdf.py nabidka/oceneni.html nabidka/oceneni.pdf`
+   (zkusí Playwright, Chrome v systému a WeasyPrint; když skončí kódem 2, předej HTML a řekni to).
 6. Podívej se na výsledek: převeď stránky na obrázky (`pdftoppm -png -r 70 …`, je-li k dispozici)
    nebo PDF otevři nástrojem pro čtení a **prohlédni ho**: přetečený text,
    useknuté tabulky, rozbitá diakritika. Stránka má pevnou výšku 297 mm; když se obsah nevejde,
@@ -127,5 +127,5 @@ Nepřidávej varianty ani harmonogram jen proto, že na ně šablona má místo.
 - `assets/podklad-sablona.md` – editovatelný podklad.
 - `assets/sablona.html`, `assets/report.css` – tisková grafika.
 - `scripts/kontrola.py` – kontrola aritmetiky; pouštěj před podkladem i po úpravách.
-- `scripts/build_pdf.py` – HTML → A4 PDF.
+- `../zacit/scripts/pdf.py` – HTML → A4 PDF, sdílené všemi dovednostmi.
 - Metodika ocenění je jen jedna: `../ocenit-nemovitost/references/metody.md`.

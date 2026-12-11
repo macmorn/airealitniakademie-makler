@@ -121,7 +121,8 @@ ani jiné ochrany webu. Nikdy netvrdíme, že jsme otevřeli něco, co jsme neot
 
 ## Spouštění skriptů
 
-Plugin běží na Windows, macOS i Linuxu. Skripty jsou v Pythonu a nepotřebují bash.
+Plugin běží na Windows, macOS i Linuxu a v cloudovém kontejneru aplikace Claude (web, telefon).
+Skripty jsou v Pythonu a nepotřebují bash.
 
 - **Python:** `python3` v příkazech dovedností znamená Python zjištěný při prvním nastavení
   (`spoustec` v `Nemovitosti/.priprava.json`). Když záznam není, zkus postupně `python3`,
@@ -136,6 +137,12 @@ Plugin běží na Windows, macOS i Linuxu. Skripty jsou v Pythonu a nepotřebuj�
   uložil v jiném kódování. Skripty mají vlastní volbu pro výstup (`--output`, `--vystup`, `-o`).
 - **Bez instalace nic neodmítej.** Kde chybí knihovna pro PDF nebo XLSX, dodej HTML nebo
   tabulku v textu a řekni, co chybí (viz `omezeni` v `.priprava.json`).
+- **PDF jen přes `skills/zacit/scripts/pdf.py`.** Zkusí, co prostředí má (Playwright, Chrome
+  v systému, WeasyPrint); kód 2 znamená předat HTML.
+- **Cloudový kontejner** (aplikace Claude bez přístupu k počítači): co se doinstaluje, platí jen
+  pro tuto konverzaci, a skripty nemusí mít přístup na web mimo balíčky. Když PDF neprojde
+  a makléř instalaci neodmítl, zkus jednou `priprava.py … instalovat`, pak dodej HTML. Data z webu
+  (RÚIAN, portály) stahuj nástrojem pro web a skriptu je předej souborem.
 
 ## Zdroje
 

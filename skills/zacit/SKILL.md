@@ -21,8 +21,8 @@ python3 <cesta ke skillu>/scripts/priprava.py --koren "<kořen>" zkontrolovat
 ```
 
 - Když nic nechybí, skript výsledek uloží a pokračuješ bez otázek.
-- Když něco chybí, **zeptej se jednou**: „Pro PDF a tabulky chybí knihovny (…). Mám je
-  nainstalovat? Bez nich dostanete HTML místo PDF.“ Po souhlasu spusť
+- Když něco chybí, **zeptej se jednou**: „Pro PDF, grafy nebo tabulky chybí knihovny (…).
+  Mám je nainstalovat? Bez nich dostanete HTML místo PDF.“ Po souhlasu spusť
   `… priprava.py --koren "<kořen>" instalovat`; při odmítnutí spusť `… odmitnout`
   (zapíše omezení) a dál se neptej.
 - Když instalace selže (bez sítě, uzavřené prostředí aplikace nebo Cowork), skript zapíše
