@@ -87,5 +87,8 @@ Zpětnou vazbu pošlete Antonovi.
 - Sreality někdy stránky pro automatické čtení blokuje; pak plugin požádá o export nebo snímky.
 - Limity textu na iDNES, RealityMix a Bezrealitky nejsou ověřené.
 - Úpravy fotek, videa a půdorysů přes VisuGenie zatím nejsou součástí pluginu.
-- Marketingové materiály a web nemovitosti se připravují.
+- Hlídání termínů obchodu se připravuje. Marketingové materiály a web nemovitosti přijdou
+  později přes službu VisuGenie.
 - Asistentka běží jen při otevřené aplikaci Claude (naplánované úlohy jinak počkají).
+- Přehled zakázek asistentky je artefakt ve vašem účtu Claude a obsahuje jména a kontakty
+  klientů. Za tyto údaje odpovídáte vy; na žádost klienta jeho záznamy odstraňte.

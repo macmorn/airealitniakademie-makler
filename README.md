@@ -58,10 +58,11 @@ potřebují jen Python 3.10+; první nastavení (`zacit`, `scripts/priprava.py`)
 
 ## Další vlny
 
-1. `marketingove-materialy`, `web-nemovitosti`, `hlidat-terminy`.
-2. `odpovedi-zajemcum` po zkušenostech pilotních makléřů.
+1. `hlidat-terminy` (termíny obchodu z českých smluv), pak převzetí zakázky.
+2. Seznam a WhatsApp pro asistentku; rozhodnutí, kde poběží přehled zakázek (CRM).
 
-Úpravy fotek, videa a půdorysů přes VisuGenie se do pluginu přidají, až bude spuštěný jeho konektor.
+Marketingové materiály, web nemovitosti a úpravy fotek, videa a půdorysů přijdou přes službu
+VisuGenie, až bude spuštěný její konektor. Plán a pořadí práce: [ROADMAP.md](ROADMAP.md).
 
 ## Zdroje a licence
 

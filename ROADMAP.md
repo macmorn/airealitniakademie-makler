@@ -1,0 +1,516 @@
+# Airealitniakademie Makléř: goals, structure, roadmap and specs
+
+**The one guiding document for designing and building this plugin.** Every pull request that adds or
+changes a skill updates this file in the same PR. It is a working document for the people building
+the plugin, not for realtors: **delete it before the plugin is published** (realtor-facing text lives
+in `README.md`, `NAVOD.md` and `GUIDE.md`).
+
+Last updated 11. 12. 2026. State described: `main` after PR #5 (version 0.5.0). Written in English;
+skill texts stay Czech.
+
+Contents: [1 Goal and focus](#1-goal-and-focus) · [2 Principles](#2-principles) ·
+[3 Structure](#3-structure) · [4 Roadmap](#4-roadmap) · [5 Specs](#5-specs-what-each-functionality-does) ·
+[6 Definition of done](#6-definition-of-done-for-a-skill) · [7 Open questions](#7-open-questions) ·
+[8 Decision log](#8-decision-log) · [9 Background material](#9-background-material)
+
+---
+
+## 1. Goal and focus
+
+**Goal.** Claude skills that guide a Czech realitní makléř through the everyday work of a sale or
+a letting and do the heavy lifting with them. Czech language, Czech law, Czech portals from the start.
+The guiding rule for every decision: **what makes the realtor's day smoothest** — one install, one
+menu, no question asked twice, the same numbers in every output, nothing sent without them.
+
+**Current focus (11. 12. 2026): organisational work.** Running the case from first contact to the
+handover: mail, viewings, clients, tasks, documents, contracts and deadlines, with a CRM to keep it
+together.
+
+**Not in this plugin for now:** marketing materials (leták, exposé, social posts), the property
+website, photo / video / floor-plan work. These will run through the VisuGenie service and its MCP
+connector and join later (see [4.5](#45-parked-runs-through-the-visugenie-service-and-mcp)).
+
+**CRM: in, but its backend is open.** The CRM from PR #5 is accepted as the working version. Where
+it finally runs and how its data is structured on the backend side stay open (see [7.1](#71-crm-backend-open)).
+
+---
+
+## 2. Principles
+
+These are already written into the shared files; this is the short version.
+
+1. **Czech first:** vykání, Czech skill names, minimum anglicisms, Czech number and date formats
+   (`references/styl.md`).
+2. **Work starts with a property:** every skill first identifies the property folder, reads it, asks
+   only for what is missing, saves its result back (`references/slozka.md`).
+3. **Evidence over opinion:** every fact carries its origin label (viděno / uvedl uživatel /
+   inzerát uvedl / doklad / odhad); asking prices are never presented as sale prices.
+4. **Draft → approval → final:** text first, PDF or anything external only after the realtor's yes.
+5. **Scripts calculate, the model talks:** medians, valuations, cash flow, viewing slots, reminders
+   and deadlines are computed by tested scripts.
+6. **Compliance as fixed slots and checks:** PENB class (G when missing), broker name with IČ, one
+   all-in price, property type from the kolaudace, labelled area type (`references/pravidla.md`).
+7. **Nothing leaves without permission:** no sending, publishing, signing, paying, or contacting third
+   parties. The plugin writes drafts and tentative calendar holds; the realtor sends and confirms.
+8. **How we speak about the law:** "Vychází z právní úpravy ke dni [datum]; podrobné posouzení vám dá
+   váš advokát nebo notář." once per output; § numbers on every legal date; clauses are "stojí za
+   kontrolu s advokátem", never "neplatné"; the safer reading where the law is unclear. The
+   "verified as of" date lives only in `references/pravidla.md`.
+9. **Sources are paraphrased and linked;** no third-party texts or branding.
+
+---
+
+## 3. Structure
+
+### 3.1 The plugin repository (main, 0.5.0)
+
+```
+airealitniakademie-makler/
+├── .claude-plugin/
+│   ├── plugin.json                      # airealitniakademie-makler, 0.5.0
+│   └── marketplace.json                 # marketplace "airealitniakademie"
+├── README.md · NAVOD.md (cs) · GUIDE.md (en)
+├── ROADMAP.md                           # this file; deleted before publishing
+├── references/                          # shared by every skill
+│   ├── styl.md                          # language, formats, origin labels, how to ask and end
+│   ├── slovnik.md                       # Sreality codelists, areas, PENB, floors, price, listing state
+│   ├── slozka.md                        # working root, registry, property folder, who reads/writes what
+│   └── pravidla.md                      # permission, law talk, advert slots, 39/2020, AML, GDPR, scripts
+└── skills/
+    ├── zacit/                           # menu, registry, first setup
+    │   └── scripts/ nemovitosti.py priprava.py (+ tests)
+    ├── pruzkum-trhu/                    # market evidence
+    │   └── scripts/ souhrn.py (+ test) · references/ postup.md format.md
+    ├── ocenit-nemovitost/               # the one valuation method
+    │   └── scripts/ vypocet.py (+ test) · references/ metody.md vstup-a-fotky.md vystup.md
+    ├── nabidka-pro-prodavajici/         # seller pitch: podklad → A4 PDF
+    │   └── scripts/ kontrola.py build_pdf.py (+ test)
+    ├── analyzovat-investici-do-nemovitosti/  # investment analysis: karta + profil → PDF, XLSX
+    │   └── scripts/ engine.py report.py export_xlsx.py test_kontrolni.py
+    ├── napsat-inzerat/                  # portal fields + popis, compliance check
+    │   └── scripts/ kontrola_inzeratu.py (+ test)
+    └── asistentka/                      # PR #5: mail, viewings, CRM, tasks
+        ├── assets/crm.html              # CRM artifact template
+        ├── references/ nastaveni.md beh.md prohlidky.md ukoly.md crm.md
+        ├── scripts/ casy.py dojezdy.py terminy.py pripominky.py stav.py (+ 5 tests, 67 total)
+        └── evals/                       # 8 sample e-mails, CRM fixture, expected results
+```
+
+### 3.2 The realtor's working root (on their computer)
+
+```
+Nemovitosti/
+├── nemovitosti.json          # registry: which properties exist (zacit/nemovitosti.py)
+├── makler.md                 # broker profile: name, firm, IČ, usual commission, brand
+├── asistentka.md             # assistant settings (PR #5)
+├── .priprava.json            # first-setup result (zacit/priprava.py)
+├── .asistentka/              # assistant working files, CRM template copy (PR #5)
+└── Novák – Vinohradská 12/   # one folder per case: "Příjmení – Ulice číslo"
+    ├── nemovitost.md         # case card, every line with an origin label
+    ├── doklady/              # LV, PENB, contracts…; assistant saves mail attachments here
+    ├── fotky/                # originals; edited versions in fotky/upravene/ (later, VisuGenie)
+    ├── pruzkum-trhu.json/.md # pruzkum-trhu
+    ├── oceneni.md            # ocenit-nemovitost ("## Výsledek" block on top)
+    ├── nabidka/              # nabidka-pro-prodavajici: cisla.json, podklad.md, PDF
+    ├── investice/            # analyzovat-investici-do-nemovitosti
+    ├── inzerat.json/.md      # napsat-inzerat
+    ├── stav.md               # case status, rewritten by the assistant (PR #5)
+    ├── katastr.md            # public cadastre data (PR #5)
+    ├── okoli.md              # zoning plan and surroundings links (PR #5)
+    ├── zakazka.md            # planned: prevzit-zakazku checklist
+    └── terminy.md            # planned: hlidat-terminy timeline
+```
+
+### 3.3 Where state lives
+
+| Layer | Holds | Owner | Source of truth for |
+|---|---|---|---|
+| **Registry** `nemovitosti.json` | Which cases exist, folder name, open/closed | `zacit/scripts/nemovitosti.py` | The list of cases and their folders |
+| **Property folder** | Documents, photos, every skill's output | Each skill for its own files | Facts about the property and all work products |
+| **CRM** (artifact database, PR #5) | Cases with phase, clients, communication log, viewings, tasks, run log, today's summary | `asistentka` (phase changed only by the realtor) | People, communication, phases, viewings, tasks |
+| **Connected services** | Mail (Gmail / Outlook), calendar | The realtor | Messages, drafts, appointments |
+
+The CRM case record points to its folder through `nemovitosti.slozka`. **Two lists of cases exist**
+(registry and CRM); keeping them in step is an open point ([7.1](#71-crm-backend-open)).
+
+### 3.4 Skills: what each reads, writes and calls
+
+| Skill | Status | Reads | Writes | Calls |
+|---|---|---|---|---|
+| `zacit` | built | registry, `makler.md` | registry, `makler.md`, new folder + `nemovitost.md`, `.priprava.json` | hands over to any skill |
+| `pruzkum-trhu` | built | `nemovitost.md`, photos, older evidence | `pruzkum-trhu.json`, `pruzkum-trhu.md` | — |
+| `ocenit-nemovitost` | built | `nemovitost.md`, evidence, photos, doklady | `oceneni.md` | `pruzkum-trhu` if missing / >60 days |
+| `nabidka-pro-prodavajici` | built | all of the above, `makler.md` | `nabidka/` | `ocenit-nemovitost` |
+| `analyzovat-investici-do-nemovitosti` | built | `nemovitost.md`, evidence (rents), `oceneni.md` | `investice/` | `pruzkum-trhu`, `ocenit-nemovitost` |
+| `napsat-inzerat` | built | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | — |
+| `asistentka` | built | mail, calendar, CRM, `nemovitost.md`, `inzerat.md` | mail drafts, tentative holds, CRM, `stav.md`, `katastr.md`, `okoli.md`, `doklady/`, `fotky/` | `pruzkum-trhu`, `napsat-inzerat`, `ocenit-nemovitost` |
+| `hlidat-terminy` | planned | `doklady/` contracts, `nemovitost.md`, CRM | `terminy.md`, CRM tasks, mail draft for parties | — |
+| `prevzit-zakazku` (working name) | planned | `doklady/`, `nemovitost.md`, `makler.md`, `katastr.md` | `zakazka.md`, CRM tasks, mail draft to the owner | `hlidat-terminy` for contract dates |
+
+### 3.5 The case lifecycle: the backbone of the organisational work
+
+The CRM phases from PR #5 are the spine. Each phase lists who helps, built (✓) or planned (○).
+
+| Phase (`faze`) | What happens | Skills |
+|---|---|---|
+| `nabor` Nábor | Owner contact, meeting, price, pitch | ✓ `zacit` (new case) · ✓ `pruzkum-trhu` · ✓ `ocenit-nemovitost` · ✓ `nabidka-pro-prodavajici` · ✓ `asistentka` (owner mail → "new case?") |
+| `smlouva` Podpis smlouvy | Smlouva o RZ, katastr extract, exclusivity, documents, AML | ○ `prevzit-zakazku` · ○ `hlidat-terminy` (withdrawal windows, exclusivity end) · ✓ `asistentka` (tasks from mail) |
+| `priprava` Příprava | Listing text, photos | ✓ `napsat-inzerat` (assistant drafts it on phase change) · photos parked (VisuGenie) |
+| `inzerce` Inzerce a prohlídky | Enquiries, viewings, feedback, owner updates, price review | ✓ `asistentka` (replies, slots, holds, feedback, owner summary, price podklad via `ocenit-nemovitost`) |
+| `rezervace` Rezervace | Reservation contract, fee, mortgage | ○ `hlidat-terminy` (clauses, dates) · ✓ `asistentka` (phase proposal, tasks) |
+| `prevod` Kupní smlouva a převod | Kupní smlouva, úschova, návrh na vklad, vklad, payout | ○ `hlidat-terminy` |
+| `uzavreno` Uzavřeno | Handover, SVJ notice, taxes, close the case | ○ `hlidat-terminy` (post-close dates) · ✓ `zacit` (`uzavrit`) |
+
+Investor work (`analyzovat-investici-do-nemovitosti`) sits beside the lifecycle.
+
+### 3.6 Where it runs
+
+| Environment | What works |
+|---|---|
+| **Claude Code** (desktop; main target) | Everything: folders, scripts, plugin install via marketplace |
+| **Claude app / Cowork** (ZIP upload) | Skills, connectors, artifact CRM, **scheduled assistant runs** (only while the app is open); library installs may be blocked → HTML instead of PDF |
+| **Plain chat without files** | Skills work from attachments; no folders; one Claude project per property recommended |
+
+---
+
+## 4. Roadmap
+
+### 4.1 Done
+
+| PR | What |
+|---|---|
+| #1 Vlna 0 | Plugin skeleton, `styl`, `slovnik`, `slozka`, `pruzkum-trhu` |
+| #2 Vlna 1 | `pravidla`, `ocenit-nemovitost`, `nabidka-pro-prodavajici`, `analyzovat-investici-do-nemovitosti`, `napsat-inzerat`, `zacit`; rename to Airealitniakademie Makléř |
+| #3 | Work starts with a property: `Nemovitosti/` registry, choose or create a folder |
+| #4 | NAVOD (cs) / GUIDE (en), first setup, Windows / macOS / Linux |
+| #5 Vlna 2a | `asistentka` (mail, viewings, CRM, tasks), this roadmap, and the review fixes below |
+
+### 4.2 Done: wave 2a — `asistentka` (PR #5)
+
+Merged on 11. 12. 2026 with these review fixes:
+
+1. **Menu and docs keep deal deadlines as "coming"** (`zacit`, NAVOD, GUIDE) until `hlidat-terminy`
+   ships; GUIDE now also describes the assistant.
+2. **README "Další vlny"** follows this roadmap's order and links to it (`odpovedi-zajemcum` dropped).
+3. **Where client data lives** is stated in NAVOD and `pravidla.md`: the CRM holds names, e-mails and
+   phones in a claude.ai artifact in the realtor's account; the realtor is the controller; records are
+   found, listed and removed on a client's request.
+4. **`katastr.md` keeps owners by name and share only** (no birth date or address). Automated reading
+   of ČÚZK pages is still unverified; the skill stops at any CAPTCHA.
+
+Known limits to carry, not blockers: Outlook writing untested; multi-day scheduled runs untested;
+the 8 eval e-mails are synthetic (real portal enquiry formats are unverified).
+
+### 4.3 Now: wave 2b — `hlidat-terminy`, then wave 2c — `prevzit-zakazku`
+
+Order and why:
+
+1. **`hlidat-terminy` first.** It covers the phases where mistakes cost money (rezervace, převod), the
+   law behind it is the best-sourced part of our research, the assistant already saves contracts into
+   `doklady/` and proposes these phases, and `casy.py` already has the Czech holiday logic.
+2. **`prevzit-zakazku` second.** Simpler; mostly a checklist. Feeds `hlidat-terminy` with the brokerage
+   contract dates.
+
+### 4.4 Then: wave 3 — more channels and pilot feedback
+
+1. **Seznam mail** for `asistentka` (most common Czech freemail; no connector): IMAP or forwarding to
+   Gmail — test which works.
+2. **WhatsApp** for `asistentka`: read a chat export (.txt / .zip) on request; drafts only.
+3. **CRM backend decision** ([7.1](#71-crm-backend-open)) once pilots have used it.
+4. Pilot feedback round across all skills (real enquiry e-mails, real contracts, real documents).
+
+### 4.5 Parked: runs through the VisuGenie service and MCP
+
+`marketingove-materialy`, `web-nemovitosti`, photo edits, clips, floor plans. They join when the
+VisuGenie connector runs again (its spike is VisuGenie PR #227, not running anywhere since 9. 12. 2026).
+Agreed when they come: one install for Czech realtors; the photo skill saves into the property folder
+(`fotky/upravene/`), not into its own `VisuGenie/<project>/`; the VisuGenie project carries the folder
+name; the photo skill gets a Czech wording line.
+
+### 4.6 Before publishing
+
+Delete this file; final pass on README / NAVOD / GUIDE; version 1.0.0; pilot sign-off.
+
+---
+
+## 5. Specs: what each functionality does
+
+Built skills are summarised; their `SKILL.md` is the detailed source. Planned skills are specified
+here in full, as the brief for building them.
+
+### 5.1 `zacit` — start, menu, cases (built)
+
+- **Triggers:** "začít", "co umíš", "nová zakázka", "moje nemovitosti", or unclear which skill.
+- **Does:** first setup once (`priprava.py zkontrolovat/instalovat/odmitnout`, asks once about
+  installing PDF/XLSX libraries); finds the working root; lists open cases with what is done; shows the
+  menu of **existing skills only**; creates a case folder from an address (`nemovitosti.py zalozit`);
+  keeps `makler.md` (asked once, when first needed); hands over to the right skill.
+- **Rule:** things the plugin cannot do yet get one sentence ("připravuje se") and an offer of what it
+  can do now.
+
+### 5.2 `pruzkum-trhu` — market evidence (built)
+
+- **Does:** evidence only, never a value. Subject profile → Sreality search, agent-supplied exports,
+  ČÚZK/ČSÚ quarterly context. 12–20 candidates → 5–8 comparables, widening one criterion at a time;
+  opens every detail page and looks at the photos.
+- **Rules:** Sreality prices are all-in; DV price = sum of all payments; never mix area types or
+  ownership; asking ≠ sale; no CAPTCHA bypass; no contacting other agents.
+- **Output:** `pruzkum-trhu.json` + `souhrn.py` summary (median Kč/m², quartiles, counts, warnings).
+- **Reused by:** valuation, pitch, investment, assistant. Reused as-is if younger than 60 days.
+
+### 5.3 `ocenit-nemovitost` — the one valuation method (built)
+
+- **Does:** reads folder, evidence and photos; comparative method with justified corrections, plus
+  income, DCF, cost and residual where data exists; each method gets a status; separates **value**
+  (range, point estimate, basis, confidence) from **asking-price strategy**.
+- **Output:** `oceneni.md` starting with a `## Výsledek` block other skills read.
+- **Rules:** not a znalecký posudek; no averaging of methods; no flat discount from asking prices.
+  When called by another skill it asks nothing that skill already knows.
+
+### 5.4 `nabidka-pro-prodavajici` — seller pitch (built)
+
+- **Does:** reads LV, photos, meeting transcript; price via `ocenit-nemovitost`; builds `cisla.json`,
+  checks it with `kontrola.py`, writes the editable `podklad.md`, **stops**; after edits re-checks;
+  A4 PDF only after approval.
+- **Rules:** disclaimer on the cover, a limits section, broker identification with IČ, no LV data that
+  is not in the documents, personal data warning on hand-over.
+
+### 5.5 `analyzovat-investici-do-nemovitosti` — investment analysis (built)
+
+- **Does:** step A property card once (rents and prices from `pruzkum-trhu`, value from
+  `ocenit-nemovitost`, variants, costs); step B per investor (cash flow, mortgage, § 9 tax, return,
+  scenarios, maximum price, verdict against the investor's criteria) → PDF + XLSX.
+- **Rules:** `engine.py` computes everything; Czech terms first; orientational tax; ČNB investment
+  mortgage limits from `ceska-pravidla.md`.
+
+### 5.6 `napsat-inzerat` — listing text and fields (built)
+
+- **Does:** gate (signed smlouva o RZ? which name and IČ?), reads the folder, asks 4–6 missing items,
+  fills Sreality fields from `slovnik.md`, writes the popis (≤3 000 characters, descriptive house style),
+  checks with `kontrola_inzeratu.py --opravit`, saves `inzerat.json` / `inzerat.md` as a draft.
+- **Rules:** the fixed advert slots; refuses discriminatory exclusions; never publishes.
+
+### 5.7 `asistentka` — mail, viewings, CRM, tasks (built, PR #5)
+
+**Purpose.** A virtual assistant that keeps the realtor's inbox, calendar and cases in order and
+prepares everything it can, so nothing slips. It never sends, confirms, signs, publishes or pays.
+
+**Modes and triggers.**
+
+| Mode | Trigger | Reference |
+|---|---|---|
+| Setup | "nastav asistentku"; no `asistentka.md` | `references/nastaveni.md` |
+| Scheduled run | scheduled task "plánovaný běh" (2–3× a day) | `references/beh.md` — no questions, short summary |
+| Manual run | "projdi poštu", "co je nového" | `references/beh.md` — may ask |
+| Viewings | "naplánuj prohlídky", "potvrdil termín" | `references/prohlidky.md` |
+| Tasks | "přidej úkol", "co mi utíká", "stav zakázky" | `references/ukoly.md` |
+| Test | "zkušební běh" | `evals/README.md` |
+
+**Setup** (once): checks the mail and calendar connectors (Gmail + Google Calendar, or Outlook /
+Microsoft 365); home base for viewings (geocoded via RÚIAN); viewing hours, length, buffer and
+transport; calendar mode (tentative holds, recommended, or proposals only); how often to run
+(default 3× on working days); optional Mapy.com key; starting data (90 days of mail, an existing CRM /
+Excel export, or empty, plus existing folders); broker profile. Publishes the CRM artifact from
+`assets/crm.html` and writes `asistentka.md`.
+
+**One run:**
+1. Load state (`asistentka.md`, `makler.md`, CRM collections, last run time).
+2. **Classify** new mail: `poptavka_prohlidky`, `dotaz`, `potvrzeni`, `zruseni` / `presun`,
+   `vlastnik`, `ostatni`; confirmations and cancellations first, then viewing requests. Portal
+   e-mails: the lead's contact comes from the body, not the sender.
+3. **Match** to a case by listing number / URL → address → thread → earlier mail; never guess
+   (uncertain → "k přiřazení"). Find or create the client. Log one-sentence summaries only.
+4. **Draft replies** in the same thread (portal mails: a new e-mail to the lead); facts only from CRM
+   and the folder, unknowns as `[DOPLNIT: …]`.
+5. **Viewings:** `terminy.py` proposes 2–3 slots from the calendar, travel times (`dojezdy.py`:
+   RÚIAN geocoding, estimate or Mapy.com), working hours, holidays and the lead's preferences; places
+   tentative holds (if that mode is on); on confirmation releases the rest; expired holds are released with a draft note.
+6. **Sent mail:** links the realtor's sent replies to threads; promises in sent mail become tasks.
+7. **Tasks, phases, preparation:** tasks from promises and requests in mail; **phase proposals only**
+   (`navrh_faze`; the realtor confirms in the CRM page); reminders computed by `pripominky.py`
+   (unanswered mail, overdue tasks, idle cases, missing viewing feedback, owner summary, price review);
+   prepares what it can: attachments into `doklady/` / `fotky/`, `katastr.md`, `okoli.md`, a
+   `pruzkum-trhu` + `napsat-inzerat` draft when a case reaches `priprava`, an `ocenit-nemovitost`
+   podklad for a price talk.
+8. **Write** `stav.md` per touched case (`stav.py`), the run log and `souhrn/dnes`.
+9. **End:** 1–3 sentences, the CRM link, 2–3 concrete next steps.
+
+**CRM data model (current, `references/crm.md`).** Collections: `nemovitosti` (address, kind, type,
+layout, price, `faze`, `navrh_faze`, owner, folder, listings, location, last activity), `klienti`,
+`komunikace` (direction, category, one-line summary, draft state), `prohlidky` (navrzeno → predbezne
+→ potvrzeno → probehlo / zruseno, calendar event id, feedback), `ukoly` (otevreny / pripraveno /
+hotovo), `behy`, `souhrn/dnes`, `stav/beh`. Rules: read before write with versions; never change
+`faze` or fields the realtor edited; no full e-mail texts; every record has a `zdroj`; Prague time with
+offset; deterministic IDs.
+
+**Status:** 67 script tests, 8-mail eval set, live run on test Gmail + Google Calendar worked. Open:
+Outlook writes, multi-day scheduled runs, Seznam, WhatsApp, backend.
+
+### 5.8 `hlidat-terminy` — deal deadlines (planned, wave 2b)
+
+**Purpose.** Read the deal's Czech documents, build one dated timeline from reservation to the
+handover and after, point out what is worth checking, and keep the realtor and both parties ahead of
+every date. Built on primary law; dates from the documents always win.
+
+**Triggers.** "hlídej termíny", "co nás čeká", "kdy bude zapsáno", "přišla rezervační / kupní
+smlouva"; a contract appearing in `doklady/`; the assistant proposing `rezervace` or `prevod`.
+
+**Reads.** `doklady/` (smlouva o RZ, rezervační smlouva, smlouva o smlouvě budoucí, kupní smlouva,
+smlouva o úschově, úvěrová smlouva, návrh na vklad / vyrozumění katastru, smlouva o převodu
+družstevního podílu, předávací protokol), `nemovitost.md`, CRM case and clients, the previous
+`terminy.md`.
+
+**What it extracts and computes** (per document; every statutory rule carries its §):
+
+| Document / step | Dates and points |
+|---|---|
+| Smlouva o RZ (39/2020) | Signing; katastr extract ≤3 working days old at signing, else 14-day withdrawal (§ 11); exclusivity end (≤6 months with a consumer) and the extension window opening 30 days before (§ 17(4)); commission due no earlier than the realitní smlouva (§ 19); deposit ≤2/3 of commission |
+| Rezervační smlouva | Parties (2 or 3), fee and due date, who holds it, end date, deadline for the next contract, mortgage condition, refund. **Worth checking:** a penalty or forfeiture for not buying; the broker holding money without a separate written request (§ 4); payment called "závdavek" (OZ § 1808); two-party reservation |
+| Smlouva o smlouvě budoucí | Výzva deadline = agreed date, else 1 year (OZ § 1785); warn as it nears with no výzva recorded (§ 1788) |
+| Kupní smlouva | Signature route (verified / § 25a advokát / e-signature); price and úschova reference; handover date; encumbrances and how they are cleared; SVJ debt confirmation (§ 1186) |
+| Úschova | Deposit deadlines; release trigger (**worth checking if release follows filing, not the vklad**); release period; return if the vklad is refused; Garanční fond cap 5 mil. Kč (housing) |
+| Mortgage | Drawdown conditions and deadline; usually against the filed návrh for the zástavní právo |
+| Katastr | Filing (2 000 Kč; citizenship on the form since 1. 10. 2025); plomba by the next working day; **earliest** vklad = notice date + 20 days (§ 18(1) kat. z.) shown as "nejdříve", not a deadline and not moved; expect ~22 days; reminder if nothing after ~30 days; § 7(2) 30-day window to prove unverified signatures |
+| Družstevní byt | No katastr: key date = delivery of the effective transfer contract to the družstvo (ZOK § 601(2)); debts pass |
+| After the sale | Handover protocol (meters, keys, defects); new owner notifies the SVJ (§ 1177); buyer's DzNV return by 31 January of the next year (31. 1. 2027 is a Sunday → 1. 2. 2027); seller's income-tax holding test (2 / 5 / 10 years) and reinvestment |
+
+**Counting:** OZ § 605 (days from the next day; weeks / months / years on the matching day or month
+end) and § 607 (weekend or holiday → next working day). One tested script, `scripts/lhuty.py`,
+reusing the holiday logic of `asistentka/scripts/casy.py` (move `casy.py` to a shared place instead of
+copying it). Typical durations are used only when a document says nothing and are labelled "obvyklé".
+
+**Writes.**
+- `terminy.md`: timeline table — date, what, kind (**lhůta** / **nejdříve** / **očekávané** /
+  **z dokumentu**), source (document + article, or §), who acts, state; then "worth checking with your
+  lawyer" points; then missing documents; legal footer.
+- CRM `ukoly` with `termin` and `zdroj: "terminy"`; the assistant's reminders then pick them up.
+- Calendar entries only after the realtor's yes.
+- A plain-Czech update e-mail draft for buyer and seller ("co nás čeká"), never sent.
+
+**Never:** judge a clause invalid, write contract text, file anything at the katastr, handle money.
+
+**Tests and evals:** `lhuty.py` tests (holiday shifts, month ends, 20-day earliest date, 1-year SoSB,
+2027 DzNV date); eval set of synthetic contracts until pilots send real (anonymised) ones.
+
+### 5.9 `prevzit-zakazku` — taking on a listing (planned, wave 2c; working name)
+
+**Purpose.** Bridge from "the owner agrees" to "ready to advertise": contract check, documents,
+checks, identification — as one checklist the realtor and the assistant can follow.
+
+**Triggers.** "podepisujeme smlouvu", "co potřebuju od vlastníka", "převzetí zakázky"; the case moving
+to `smlouva`.
+
+**Steps.**
+1. **Contract check** against 39/2020 on the realtor's own template (never our own contract text):
+   written form; property, price or rent, commission named (§ 10, else invalid at the client's
+   option); not in the same document as the purchase contract (§ 15); no směnky or šeky (§ 16);
+   exclusivity a fixed term ≤6 months (§ 17(4)); commission timing and the 2/3 deposit cap (§ 19);
+   disclosure of known defects (§ 12). Points are "worth checking", with §.
+2. **Documents** with status (have / requested / not needed): LV ≤3 working days old for the signing,
+   nabývací titul, PENB (or class G in adverts), kolaudace / způsob využití, SVJ confirmation of no debts
+   and fond oprav, existing leases, for DV the družstvo documents.
+3. **Checks:** insolvenční rejstřík (public); exekuce (Centrální evidence exekucí — paid lookup, so a
+   task for the realtor); katastr data via the assistant's `katastr.md` (plomby, zástavy, věcná břemena).
+4. **AML:** a checkpoint "identifikace provedena (datum, kdo)" recorded in `nemovitost.md`; no ID
+   numbers or copies in our files.
+5. **Owner e-mail draft** listing what is missing; the assistant then tracks the owner's promises.
+
+**Writes.** `zakazka.md` (checklist with statuses and sources), CRM tasks, contract dates handed to
+`hlidat-terminy`.
+
+### 5.10 Channels for `asistentka` (planned, wave 3)
+
+- **Seznam:** test IMAP (`imap.seznam.cz:993`, app password — unverified) against forwarding to
+  Gmail; pick what needs the least setup.
+- **WhatsApp:** the realtor exports a chat (.txt / .zip) into the case folder or a set place; the
+  assistant reads it on request, logs and drafts; never sends. Desktop control is a later option.
+- **Messenger:** later (78 % reach); same pattern.
+- Legal: 1:1 replies to the lead's own enquiry are treated as service replies; anything promotional
+  needs consent or an existing client and an opt-out (480/2004, already in `pravidla.md`).
+
+---
+
+## 6. Definition of done for a skill
+
+1. `SKILL.md` in Czech, reads `pravidla` / `styl` / `slozka` (and `slovnik` where relevant), starts
+   with "Která nemovitost".
+2. Its files added to `references/slozka.md` (tree + "Kdo co čte a zapisuje").
+3. Every calculation in a script with tests; all test suites pass; `claude plugin validate` passes.
+4. An eval set where the skill reads messages or documents (pattern: `skills/asistentka/evals/`).
+5. `zacit` menu and hand-over table updated; "coming soon" sentence still true.
+6. README table, NAVOD and GUIDE updated; `plugin.json` version bumped.
+7. **This roadmap updated** in the same PR (status, structure, decisions).
+
+---
+
+## 7. Open questions
+
+### 7.1 CRM backend (open)
+
+Accepted as working: the artifact-database CRM from PR #5. Open, to settle after pilots:
+
+- **Where it runs:** claude.ai artifact database (now) / VisuGenie backend behind the MCP connector /
+  local file in `Nemovitosti/`. Weigh: works in Claude Code and the app alike; office teams sharing
+  one CRM; phone access; backup and export; who is the data processor.
+- **Structure:** keep `references/crm.md` as the contract between skills and storage so the backend can
+  change without touching skills; decide which collections are core.
+- **One list of cases:** registry `nemovitosti.json` and CRM `nemovitosti` both list cases. Proposal to
+  decide: registry = folders, CRM = case state, linked by `slozka`; `zacit` and the assistant keep them
+  in step.
+- **Personal data:** retention of leads who never bought; deletion and export on request (the rule
+  is in `pravidla.md`, but there is no tool or CRM-page button for it yet).
+
+### 7.2 Owner decisions still open
+
+- Working name `prevzit-zakazku` and its scope (is it its own skill or part of `asistentka`?).
+- Where shared script code lives (`casy.py` used by two skills).
+- Should the background research (section 9) be copied into this repo for collaborators?
+
+### 7.3 For pilot realtors
+
+Real portal enquiry e-mails (Sreality, Bezrealitky, iDNES, Reality.cz); phone / WhatsApp / SMS /
+Messenger split and reply rhythm; real anonymised contracts (reservation, kupní, úschova); typical
+reservation length and fee; their intake checklist and předávací protokol; Seznam setup in practice;
+whether leads already land in agency software; seller-side, buyer-side or both.
+
+### 7.4 Still unverified
+
+Automated reading terms of ČÚZK Nahlížení and Sreality pages; text limits on iDNES, RealityMix,
+Bezrealitky; Seznam IMAP and app passwords; WhatsApp export as an input; Outlook write access;
+whether Czech realtors mostly work for the seller.
+
+---
+
+## 8. Decision log
+
+| Date | Decision |
+|---|---|
+| 10. 12. 2026 | Build a Czech realtor plugin for Claude Code on the model of OpenAI's realtor plugin; virtual staging out |
+| 10. 12. 2026 | Build first: `pruzkum-trhu`, `styl`, `slovnik`, the property folder (done in #1) |
+| 10. 12. 2026 | Port our three earlier skills on top of `pruzkum-trhu`; `ocenit-nemovitost` owns the one valuation method (done in #2) |
+| 10. 12. 2026 | Czech skill names; one folder per property, read first and saved back |
+| 10. 12. 2026 | No lawyer review gate; how skills speak about the law (principle 8) |
+| 10. 12. 2026 | `napsat-inzerat` before photo work, no VisuGenie dependency |
+| 10. 12. 2026 | Plugin named Airealitniakademie Makléř (`airealitniakademie-makler`) in the repo (#2) |
+| 11. 12. 2026 | **Focus on organisational work.** Marketing materials, the property site and photo / video / floor-plan work are parked until they run through the VisuGenie service and MCP |
+| 11. 12. 2026 | **CRM accepted** (PR #5); where it runs and its backend structure stay open |
+| 11. 12. 2026 | `asistentka` takes over lead replies; the separate `odpovedi-zajemcum` skill is dropped |
+| 11. 12. 2026 | This ROADMAP.md is the single guiding document while building; deleted before publishing |
+| 11. 12. 2026 | PR #5 merged into main together with this roadmap and the four review fixes ([4.2](#42-done-wave-2a--asistentka-pr-5)) |
+
+---
+
+## 9. Background material
+
+Kept by Anton outside this repo (VisuGenie workspace, `artifacts/openai-real-estate-plugin/`):
+
+- **Research report** "Czech realtor practice for AI skills" (10. 12. 2026): law, training standard
+  PK 66-042-M, portals, deals, per-skill "what to encode" tables, questions for lawyers and pilots.
+  Sections 5.8–5.10 above draw on it.
+- **Audit** of OpenAI's realtor plugin for the Czech market, and an extracted copy of that plugin
+  (no licence; reference only, never copied).
+- The three original skills before porting.
+
+Free Czech sources the skills cite (paraphrase and link): zakonyprolidi.cz for 39/2020, 89/2012,
+256/2013, 90/2012, 406/2000, 480/2004, 634/1992; MMR recommendation on adverts (2022); ČAK escrow sheet
+(2025); ARK ČR Etický kodex; Sreality import spec v3.0.0 and Pravidla inzerce.

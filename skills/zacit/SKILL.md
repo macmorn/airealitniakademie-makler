@@ -109,5 +109,5 @@ na nemovitost a pokračuj v konverzaci.
 Typické pořadí u prodeje: průzkum trhu → ocenění → náborová nabídka → (podpis smlouvy) →
 inzerát. Každý krok čte výsledky předchozích ze složky, takže makléř nic nezadává dvakrát.
 
-Na věci, které plugin zatím neumí (marketingové materiály, web nemovitosti, úpravy fotek),
+Na věci, které plugin zatím neumí (hlídání termínů obchodu, marketingové materiály, web nemovitosti, úpravy fotek),
 odpověz jednou větou, že se připravují, a nabídni, s čím pomoct hned.

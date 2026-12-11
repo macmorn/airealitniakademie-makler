@@ -85,7 +85,8 @@ koncepty k ní jen jednou (zkontroluj `komunikace.koncept`).
   [složka nemovitosti](../../../references/slozka.md#uspořádání)). Název je
   `RRRR-MM-DD <původní název souboru>`, datum je datum zprávy.
 - **Veřejné údaje** při založení zakázky nebo na požádání: informativní údaje z Nahlížení
-  do katastru (parcela, LV, vlastník, plomby, zástavy) do `katastr.md`; odkaz na územní
+  do katastru (parcela, LV, vlastníci jen jménem a podílem – bez data narození a adresy,
+  plomby, zástavy, věcná břemena) do `katastr.md`; odkaz na územní
   plán obce a mapu okolí do `okoli.md`. Když web chce CAPTCHA, přihlášení nebo platbu,
   nepokračuj a vytvoř úkol pro makléře s odkazem.
 - **Jiné skilly pluginu:** fáze `priprava` potvrzena → `pruzkum-trhu`, pak koncept

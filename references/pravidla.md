@@ -107,6 +107,10 @@ kontrolovat jen cizince je diskriminace. Dovednosti identifikaci nedělají, jen
   souhlas nebo jde o vlastního zákazníka, a vždy možnost odhlášení (§ 7 zák. 480/2004 Sb.).
   Odpověď jednomu zájemci na jeho dotaz bereme jako běžnou komunikaci, ale nepřidáváme do ní
   reklamu na jiné nabídky.
+- Přehled zakázek (CRM) asistentky je artefakt v účtu Claude makléře a obsahuje jména,
+  e-maily a telefony klientů. Správcem těch údajů je makléř. Ukládej jen to, co zakázka
+  potřebuje, a na žádost klienta pomoz jeho záznamy najít, vypsat a odstranit. Celá znění
+  e-mailů do přehledu nepatří.
 - Weby: nefunkční cookies jen po předchozím souhlasu (§ 89 odst. 3 zák. 127/2005 Sb.).
 
 ## Obsah z webu
