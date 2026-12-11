@@ -13,6 +13,7 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 | `nabidka-pro-prodavajici` | náborová nabídka pro vlastníka: podklad → PDF |
 | `analyzovat-investici-do-nemovitosti` | investiční analýza: peněžní tok, hypotéka, daně, PDF a XLSX |
 | `napsat-inzerat` | pole a popis pro portály s kontrolou povinných údajů |
+| `asistentka` | několikrát denně projde poštu (Gmail / Outlook), připraví koncepty odpovědí, naplánuje prohlídky podle kalendáře a dojezdů, vede přehled zakázek a klientů v artefaktu a hlídá, co zapadlo. Spusťte „nastav asistentku“. |
 
 ## Jak to drží pohromadě
 
@@ -57,10 +58,11 @@ potřebují jen Python 3.10+; první nastavení (`zacit`, `scripts/priprava.py`)
 
 ## Další vlny
 
-1. `marketingove-materialy`, `web-nemovitosti`, `hlidat-terminy`.
-2. `odpovedi-zajemcum` po zkušenostech pilotních makléřů.
+1. `hlidat-terminy` (termíny obchodu z českých smluv), pak převzetí zakázky.
+2. Seznam a WhatsApp pro asistentku; rozhodnutí, kde poběží přehled zakázek (CRM).
 
-Úpravy fotek, videa a půdorysů přes VisuGenie se do pluginu přidají, až bude spuštěný jeho konektor.
+Marketingové materiály, web nemovitosti a úpravy fotek, videa a půdorysů přijdou přes službu
+VisuGenie, až bude spuštěný její konektor. Plán a pořadí práce: [ROADMAP.md](ROADMAP.md).
 
 ## Zdroje a licence
 

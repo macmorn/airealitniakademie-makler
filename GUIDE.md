@@ -46,6 +46,9 @@ A normal day looks like this:
 3. Every step ends with a draft. Nothing is sent or published without your explicit go-ahead.
 4. Documents (the seller pitch) come in two steps: first an editable text draft, the PDF only
    after you say "schvaluji" ("I approve").
+5. **The assistant** (type "nastav asistentku"): several times a day it goes through your mail,
+   drafts replies, proposes and tentatively blocks viewing slots by calendar and travel time, and
+   keeps an overview of cases, clients and tasks in an artifact. You send the drafts.
 
 The first time you need a listing or a pitch, the plugin asks once for your name, company ID (IČ)
 and usual commission, and saves them.
@@ -58,6 +61,7 @@ and usual commission, and saves them.
 | `nabidka-pro-prodavajici` | seller pitch: draft → PDF |
 | `napsat-inzerat` | portal fields and description with a compliance check |
 | `analyzovat-investici-do-nemovitosti` | investment analysis: cash flow, mortgage, tax, PDF and XLSX |
+| `asistentka` | mail (Gmail / Outlook), reply drafts, viewing slots, CRM overview, tasks and reminders |
 
 ## 3. Test path (about 60 minutes)
 
@@ -95,4 +99,6 @@ Screenshots and generated files (PDF, `inzerat.md`) help most. Send feedback to 
 - Sreality sometimes blocks automated reading; the plugin then asks for an export or screenshots.
 - Text limits on iDNES, RealityMix and Bezrealitky are not verified.
 - Photo, video and floor-plan editing through VisuGenie is not part of the plugin yet.
-- Marketing materials, a property website, deal deadline tracking and lead replies are coming later.
+- Deal deadline tracking is being prepared. Marketing materials and a property website will come
+  later through the VisuGenie service.
+- The assistant runs only while the Claude app is open (scheduled tasks otherwise wait).

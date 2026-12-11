@@ -1,0 +1,36 @@
+{
+  "nyni": "2026-12-14T07:00:00+01:00",
+  "nastaveni": {"vychozi": {"lat": 50.0755, "lon": 14.4378}, "rezim": "predbezne", "delka_min": 30, "rezerva_min": 15,
+                "pracovni_doba": {"po": ["09:00", "18:00"], "ut": ["09:00", "18:00"], "st": ["09:00", "18:00"], "ct": ["09:00", "18:00"], "pa": ["09:00", "18:00"]}},
+  "nemovitosti": [
+    {"id": "n_vinohradska-12", "adresa": "Vinohradská 12, Praha 2", "druh": "prodej", "typ": "byt", "dispozice": "3+1", "cena": 8490000, "faze": "inzerce",
+     "inzeraty": [{"portal": "sreality", "cislo": "2847561234", "url": "https://www.sreality.cz/detail/prodej/byt/3+1/praha-vinohrady-vinohradska/2847561234"}],
+     "misto": {"lat": 50.07859, "lon": 14.4345}, "slozka": "Novák – Vinohradská 12", "vlastnik_id": "k_petr-novak-example-cz", "posledni_aktivita": "2026-12-11T10:00:00+01:00"},
+    {"id": "n_slezska-5", "adresa": "Slezská 5, Praha 2", "druh": "pronajem", "typ": "byt", "dispozice": "2+kk", "cena": 24000, "faze": "inzerce",
+     "inzeraty": [{"portal": "bezrealitky", "cislo": "981234", "url": "https://www.bezrealitky.cz/nemovitosti-byty-domy/981234"}],
+     "misto": {"lat": 50.0752, "lon": 14.4421}, "slozka": "Dvořák – Slezská 5", "vlastnik_id": "k_eva-dvorakova-example-cz", "posledni_aktivita": "2026-11-25T10:00:00+01:00"}
+  ],
+  "klienti": [
+    {"id": "k_petr-novak-example-cz", "jmeno": "Petr Novák", "email": "petr.novak@example.cz", "role": ["vlastnik"], "nemovitosti": ["n_vinohradska-12"]},
+    {"id": "k_eva-dvorakova-example-cz", "jmeno": "Eva Dvořáková", "email": "eva.dvorakova@example.cz", "role": ["vlastnik"], "nemovitosti": ["n_slezska-5"]},
+    {"id": "k_jana-mala-example-cz", "jmeno": "Jana Malá", "email": "jana.mala@example.cz", "role": ["zajemce"], "nemovitosti": ["n_vinohradska-12"]}
+  ],
+  "prohlidky": [
+    {"id": "p_vinohradska-12_20261215-1600_jana-mala-example-cz", "nemovitost_id": "n_vinohradska-12", "klient_id": "k_jana-mala-example-cz",
+     "zacatek": "2026-12-15T16:00:00+01:00", "konec": "2026-12-15T16:30:00+01:00", "stav": "predbezne", "skupina": "m_t5",
+     "udalost_id": "ev1", "platnost_do": "2026-12-15T12:00:00+01:00"},
+    {"id": "p_vinohradska-12_20261216-1000_jana-mala-example-cz", "nemovitost_id": "n_vinohradska-12", "klient_id": "k_jana-mala-example-cz",
+     "zacatek": "2026-12-16T10:00:00+01:00", "konec": "2026-12-16T10:30:00+01:00", "stav": "predbezne", "skupina": "m_t5",
+     "udalost_id": "ev2", "platnost_do": "2026-12-15T12:00:00+01:00"}
+  ],
+  "ukoly": [],
+  "kalendar": [
+    {"id": "ev0", "nazev": "Schůzka banka", "zacatek": "2026-12-14T09:00:00+01:00", "konec": "2026-12-14T11:00:00+01:00", "misto": "Václavské náměstí 1, Praha 1"},
+    {"id": "ev1", "nazev": "? Prohlídka – Vinohradská 12 – Malá", "zacatek": "2026-12-15T16:00:00+01:00", "konec": "2026-12-15T16:30:00+01:00", "misto": "Vinohradská 12, Praha 2"},
+    {"id": "ev2", "nazev": "? Prohlídka – Vinohradská 12 – Malá", "zacatek": "2026-12-16T10:00:00+01:00", "konec": "2026-12-16T10:30:00+01:00", "misto": "Vinohradská 12, Praha 2"}
+  ],
+  "komunikace": [
+    {"id": "m_t5", "vlakno_id": "t5", "klient_id": "k_jana-mala-example-cz", "nemovitost_id": "n_vinohradska-12", "smer": "prichozi", "datum": "2026-12-12T09:00:00+01:00", "kategorie": "poptavka_prohlidky"},
+    {"id": "m_t5b", "vlakno_id": "t5", "klient_id": "k_jana-mala-example-cz", "nemovitost_id": "n_vinohradska-12", "smer": "odchozi", "datum": "2026-12-13T08:00:00+01:00", "ceka_na_klienta": true}
+  ]
+}

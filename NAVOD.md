@@ -44,6 +44,9 @@ Běžný den vypadá takto:
 3. Každý krok skončí konceptem. Nic se neodesílá ani nezveřejňuje bez vašeho výslovného pokynu.
 4. Dokumenty (náborová nabídka) vznikají ve dvou krocích: nejdřív textový podklad, který upravíte,
    PDF až po vašem „schvaluji“.
+5. **Asistentka** (napište „nastav asistentku“): několikrát denně projde poštu, připraví
+   koncepty odpovědí, navrhne a předběžně zablokuje termíny prohlídek podle kalendáře a dojezdů
+   a vede přehled zakázek, klientů a úkolů v artefaktu. Koncepty odesíláte vy.
 
 Při prvním inzerátu nebo nabídce se plugin jednou zeptá na vaše jméno, IČ a provizi a uloží je.
 
@@ -84,4 +87,8 @@ Zpětnou vazbu pošlete Antonovi.
 - Sreality někdy stránky pro automatické čtení blokuje; pak plugin požádá o export nebo snímky.
 - Limity textu na iDNES, RealityMix a Bezrealitky nejsou ověřené.
 - Úpravy fotek, videa a půdorysů přes VisuGenie zatím nejsou součástí pluginu.
-- Marketingové materiály, web nemovitosti, hlídání termínů a odpovědi zájemcům se připravují.
+- Hlídání termínů obchodu se připravuje. Marketingové materiály a web nemovitosti přijdou
+  později přes službu VisuGenie.
+- Asistentka běží jen při otevřené aplikaci Claude (naplánované úlohy jinak počkají).
+- Přehled zakázek asistentky je artefakt ve vašem účtu Claude a obsahuje jména a kontakty
+  klientů. Za tyto údaje odpovídáte vy; na žádost klienta jeho záznamy odstraňte.

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistentka – přehled zakázek</title>
+<meta name="claude:search" content="Přehled realitních zakázek, klientů, prohlídek a úkolů makléře. Tabule zakázek podle fází jako kanban. Souhrn dne od asistentky: připomínky, koncepty a co čeká na rozhodnutí.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#17181a);--karta:light-dark(#fff,#222326);--text:light-dark(#1f2328,#ececec);--tlumeny:light-dark(#666b72,#a3a7ad);--linka:light-dark(#e3e1dc,#36383c);--akcent:light-dark(#1d5fbf,#8ab0ff);--cervena:light-dark(#b42318,#ff8a80);--oranzova:light-dark(#b54708,#ffb74d);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px 4px}
+h1{font-size:20px;margin:0}
+#stav{color:var(--tlumeny);font-size:13px}
+nav{display:flex;gap:4px;padding:8px 20px;overflow-x:auto;border-bottom:1px solid var(--linka)}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;color:var(--tlumeny);font:inherit;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--karta);color:var(--text);font-weight:600}
+main{padding:12px 20px 40px;max-width:1280px}
+h2{font-size:16px;margin:20px 0 8px}
+.karta{background:var(--karta);border:1px solid var(--linka);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.klik{cursor:pointer}.klik:hover{border-color:var(--akcent)}
+.n1{border-left:4px solid var(--cervena)}.n2{border-left:4px solid var(--oranzova)}.n3{border-left:4px solid var(--linka)}
+.tlumeny{color:var(--tlumeny);font-size:13px}
+.prazdne{color:var(--tlumeny);font-style:italic}
+.stitek{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--akcent);color:var(--akcent)}
+.tabule{display:grid;grid-template-columns:repeat(7,minmax(190px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.sloupec h3{font-size:12px;color:var(--tlumeny);margin:0 0 6px;text-transform:uppercase;letter-spacing:.03em}
+table{border-collapse:collapse;width:100%;background:var(--karta);border:1px solid var(--linka);border-radius:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linka);vertical-align:top}
+th{font-size:13px;color:var(--tlumeny);font-weight:600}
+button.akce{border:1px solid var(--akcent);background:none;color:var(--akcent);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--linka);border-radius:6px;background:var(--karta);color:var(--text);width:100%}
+.radek-form{display:grid;grid-template-columns:2fr 1fr 1.5fr auto;gap:8px;align-items:end;margin-bottom:12px}
+dialog{border:1px solid var(--linka);border-radius:12px;background:var(--karta);color:var(--text);width:min(640px,94vw)}
+dialog label{display:block;margin:10px 0 2px;font-size:13px;color:var(--tlumeny)}
+dialog menu{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:8px;padding:0;margin:16px 0 0}
+a{color:var(--akcent)}
+@media (max-width:700px){.radek-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Asistentka</h1><span id="stav">Načítám…</span></header>
+<nav>
+  <button data-z="dnes" aria-selected="true">Dnes</button>
+  <button data-z="zakazky" aria-selected="false">Zakázky</button>
+  <button data-z="klienti" aria-selected="false">Klienti</button>
+  <button data-z="prohlidky" aria-selected="false">Prohlídky</button>
+  <button data-z="ukoly" aria-selected="false">Úkoly</button>
+  <button data-z="denik" aria-selected="false">Deník</button>
+</nav>
+<main>
+  <section id="z-dnes"></section>
+  <section id="z-zakazky" hidden></section>
+  <section id="z-klienti" hidden></section>
+  <section id="z-prohlidky" hidden></section>
+  <section id="z-ukoly" hidden></section>
+  <section id="z-denik" hidden></section>
+</main>
+<dialog id="dlg"><form id="dlg-form" method="dialog"><div id="dlg-obsah"></div>
+  <menu><button value="ok" class="akce" id="dlg-ok">Uložit</button><button value="zavrit" class="akce">Zavřít</button></menu>
+</form></dialog>
+<script>
+const FAZE=[["nabor","Nábor"],["smlouva","Podpis smlouvy"],["priprava","Příprava"],["inzerce","Inzerce a prohlídky"],["rezervace","Rezervace"],["prevod","Kupní smlouva a převod"],["uzavreno","Uzavřeno"]];
+const FAZE_NAZEV=Object.fromEntries(FAZE);
+const STAV_PR={navrzeno:"navrženo",predbezne:"předběžně",potvrzeno:"potvrzeno",probehlo:"proběhlo",zruseno:"zrušeno"};
+const D={nemovitosti:[],klienti:[],komunikace:[],prohlidky:[],ukoly:[],behy:[],souhrn:null};
+let db=null,zalozka="dnes",filtrUkolu="",iHotove=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const odkaz=(u,t="otevřít")=>/^https:\/\//.test(u||"")?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:"";
+const kdy=i=>i?new Date(i).toLocaleString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+const den=i=>i?new Date(i.length===10?i+"T12:00":i).toLocaleDateString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric"}):"";
+const iso=d=>d.toLocaleDateString("sv-SE");
+const kc=c=>c?Number(c).toLocaleString("cs-CZ")+" Kč":"";
+const najdi=(k,id)=>D[k].find(x=>x.id===id);
+const adresa=id=>najdi("nemovitosti",id)?.adresa||"";
+const jmeno=id=>najdi("klienti",id)?.jmeno||"";
+
+function prepni(z){zalozka=z;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.z===z)));document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!=="z-"+z);vykresli();}
+function vykresli(){({dnes:vDnes,zakazky:vZakazky,klienti:vKlienti,prohlidky:vProhlidky,ukoly:vUkoly,denik:vDenik})[zalozka]();}
+
+function kartaProhlidky(p){return `<div class="karta klik" data-prohlidka="${esc(p.id)}"><b>${esc(kdy(p.zacatek))}</b> ${esc(adresa(p.nemovitost_id))} – ${esc(jmeno(p.klient_id))} <span class="tlumeny">(${esc(STAV_PR[p.stav]||p.stav)}${p.dojezd_min?`, dojezd ${esc(p.dojezd_min)} min`:""})</span>${p.zpetna_vazba?`<div class="tlumeny">Zpětná vazba: ${esc(p.zpetna_vazba)}</div>`:""}</div>`;}
+
+function vDnes(){
+  const s=D.souhrn;let h="";
+  if(!s){h+=`<p class="prazdne">Asistentka ještě neběžela. Souhrn se objeví po první kontrole pošty.</p>`;}
+  else{
+    h+=`<p class="tlumeny">Souhrn z ${esc(kdy(s.vytvoreno))}</p>`;
+    if(s.chyby?.length)h+=`<h2>Problémy</h2>`+s.chyby.map(t=>`<div class="karta n1">${esc(t)}</div>`).join("");
+    h+=`<h2>Připomínky</h2>`+(s.pripominky?.length?s.pripominky.map(p=>`<div class="karta n${esc(p.nalehavost||3)}"><div>${esc(p.text)}</div><div class="tlumeny">${esc(p.navrh||"")} ${odkaz(p.odkaz)}</div></div>`).join(""):`<p class="prazdne">Nic nezapadlo.</p>`);
+    h+=`<h2>Koncepty ke schválení v poště</h2>`+(s.koncepty?.length?s.koncepty.map(k=>`<div class="karta"><b>${esc(k.komu)}</b> – ${esc(k.predmet)}<div class="tlumeny">${esc(adresa(k.nemovitost_id))} ${odkaz(k.odkaz,"otevřít v poště")}</div></div>`).join(""):`<p class="prazdne">Žádné koncepty nečekají.</p>`);
+    if(s.k_rozhodnuti?.length)h+=`<h2>Čeká na vaše rozhodnutí</h2>`+s.k_rozhodnuti.map(k=>`<div class="karta n2">${esc(k.text)} ${odkaz(k.odkaz)}</div>`).join("");
+    if(s.k_prirazeni?.length)h+=`<h2>K přiřazení</h2>`+s.k_prirazeni.map(k=>`<div class="karta n2">${esc(k.od)} – ${esc(k.predmet)} ${odkaz(k.odkaz)}</div>`).join("");
+  }
+  const dny=[iso(new Date()),iso(new Date(Date.now()+864e5))];
+  const pr=D.prohlidky.filter(p=>["predbezne","potvrzeno"].includes(p.stav)&&dny.includes(iso(new Date(p.zacatek)))).sort((a,b)=>new Date(a.zacatek)-new Date(b.zacatek));
+  h+=`<h2>Prohlídky dnes a zítra</h2>`+(pr.length?pr.map(kartaProhlidky).join(""):`<p class="prazdne">Žádné.</p>`);
+  $("#z-dnes").innerHTML=h;
+}
+
+function vZakazky(){
+  const h=FAZE.map(([id,nazev])=>{
+    const karty=D.nemovitosti.filter(n=>(n.faze||"nabor")===id).map(n=>{
+      const popt=D.komunikace.filter(k=>k.nemovitost_id===n.id&&k.kategorie==="poptavka_prohlidky").length;
+      const prh=D.prohlidky.filter(p=>p.nemovitost_id===n.id&&p.stav!=="zruseno").length;
+      const uk=D.ukoly.filter(u=>u.nemovitost_id===n.id&&u.stav!=="hotovo").length;
+      return `<div class="karta klik" data-nemovitost="${esc(n.id)}"><b>${esc(n.adresa)}</b><div class="tlumeny">${esc(kc(n.cena))} · ${esc(jmeno(n.vlastnik_id))}</div><div class="tlumeny">poptávky ${popt} · prohlídky ${prh} · úkoly ${uk}</div><div class="tlumeny">naposledy ${esc(den(n.posledni_aktivita))}</div>${n.navrh_faze?`<span class="stitek">návrh: ${esc(FAZE_NAZEV[n.navrh_faze]||n.navrh_faze)}</span>`:""}</div>`;
+    }).join("");
+    return `<div class="sloupec"><h3>${esc(nazev)}</h3>${karty||`<p class="prazdne">—</p>`}</div>`;
+  }).join("");
+  $("#z-zakazky").innerHTML=D.nemovitosti.length?`<div class="tabule">${h}</div>`:`<p class="prazdne">Zatím žádné zakázky.</p>`;
+}
+
+function vKlienti(){
+  const rad=[...D.klienti].sort((a,b)=>(a.jmeno||"").localeCompare(b.jmeno||"","cs")).map(k=>{
+    const posl=D.komunikace.filter(m=>m.klient_id===k.id).sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0];
+    return `<tr class="klik" data-klient="${esc(k.id)}"><td><b>${esc(k.jmeno)}</b><div class="tlumeny">${esc((k.role||[]).join(", "))}</div></td><td>${esc(k.email)}<div class="tlumeny">${esc(k.telefon)}</div></td><td>${esc(k.zajem)}</td><td class="tlumeny">${posl?esc(den(posl.datum))+" – "+esc(posl.shrnuti):""}</td></tr>`;
+  }).join("");
+  $("#z-klienti").innerHTML=D.klienti.length?`<table><thead><tr><th>Klient</th><th>Kontakt</th><th>Zájem</th><th>Poslední komunikace</th></tr></thead><tbody>${rad}</tbody></table>`:`<p class="prazdne">Zatím žádní klienti.</p>`;
+}
+
+function vProhlidky(){
+  const ted=Date.now(),za14=ted+14*864e5;
+  const budouci=D.prohlidky.filter(p=>["predbezne","potvrzeno"].includes(p.stav)&&new Date(p.konec)>=ted&&new Date(p.zacatek)<=za14).sort((a,b)=>new Date(a.zacatek)-new Date(b.zacatek));
+  const bezZv=D.prohlidky.filter(p=>["potvrzeno","probehlo"].includes(p.stav)&&new Date(p.konec)<ted&&!p.zpetna_vazba);
+  const poDnech={};budouci.forEach(p=>(poDnech[iso(new Date(p.zacatek))]??=[]).push(p));
+  let h=`<h2>Příštích 14 dní</h2>`+(budouci.length?Object.entries(poDnech).map(([d,ps])=>`<h3 class="tlumeny">${esc(den(d))}</h3>`+ps.map(kartaProhlidky).join("")).join(""):`<p class="prazdne">Nic naplánováno.</p>`);
+  h+=`<h2>Chybí zpětná vazba</h2>`+(bezZv.length?bezZv.map(kartaProhlidky).join(""):`<p class="prazdne">Vše doplněno.</p>`);
+  $("#z-prohlidky").innerHTML=h;
+}
+
+function vUkoly(){
+  const moznosti=`<option value="">Všechny zakázky</option>`+D.nemovitosti.map(n=>`<option value="${esc(n.id)}" ${n.id===filtrUkolu?"selected":""}>${esc(n.adresa)}</option>`).join("");
+  const uk=D.ukoly.filter(u=>(iHotove||u.stav!=="hotovo")&&(!filtrUkolu||u.nemovitost_id===filtrUkolu)).sort((a,b)=>(a.termin||"9999").localeCompare(b.termin||"9999"));
+  const dnes=iso(new Date());
+  const seznam=uk.map(u=>`<div class="karta ${u.termin&&u.termin<dnes&&u.stav!=="hotovo"?"n1":"n3"}"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" style="width:auto;margin-top:4px" data-ukol="${esc(u.id)}" ${u.stav==="hotovo"?"checked":""}><span><b>${esc(u.nazev)}</b> ${u.stav==="pripraveno"?`<span class="stitek">připraveno, zkontrolujte</span>`:""}<div class="tlumeny">${u.termin?"do "+esc(den(u.termin))+" · ":""}${esc(adresa(u.nemovitost_id))}${u.pripraveno?" · "+esc(u.pripraveno):""}</div></span></label></div>`).join("");
+  $("#z-ukoly").innerHTML=`<form id="novy-ukol" class="radek-form"><div><label class="tlumeny">Nový úkol</label><input name="nazev" required placeholder="Objednat fotografa"></div><div><label class="tlumeny">Termín</label><input name="termin" type="date"></div><div><label class="tlumeny">Zakázka</label><select name="nemovitost_id">${moznosti.replace("Všechny zakázky","Bez zakázky")}</select></div><button class="akce">Přidat</button></form>
+  <div class="radek-form" style="grid-template-columns:2fr 1fr"><select id="filtr">${moznosti}</select><label class="tlumeny"><input type="checkbox" id="hotove" style="width:auto" ${iHotove?"checked":""}> i hotové</label></div>${seznam||`<p class="prazdne">Žádné úkoly.</p>`}`;
+  $("#filtr").onchange=e=>{filtrUkolu=e.target.value;vUkoly();};
+  $("#hotove").onchange=e=>{iHotove=e.target.checked;vUkoly();};
+  $("#novy-ukol").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const t=new Date();const p2=n=>String(n).padStart(2,"0");const id=`u_${t.getFullYear()}${p2(t.getMonth()+1)}${p2(t.getDate())}-${p2(t.getHours())}${p2(t.getMinutes())}${p2(t.getSeconds())}_m`;
+    try{await zapis(`ukoly/${id}`,{nazev:f.get("nazev"),termin:f.get("termin")||null,nemovitost_id:f.get("nemovitost_id")||null,klient_id:null,zdroj:"makler",stav:"otevreny",pripraveno:"",vytvoreno:t.toISOString(),upraveno_maklerem:["nazev","termin","stav"]},true);}catch(err){chyba(err);}};
+}
+
+function vDenik(){
+  const b=[...D.behy].sort((a,b)=>new Date(b.zacatek)-new Date(a.zacatek));
+  $("#z-denik").innerHTML=b.length?b.map(x=>`<div class="karta ${x.chyby?.length?"n1":"n3"}"><b>${esc(kdy(x.zacatek))}</b> <span class="tlumeny">${esc(x.typ)} · zpráv ${esc(x.zpracovano??0)} · konceptů ${esc(x.koncepty??0)}</span>${(x.zmeny||[]).map(z=>`<div class="tlumeny">• ${esc(z)}</div>`).join("")}${(x.chyby||[]).map(z=>`<div>⚠ ${esc(z)}</div>`).join("")}</div>`).join(""):`<p class="prazdne">Zatím žádné běhy.</p>`;
+}
+
+function dialog(html,ulozit){
+  $("#dlg-obsah").innerHTML=html;$("#dlg-ok").hidden=!ulozit;
+  $("#dlg-form").onsubmit=async e=>{if(e.submitter?.value!=="ok"||!ulozit)return;e.preventDefault();try{await ulozit(new FormData($("#dlg-form")));$("#dlg").close();}catch(err){chyba(err);}};
+  $("#dlg").showModal();
+}
+function historie(f){const m=D.komunikace.filter(f).sort((a,b)=>new Date(b.datum)-new Date(a.datum));return m.length?m.map(x=>`<div class="tlumeny">${esc(den(x.datum))} ${x.smer==="odchozi"?"→":"←"} ${esc(x.shrnuti||x.predmet)} ${odkaz(x.odkaz)}</div>`).join(""):`<p class="prazdne">Žádná komunikace.</p>`;}
+
+function detailNemovitosti(id){
+  const n=najdi("nemovitosti",id);if(!n)return;
+  const uk=D.ukoly.filter(u=>u.nemovitost_id===id&&u.stav!=="hotovo").map(u=>`<div>• ${esc(u.nazev)} <span class="tlumeny">${u.termin?esc(den(u.termin)):""}</span></div>`).join("")||`<p class="prazdne">Žádné otevřené úkoly.</p>`;
+  const navrh=n.navrh_faze?`<p>Asistentka navrhuje posun do fáze <b>${esc(FAZE_NAZEV[n.navrh_faze]||n.navrh_faze)}</b>. <button type="button" class="akce" data-potvrdit="${esc(id)}">Potvrdit</button> <button type="button" class="akce" data-odmitnout="${esc(id)}">Ponechat</button></p>`:"";
+  dialog(`<h2>${esc(n.adresa)}</h2><p class="tlumeny">${esc(FAZE_NAZEV[n.faze]||n.faze)} · ${esc(kc(n.cena))} · vlastník ${esc(jmeno(n.vlastnik_id))} · složka „${esc(n.slozka)}“</p>${navrh}
+    <label>Cena (Kč)</label><input name="cena" type="number" value="${esc(n.cena??"")}"><label>Fáze</label><select name="faze">${FAZE.map(([f,nz])=>`<option value="${f}" ${f===n.faze?"selected":""}>${esc(nz)}</option>`).join("")}</select>
+    <h2>Otevřené úkoly</h2>${uk}<h2>Historie</h2>${historie(m=>m.nemovitost_id===id)}`,
+    async f=>{const z={};const cena=f.get("cena");if(String(cena)!==String(n.cena??""))z.cena=cena?Number(cena):null;if(f.get("faze")!==n.faze){z.faze=f.get("faze");z.navrh_faze=null;}if(Object.keys(z).length)await uprav("nemovitosti",id,z,Object.keys(z).filter(k=>k==="cena"));});
+}
+function detailKlienta(id){
+  const k=najdi("klienti",id);if(!k)return;
+  const pole=[["jmeno","Jméno"],["email","E-mail"],["telefon","Telefon"],["zajem","Zájem"],["poznamky","Poznámky"]];
+  dialog(`<h2>${esc(k.jmeno)}</h2>`+pole.map(([p,n])=>`<label>${n}</label>${p==="poznamky"?`<textarea name="${p}" rows="3">${esc(k[p])}</textarea>`:`<input name="${p}" value="${esc(k[p])}">`}`).join("")+`<h2>Historie</h2>${historie(m=>m.klient_id===id)}`,
+    async f=>{const z={};pole.forEach(([p])=>{if((f.get(p)||"")!==(k[p]||""))z[p]=f.get(p);});if(Object.keys(z).length)await uprav("klienti",id,z,Object.keys(z));});
+}
+function detailProhlidky(id){
+  const p=najdi("prohlidky",id);if(!p)return;
+  dialog(`<h2>${esc(adresa(p.nemovitost_id))}</h2><p>${esc(kdy(p.zacatek))} – ${esc(jmeno(p.klient_id))} (${esc(STAV_PR[p.stav]||p.stav)})</p><label>Zpětná vazba z prohlídky</label><textarea name="zpetna_vazba" rows="4">${esc(p.zpetna_vazba)}</textarea>`,
+    async f=>{await uprav("prohlidky",id,{zpetna_vazba:f.get("zpetna_vazba")||""},["zpetna_vazba"]);});
+}
+
+async function zapis(cesta,data,novy){if(!db)throw new Error("databáze není dostupná");const ref=db.doc(cesta);if(novy)await ref.set(data);else await ref.update(data);}
+async function uprav(kolekce,id,zmeny,oznacit){
+  if(!db)throw new Error("databáze není dostupná");
+  const ref=db.doc(`${kolekce}/${id}`);const snap=await ref.get();const stare=snap.exists?snap.data():{};
+  const upr=new Set(stare.upraveno_maklerem||[]);(oznacit||[]).forEach(k=>upr.add(k));
+  await ref.update({...zmeny,upraveno_maklerem:[...upr]});
+}
+function chyba(err){$("#stav").textContent="Uložení se nepovedlo: "+(err?.message||err);}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-z],[data-nemovitost],[data-klient],[data-prohlidka],[data-potvrdit],[data-odmitnout]");if(!t)return;
+  if(t.dataset.z)return prepni(t.dataset.z);
+  if(t.dataset.nemovitost)return detailNemovitosti(t.dataset.nemovitost);
+  if(t.dataset.klient)return detailKlienta(t.dataset.klient);
+  if(t.dataset.prohlidka)return detailProhlidky(t.dataset.prohlidka);
+  try{
+    if(t.dataset.potvrdit){const n=najdi("nemovitosti",t.dataset.potvrdit);await uprav("nemovitosti",n.id,{faze:n.navrh_faze,navrh_faze:null},[]);$("#dlg").close();}
+    if(t.dataset.odmitnout){await uprav("nemovitosti",t.dataset.odmitnout,{navrh_faze:null},[]);$("#dlg").close();}
+  }catch(err){chyba(err);}
+});
+document.addEventListener("change",async e=>{const id=e.target.dataset?.ukol;if(!id)return;try{await uprav("ukoly",id,{stav:e.target.checked?"hotovo":"otevreny"},["stav"]);}catch(err){chyba(err);}});
+
+async function start(){
+  vykresli();
+  if(typeof claude==="undefined"){$("#stav").textContent="Otevřete stránku v Claude.";return;}
+  const casovac=setTimeout(()=>{$("#stav").textContent="Data se zatím nenačetla. Zkuste stránku obnovit později.";},10000);
+  db=await claude.use("db");
+  if(!db){clearTimeout(casovac);$("#stav").textContent="Pro zobrazení dat se přihlaste do Claude.";return;}
+  const nacteno=()=>{clearTimeout(casovac);$("#stav").textContent="Aktuální · "+new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"});vykresli();};
+  const selhalo=err=>{clearTimeout(casovac);$("#stav").textContent="Chyba načtení: "+(err?.message||err);};
+  const sleduj=(k,dotaz)=>dotaz.onSnapshot(s=>{D[k]=s.docs.map(d=>({id:d.id,...d.data()}));nacteno();},selhalo);
+  ["nemovitosti","klienti","prohlidky","ukoly"].forEach(k=>sleduj(k,db.collection(k)));
+  sleduj("komunikace",db.collection("komunikace").orderBy("datum","desc").limit(500));
+  sleduj("behy",db.collection("behy").orderBy("zacatek","desc").limit(50));
+  db.doc("souhrn/dnes").onSnapshot(s=>{D.souhrn=s.exists?s.data():null;nacteno();},selhalo);
+}
+start();
+</script>
+</body>
+</html>
