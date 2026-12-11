@@ -90,7 +90,7 @@ python3 <cesta ke skillu>/scripts/report.py vysledky.json -o analyza.html --pdf 
 python3 <cesta ke skillu>/scripts/export_xlsx.py vysledky.json -o model.xlsx
 ```
 
-PDF potřebuje `weasyprint` (`pip install weasyprint --break-system-packages`); když nejde nainstalovat, dodej HTML a řekni to. Skript `engine.py` při chybějících povinných údajích skončí se seznamem – doptej se jen na ně.
+PDF dělá sdílený `zacit/scripts/pdf.py` (Playwright, Chrome v systému nebo WeasyPrint); když neprojde nic, `report.py` skončí s chybou, HTML je ale hotové – dodej HTML a řekni to. Skript `engine.py` při chybějících povinných údajích skončí se seznamem – doptej se jen na ně.
 
 Vzorce v XLSX přepočítej, pokud máš k dispozici LibreOffice nebo dovednost pro tabulky (např. `soffice --headless --convert-to xlsx`); jinak řekni, že se přepočtou při otevření v Excelu.
 

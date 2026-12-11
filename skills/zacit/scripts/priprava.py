@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""První nastavení: zjistí, které knihovny pro PDF a XLSX chybí, a na pokyn je doinstaluje.
+"""První nastavení: zjistí, čím jde dělat PDF a které knihovny chybí, a na pokyn je doinstaluje.
 
 Výsledek si zapíše do <kořen>/.priprava.json, aby se plugin neptal znovu.
 
@@ -20,14 +20,15 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pdf
+
 ZAZNAM = ".priprava.json"
 MIN_PYTHON = (3, 10)
 
-# balíček pip → (modul, k čemu je)
+# balíček pip → (modul, k čemu je); PDF řeší pdf.py, tady se jen hlídá, že jde čímkoli
 KNIHOVNY = {
     "openpyxl": ("openpyxl", "XLSX investiční analýzy"),
-    "weasyprint": ("weasyprint", "PDF investiční analýzy"),
-    "playwright": ("playwright", "PDF náborové nabídky"),
+    "matplotlib": ("matplotlib", "grafy a report investiční analýzy"),
 }
 
 
@@ -45,22 +46,10 @@ def modul_funguje(modul: str) -> bool:
     return True
 
 
-def chromium_je() -> bool:
-    if not modul_funguje("playwright"):
-        return False
-    try:
-        from playwright.sync_api import sync_playwright
-
-        with sync_playwright() as p:
-            return Path(p.chromium.executable_path).exists()
-    except Exception:  # noqa: BLE001
-        return False
-
-
 def zkontrolovat() -> dict:
     chybi = [balik for balik, (modul, _) in KNIHOVNY.items() if not modul_funguje(modul)]
-    if "playwright" not in chybi and not chromium_je():
-        chybi.append("chromium")
+    if not pdf.dostupne():
+        chybi.append("pdf")
     return {
         "python_ok": sys.version_info[:2] >= MIN_PYTHON,
         "python": ".".join(map(str, sys.version_info[:3])),
@@ -91,18 +80,19 @@ def instalovat(chybi: list[str]) -> dict:
                 nainstalovano.append(b)
             else:
                 selhalo[b] = chyba or "balíček se nainstaloval, ale nejde načíst (chybí systémové knihovny?)"
-    if "chromium" in chybi or "playwright" in nainstalovano:
-        vysledek = subprocess.run(
-            [sys.executable, "-m", "playwright", "install", "chromium"],
-            capture_output=True,
-            text=True,
-            timeout=900,
-            check=False,
-        )
-        if vysledek.returncode == 0 and chromium_je():
-            nainstalovano.append("chromium")
+    if "pdf" in chybi:
+        # nejdřív WeasyPrint (jen pip, projde i v kontejneru s přístupem k PyPI), pak Chromium
+        ok, chyba = _pip(["weasyprint"])
+        if not pdf.dostupne():
+            ok, chyba = _pip(["playwright"])
+            if ok:
+                vysledek = subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"],
+                                          capture_output=True, text=True, timeout=900, check=False)
+                chyba = (vysledek.stderr or vysledek.stdout).strip()[-200:]
+        if pdf.dostupne():
+            nainstalovano.append("pdf")
         else:
-            selhalo["chromium"] = (vysledek.stderr or vysledek.stdout).strip()[-200:] or "neznámá chyba"
+            selhalo["pdf"] = chyba or "WeasyPrint ani Chromium nejdou spustit"
     return {"nainstalovano": nainstalovano, "selhalo": selhalo}
 
 
@@ -110,10 +100,10 @@ def omezeni(chybi: list[str]) -> list[str]:
     co = []
     if "openpyxl" in chybi:
         co.append("investiční analýza bez XLSX")
-    if "weasyprint" in chybi:
-        co.append("investiční analýza jako HTML místo PDF")
-    if "playwright" in chybi or "chromium" in chybi:
-        co.append("náborová nabídka jako HTML místo PDF")
+    if "matplotlib" in chybi:
+        co.append("investiční analýza bez grafů a reportu, jen souhrn a XLSX")
+    if "pdf" in chybi:
+        co.append("náborová nabídka a investiční analýza jako HTML místo PDF")
     return co
 
 

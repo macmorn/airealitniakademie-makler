@@ -5,7 +5,7 @@ Použití:
   python report.py vysledky.json -o analyza.html [--pdf analyza.pdf] [--znacka "Název firmy"] [--barva "#1F4E79"]
   python report.py vysledky.json --karta karta-ukazatele.json ...   (volitelně)
 
-PDF vyžaduje weasyprint (pip install weasyprint --break-system-packages).
+PDF dělá sdílený skills/zacit/scripts/pdf.py (Playwright, Chrome v systému nebo WeasyPrint).
 """
 import sys
 import argparse
@@ -13,6 +13,7 @@ import base64
 import html
 import io
 import json
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -509,9 +510,13 @@ def main():
         f.write(h)
     print("HTML:", a.out)
     if a.pdf:
-        from weasyprint import HTML
-        HTML(string=h).write_pdf(a.pdf)
-        print("PDF:", a.pdf)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "zacit" / "scripts"))
+        from pdf import html_na_pdf
+
+        try:
+            print(f"PDF ({html_na_pdf(a.out, a.pdf)}):", a.pdf)
+        except RuntimeError as e:
+            raise SystemExit(f"{e} HTML je hotové: {a.out}") from None
 
 
 if __name__ == "__main__":

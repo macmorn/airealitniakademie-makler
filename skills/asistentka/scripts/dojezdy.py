@@ -3,6 +3,7 @@
 
 Použití:
     python3 dojezdy.py geokoduj "Vinohradská 12, Praha 2"
+    python3 dojezdy.py geokoduj "Vinohradská 12, Praha 2" --odpoved ruian.json   # bez sítě ze skriptu
     python3 dojezdy.py matice --mista mista.json [--prostredek auto|mhd] [--klic-mapy KLIC]
 
 mista.json: {"vychozi": {"lat": 50.07, "lon": 14.43}, "n_vinohradska-12": {...}, ...}
@@ -67,9 +68,14 @@ def _stahni_json(url: str) -> dict:
         return json.load(odpoved)
 
 
-def geokoduj(adresa: str) -> dict | None:
-    dotaz = urllib.parse.urlencode({"SingleLine": adresa, "outSR": 4326, "f": "json"})
-    data = _stahni_json(f"{RUIAN_URL}?{dotaz}")
+def url_dotazu(adresa: str) -> str:
+    return f"{RUIAN_URL}?" + urllib.parse.urlencode({"SingleLine": adresa, "outSR": 4326, "f": "json"})
+
+
+def geokoduj(adresa: str, data: dict | None = None) -> dict | None:
+    """`data` = odpověď RÚIAN stažená jinak (cloudový kontejner bez přístupu k ČÚZK)."""
+    if data is None:
+        data = _stahni_json(url_dotazu(adresa))
     kandidati = [c for c in data.get("candidates", []) if c.get("score", 0) >= MIN_SKORE]
     if not kandidati:
         return None
@@ -114,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="prikaz", required=True)
     g = sub.add_parser("geokoduj")
     g.add_argument("adresa")
+    g.add_argument("--odpoved", help="uložená odpověď RÚIAN (JSON), když skript nemá síť")
     m = sub.add_parser("matice")
     m.add_argument("--mista", required=True)
     m.add_argument("--prostredek", choices=["auto", "mhd"], default="auto")
@@ -121,9 +128,10 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     if a.prikaz == "geokoduj":
         try:
-            v = geokoduj(a.adresa)
+            data = json.loads(Path(a.odpoved).read_text(encoding="utf-8")) if a.odpoved else None
+            v = geokoduj(a.adresa, data)
         except (OSError, ValueError, KeyError) as e:
-            print(json.dumps({"chyba": f"RÚIAN nedostupný: {e}"}, ensure_ascii=False))
+            print(json.dumps({"chyba": f"RÚIAN nedostupný: {e}", "url": url_dotazu(a.adresa)}, ensure_ascii=False))
             return 2
         if v is None:
             print(json.dumps({"chyba": "adresa nenalezena nebo nejednoznačná"}, ensure_ascii=False))

@@ -5,7 +5,7 @@ changes a skill updates this file in the same PR. It is a working document for t
 the plugin, not for realtors: **delete it before the plugin is published** (realtor-facing text lives
 in `README.md`, `NAVOD.md` and `GUIDE.md`). The same goes for `docs/research/`.
 
-Last updated 11. 12. 2026. State described: `main` after PR #5 (version 0.5.0). Written in English;
+Last updated 11. 12. 2026. State described: `main` after PR #7 (version 0.5.1). Written in English;
 skill texts stay Czech.
 
 Contents: [1 Goal and focus](#1-goal-and-focus) · [2 Principles](#2-principles) ·
@@ -69,12 +69,12 @@ These are already written into the shared files; this is the short version.
 
 ## 3. Structure
 
-### 3.1 The plugin repository (main, 0.5.0)
+### 3.1 The plugin repository (main, 0.5.1)
 
 ```
 airealitniakademie-makler/
 ├── .claude-plugin/
-│   ├── plugin.json                      # airealitniakademie-makler, 0.5.0
+│   ├── plugin.json                      # airealitniakademie-makler, 0.5.1
 │   └── marketplace.json                 # marketplace "airealitniakademie"
 ├── README.md · NAVOD.md (cs) · GUIDE.md (en)
 ├── ROADMAP.md                           # this file; deleted before publishing
@@ -86,13 +86,13 @@ airealitniakademie-makler/
 │   └── pravidla.md                      # permission, law talk, advert slots, 39/2020, AML, GDPR, scripts
 └── skills/
     ├── zacit/                           # menu, registry, first setup
-    │   └── scripts/ nemovitosti.py priprava.py (+ tests)
+    │   └── scripts/ nemovitosti.py priprava.py pdf.py (+ tests)   # pdf.py: shared HTML → PDF
     ├── pruzkum-trhu/                    # market evidence
     │   └── scripts/ souhrn.py (+ test) · references/ postup.md format.md
     ├── ocenit-nemovitost/               # the one valuation method
     │   └── scripts/ vypocet.py (+ test) · references/ metody.md vstup-a-fotky.md vystup.md
     ├── nabidka-pro-prodavajici/         # seller pitch: podklad → A4 PDF
-    │   └── scripts/ kontrola.py build_pdf.py (+ test)
+    │   └── scripts/ kontrola.py (+ test)
     ├── analyzovat-investici-do-nemovitosti/  # investment analysis: karta + profil → PDF, XLSX
     │   └── scripts/ engine.py report.py export_xlsx.py test_kontrolni.py
     ├── napsat-inzerat/                  # portal fields + popis, compliance check
@@ -177,12 +177,29 @@ Investor work (`analyzovat-investici-do-nemovitosti`) sits beside the lifecycle.
 
 ### 3.6 Where it runs
 
+**Main target: the Claude app** on the computer (Chat and Cowork) and on the phone. Realtors will
+not use Claude Code; it is where we build and test. **Every script must run in the app's cloud
+container** (requirement, 11. 12. 2026): standard Python plus what the container has or can install
+from PyPI, no network calls the container may block without a fallback, nothing that must persist
+between conversations.
+
 | Environment | What works |
 |---|---|
-| **Claude Code** (desktop; main target) | Everything: folders, scripts, plugin install via marketplace |
-| **Claude app / Cowork** (ZIP upload) | Skills, connectors, artifact CRM, **scheduled assistant runs** (only while the app is open); library installs may be blocked → HTML instead of PDF |
-| **Claude on the phone** (iOS / Android app) | Planned per [3.7](#37-requirement-the-data-lives-in-google-drive): look-ups and small additions through the Google Drive connector and the CRM; no scheduled runs |
+| **Claude app, Chat and Cowork** (ZIP upload; main target) | Skills and scripts in the cloud container, connectors, artifact CRM; Cowork adds a local folder and **scheduled assistant runs** (only while the app is open) |
+| **Claude on the phone** (iOS / Android app) | Planned per [3.7](#37-requirement-the-data-lives-in-google-drive): look-ups and small additions through the Google Drive connector and the CRM; no scheduled runs. Whether uploaded skills appear in the phone app is unverified ([7.4](#74-still-unverified)) |
+| **Claude Code** (build and test) | Everything: folders, scripts, plugin install via marketplace |
 | **Plain chat without files** | Skills work from attachments; no folders; one Claude project per property recommended |
+
+How the scripts meet the container requirement:
+
+| Need | In the container |
+|---|---|
+| PDF (seller pitch, investment report) | `skills/zacit/scripts/pdf.py` tries Playwright, Chrome / Chromium in the system, then WeasyPrint; exit code 2 → the skill hands over HTML. `priprava.py instalovat` tries `pip install weasyprint`, then Playwright + Chromium |
+| Charts and XLSX | `matplotlib`, `openpyxl`; checked and installed by `priprava.py` |
+| Address lookup (RÚIAN) | `dojezdy.py geokoduj` prints the query URL when it has no network; Claude fetches it with its web tool and reruns with `--odpoved <file>` |
+| Travel times (Mapy.com) | Falls back to the distance estimate (`odhad_minut`) when the API is unreachable |
+| Installs | Last only for the current conversation; `.priprava.json` keeps the realtor's answer, not the installed state |
+| Everything else | Standard library only |
 
 ### 3.7 Requirement: the data lives in Google Drive
 
@@ -211,8 +228,10 @@ is not a target.
 4. **Readable on the phone.** Whatever the realtor opens on the phone reads well in the Google Drive app:
    short, most important first. Which outputs need a PDF or Google Doc version instead of Markdown is
    open.
-5. **No script, no guess.** If a step needs a script and there is none to run (phone), the skill says
-   so and leaves the step for the computer or the next assistant run; it never computes in its head.
+5. **No script, no guess.** Scripts run in the app's cloud container on the phone too
+   ([3.6](#36-where-it-runs)): Claude copies the inputs from Drive into the container, runs the
+   script and saves the result back. If a script cannot run, the skill says so and leaves the step for
+   the computer or the next assistant run; it never computes in its head.
 6. **Scheduled runs stay on the computer.** The assistant's runs need the desktop app open; the phone
    only triggers manual look-ups.
 
@@ -242,6 +261,7 @@ is not a target.
 | #3 | Work starts with a property: `Nemovitosti/` registry, choose or create a folder |
 | #4 | NAVOD (cs) / GUIDE (en), first setup, Windows / macOS / Linux |
 | #5 Vlna 2a | `asistentka` (mail, viewings, CRM, tasks), this roadmap, and the review fixes below |
+| #7 | Scripts run in the Claude app's cloud container: shared `pdf.py`, offline address lookup, first setup for the container (0.5.1) |
 
 ### 4.2 Done: wave 2a — `asistentka` (PR #5)
 
@@ -522,7 +542,8 @@ Accepted as working: the artifact-database CRM from PR #5. Open, to settle after
 ### 7.2 Owner decisions still open
 
 - Working name `prevzit-zakazku` and its scope (is it its own skill or part of `asistentka`?).
-- Where shared script code lives (`casy.py` used by two skills).
+- Where shared script code lives. For now in `skills/zacit/scripts/` (`nemovitosti.py`, `pdf.py`), which
+  other skills call as `<skill>/../zacit/scripts/…`; `casy.py` is still only in `asistentka`.
 
 ### 7.3 For pilot realtors
 
@@ -538,7 +559,10 @@ Bezrealitky; Seznam IMAP and app passwords; WhatsApp export as an input; Outlook
 whether Czech realtors mostly work for the seller. Google Drive on the phone: whether the connector can
 update or move files written on the computer through sync, which connector tools and skill scripts
 work in the mobile app, photo upload into a property folder, `.md` display in the Drive app
-([3.7](#37-requirement-the-data-lives-in-google-drive)).
+([3.7](#37-requirement-the-data-lives-in-google-drive)). Claude app container: which PDF route works there (Playwright, a system Chromium or WeasyPrint after
+`pip install`); whether skills reach ČÚZK and Mapy.com from the container. Phone app: the help pages
+list plugins for web chat, the desktop Chat tab and Cowork, and skills need code execution, which the
+phone app has; none says uploaded skills or plugins show up on the phone — test on a device.
 
 ---
 
@@ -561,6 +585,7 @@ work in the mobile app, photo upload into a property folder, `.md` display in th
 | 11. 12. 2026 | Research report and notes added under `docs/research/`; flat layout kept, dev docs removed before sharing |
 | 11. 12. 2026 | **Data in Google Drive, reachable from phone and computer** ([3.7](#37-requirement-the-data-lives-in-google-drive)); computer via Drive sync, phone via the Drive connector |
 | 11. 12. 2026 | Designed from scratch: built skills and layouts may be rewritten until the owner says otherwise |
+| 11. 12. 2026 | **Main target is the Claude app** (computer and phone); Claude Code is for building and testing. Every script runs in the app's cloud container ([3.6](#36-where-it-runs)) |
 
 ---
 

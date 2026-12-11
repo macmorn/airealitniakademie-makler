@@ -46,7 +46,7 @@ claude --plugin-dir .
 ## Testy
 
 ```bash
-for s in zacit pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat; do
+for s in zacit pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat asistentka; do
   python3 -m unittest discover -s "skills/$s/scripts"
 done
 python3 skills/analyzovat-investici-do-nemovitosti/scripts/test_kontrolni.py
@@ -54,7 +54,8 @@ python3 skills/analyzovat-investici-do-nemovitosti/scripts/test_kontrolni.py
 
 Skripty běží na Windows, macOS i Linuxu a nepotřebují bash. Rejstřík, průzkum, ocenění a inzerát
 potřebují jen Python 3.10+; první nastavení (`zacit`, `scripts/priprava.py`) doinstaluje zbytek. Investiční analýza potřebuje
-`openpyxl` (XLSX) a `weasyprint` (PDF), náborová nabídka Playwright s Chromiem (PDF).
+`openpyxl` (XLSX) a `matplotlib` (grafy). PDF dělá `skills/zacit/scripts/pdf.py` tím, co je po ruce: Playwright,
+Chrome v systému nebo WeasyPrint. Skripty běží i v cloudovém kontejneru aplikace Claude.
 
 ## Další vlny
 
