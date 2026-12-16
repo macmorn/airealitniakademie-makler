@@ -52,7 +52,7 @@ def kontroluj(data: dict) -> dict:
         if t == "penb" and i < 3:
             chyby.append("Štítek PENB smí být nejdřív na 3. pozici (Sreality).")
 
-    nemovitost = [t for t in typy if t in ("interier", "exterier")]
+    nemovitost = [f.get("typ") for f in fotky if f.get("typ") in ("interier", "exterier") and not f.get("vizualizace")]
     if len(nemovitost) < 3:
         chyby.append("Sreality chce aspoň 3 fotky nemovitosti.")
     elif len(nemovitost) < 5:
@@ -71,15 +71,25 @@ def kontroluj(data: dict) -> dict:
         elif len(nemovitost) > do:
             upozorneni.append(f"{len(nemovitost)} fotek je na {druh} hodně; obvykle {od}–{do}, slabší vyřaďte.")
 
+    podle_poradi = {f.get("poradi"): f for f in fotky}
+    if fotky[0].get("vizualizace"):
+        chyby.append("Titulní fotka nesmí být vizualizace; na 1. místo patří skutečný stav.")
     for f in fotky:
-        if f.get("vizualizace"):
-            upozorneni.append(f"Fotka {f['poradi']} ({f.get('mistnost', '')}) je vizualizace: označit „Ilustrační vizualizace“ a přidat originál.")
+        if not f.get("vizualizace"):
+            continue
+        orig = podle_poradi.get(f.get("original"))
+        if orig is None or orig.get("vizualizace"):
+            chyby.append(f"Vizualizace na pozici {f.get('poradi')} nemá ve výběru originál (pole „original“ = pořadí originálu).")
+        elif orig.get("poradi") != f.get("poradi") - 1:
+            upozorneni.append(f"Vizualizace na pozici {f.get('poradi')} nestojí hned za originálem (pozice {orig.get('poradi')}).")
+        upozorneni.append(f"Fotka {f.get('poradi')} ({f.get('mistnost', '')}) je vizualizace: štítek vizualizace ve VisuGenie a věta „Ilustrační vizualizace“.")
 
     sirka = max(2, len(str(len(fotky))))
     nazvy = []
     for f in fotky:
         pripona = Path(f.get("soubor") or "x.jpg").suffix.lower() or ".jpg"
-        nazvy.append({"poradi": f.get("poradi"), "nazev": f"{f.get('poradi', 0):0{sirka}d}-{slug(f.get('mistnost') or f.get('typ') or '')}{pripona}"})
+        jmeno = slug(f.get("mistnost") or f.get("typ") or "") + ("-vizualizace" if f.get("vizualizace") else "")
+        nazvy.append({"poradi": f.get("poradi"), "nazev": f"{f.get('poradi', 0):0{sirka}d}-{jmeno}{pripona}"})
 
     return {"chyby": chyby, "upozorneni": upozorneni, "nazvy": nazvy}
 

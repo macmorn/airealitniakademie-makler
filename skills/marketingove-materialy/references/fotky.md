@@ -47,9 +47,10 @@ pokračovat s tím, co je, nebo počkat na dofocení.
 svislé čáry svisle, všechna světla rozsvícená a okna otevřená do světla, uklizeno, bez lidí
 a aut před domem. Nejlepší světlo: interiér přes den, exteriér ve slunci za zády fotografa.
 
-## 3. Seřadit
+## 3. Seřadit a určit, co jde ven
 
-Pořadí vypráví prohlídku, jak by jí prošel zájemce:
+Výběr v `fotky.json` je sada, která jde ven: na portál, do exposé i na web. Co v něm není,
+zůstává jen ve složce. Pořadí vypráví prohlídku, jak by jí prošel zájemce:
 
 1. **Titulní fotka:** nejsilnější záběr nemovitosti samotné. U domu obvykle dům zvenku,
    u bytu obývací pokoj nebo výhled; nikdy půdorys, mapa, koláž ani PENB.
@@ -59,6 +60,9 @@ Pořadí vypráví prohlídku, jak by jí prošel zájemce:
 5. Balkon, terasa, zahrada, výhled.
 6. Dům, vchod, společné prostory, sklep, parkování.
 7. Okolí a lokalita.
+**Vizualizace stojí hned za originálem** téže místnosti (originál první). Na titulní místo
+vizualizace nepatří.
+
 8. Půdorys (Sreality ho dovoluje od 2. pozice; obvykle na konec fotek, nebo na 2. místo,
    když je dispozice hlavní předností). Štítek PENB nejdřív na 3. pozici.
 
@@ -71,8 +75,8 @@ Výběr zapiš do `marketing/fotky.json` podle [vzoru](../assets/fotky-priklad.j
 python3 <cesta ke skillu>/scripts/poradi.py "<složka>/marketing/fotky.json"
 ```
 
-Chyby oprav (titulní půdorys, PENB moc brzy, málo fotek, chybí interiér nebo exteriér,
-duplicitní soubory). Upozornění makléři vysvětli. Skript vypíše i názvy souborů pro
+Chyby oprav (titulní půdorys nebo vizualizace, PENB moc brzy, málo fotek, chybí interiér nebo
+exteriér, duplicitní soubory, vizualizace bez originálu ve výběru). Upozornění makléři vysvětli. Skript vypíše i názvy souborů pro
 `fotky/upravene/` (`01-obyvaci-pokoj.jpg` …), ať se fotky na portál nahrávají ve správném pořadí.
 
 ## 4. Upravit podle VisuGenie
@@ -102,16 +106,22 @@ Upravená fotka musí ukazovat skutečnou nemovitost. Klamavá inzerce je zakáz
 |---|---|---|
 | světlo, barvy, rovné čáry, obloha za šedého dne, úklid drobností, rozsvícení světel | virtuální zařízení prázdné místnosti, jiný nábytek, jiná barva stěn, večerní nálada, vizualizace po rekonstrukci | zakrýt vady (praskliny, vlhkost, poškozené podlahy), změnit výhled, okna, dispozici, pevné vybavení, okolní stavby, plochy |
 
-- U každé fotky s vizualizací nastav v `fotky.json` `"vizualizace": true` a do inzerátu
-  i příspěvku dej ke každé větu „Ilustrační vizualizace“ (nebo „virtuálně zařízeno“).
-- Ke každé vizualizaci patří v inzerátu i originál téže místnosti.
+Vizualizace dělej, jen když je makléř na začátku chtěl ([krok 2](../SKILL.md#2-co-chcete-vytvořit)).
+
+- **Štítek ve VisuGenie:** každé vizualizaci nastav štítek vizualizace, který VisuGenie nabízí;
+  web a příspěvky podle něj obrázek označí samy. Když ho konektor zatím nenabízí, řekni to
+  a označení dopiš do popisku příspěvku a do textu webu ručně.
+- **Ve `fotky.json`** dostane vizualizace vlastní řádek s `"vizualizace": true` a `"original"`
+  = pořadí originálu téže místnosti. Originál musí být ve výběru taky, hned před ní.
+- **Obě fotky jdou ven spolu:** v inzerátu, exposé i na webu originál a vedle něj vizualizace
+  s větou „Ilustrační vizualizace“ (nebo „virtuálně zařízeno“).
 - Když si makléř přeje úpravu z posledního sloupce, odmítni ji jednou větou s odkazem na
   klamavou inzerci a nabídni poctivou variantu (např. vizualizaci po opravě s označením).
 
 ## Uložení
 
 - Upravené fotky do `fotky/upravene/` s názvem podle pořadí, který vypíše `poradi.py`
-  (`01-obyvaci-pokoj.jpg`). Fotka, která úpravu nepotřebovala, se zkopíruje pod stejným
+  (`01-obyvaci-pokoj.jpg`, vizualizace `02-obyvaci-pokoj-vizualizace.jpg`). Fotka, která úpravu nepotřebovala, se zkopíruje pod stejným
   schématem, ať je ve složce celá sada pro portál.
 - Originály v `fotky/` zůstávají beze změny (Claude je nevytvořil, nesmí je měnit).
 - `marketing/fotky.json` drží výběr, pořadí, `asset_id` originálu i výsledku a stav. Další

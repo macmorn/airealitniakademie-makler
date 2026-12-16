@@ -27,7 +27,7 @@ class TestPoradi(unittest.TestCase):
         self.assertEqual(p.kontroluj(PRIKLAD)["chyby"], [])
 
     def test_pudorys_na_titulu(self):
-        d = prehod(copy.deepcopy(PRIKLAD), 0, 5)
+        d = prehod(copy.deepcopy(PRIKLAD), 0, 6)
         self.assertTrue(any("Titulní" in c for c in p.kontroluj(d)["chyby"]))
 
     def test_penb_brzy(self):
@@ -41,13 +41,13 @@ class TestPoradi(unittest.TestCase):
 
     def test_chybi_exterier(self):
         d = copy.deepcopy(PRIKLAD)
-        d["fotky"][4]["typ"] = "interier"
+        d["fotky"][5]["typ"] = "interier"
         self.assertTrue(any("exteriéru" in c for c in p.kontroluj(d)["chyby"]))
 
     def test_pozemek_nepotrebuje_interier(self):
         d = copy.deepcopy(PRIKLAD)
         d["druh_nemovitosti"] = "pozemek"
-        for f in d["fotky"][:5]:
+        for f in d["fotky"][:6]:
             f["typ"] = "exterier"
         self.assertEqual(p.kontroluj(d)["chyby"], [])
 
@@ -74,7 +74,24 @@ class TestPoradi(unittest.TestCase):
     def test_nazvy_souboru(self):
         nazvy = [n["nazev"] for n in p.kontroluj(PRIKLAD)["nazvy"]]
         self.assertEqual(nazvy[0], "01-obyvaci-pokoj.jpg")
-        self.assertEqual(nazvy[5], "06-pudorys.jpg")
+        self.assertEqual(nazvy[3], "04-loznice-vizualizace.jpg")
+        self.assertEqual(nazvy[6], "07-pudorys.jpg")
+
+    def test_vizualizace_bez_originalu(self):
+        d = copy.deepcopy(PRIKLAD)
+        d["fotky"][3]["original"] = 9
+        self.assertTrue(any("originál" in c for c in p.kontroluj(d)["chyby"]))
+
+    def test_vizualizace_daleko_od_originalu(self):
+        d = copy.deepcopy(PRIKLAD)
+        d["fotky"][3]["original"] = 1
+        self.assertEqual(p.kontroluj(d)["chyby"], [])
+        self.assertTrue(any("hned za" in u for u in p.kontroluj(d)["upozorneni"]))
+
+    def test_vizualizace_na_titulu(self):
+        d = copy.deepcopy(PRIKLAD)
+        d["fotky"][0]["vizualizace"] = True
+        self.assertTrue(any("Titulní fotka nesmí" in c for c in p.kontroluj(d)["chyby"]))
 
     def test_prazdny_vyber(self):
         self.assertTrue(p.kontroluj({"fotky": []})["chyby"])

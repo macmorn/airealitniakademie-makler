@@ -534,7 +534,7 @@ to `smlouva`.
   "příspěvek na Instagram", "půdorys", "web nemovitosti", VisuGenie.
 - **Flow:** connector check (guide the realtor to add it if missing; no bundled copy) →
   `check_subscription` → property and one VisuGenie project per property, named by the address,
-  never the client's surname → which of five materials → **photos always first**: upload all,
+  never the client's surname → which of five materials, and as-is or with virtual staging → **photos always first**: upload all,
   select, order (`poradi.py` checks portal rules and names files), edit on VisuGenie's advice with
   one priced batch and a yes → floor plan (sketch / scan / drawing; clean-up, Snapshot with
   show/hide settings, read rooms, furnish, 3D) → video tour (clips from edited photos) → social
@@ -544,11 +544,11 @@ to `smlouva`.
   `marketing/web.md`; registry output `marketing`.
 - **Rules:** price and yes before every paid action; look at every result before judging it;
   honest edits (light, colour, lines, sky fine; staging only labelled „Ilustrační vizualizace“ with
-  the original beside it; never hide defects or change views, layout or fixtures; § 4–5 zák.
+  the original right before it and VisuGenie's visualisation tag set (Anton, 16. 12.); never hide defects or change views, layout or fixtures; § 4–5 zák.
   634/1992); floor-plan areas never override areas from documents; PENB, all-in price and broker
   with IČ in every post and on the site; nothing published without an explicit yes.
 - **Gaps on the connector side:** no tour assembly from clips (done in the VisuGenie app); the
-  floor-plan Snapshot with its show/hide settings is being added to the MCP; untested live: posts,
+  floor-plan Snapshot with its show/hide settings and the visualisation tag are being added to the MCP; untested live: posts,
   site, clips, floor plan; no eval set yet.
 
 ### 5.10 Channels for `asistentka` (planned, wave 3)
@@ -644,7 +644,7 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 11. 12. 2026 | **Install through Add marketplace** in the Claude app from this repository (`macmorn/airealitniakademie-makler`); Claude Code commands only for developers |
 | 11. 12. 2026 | Skills work on Drive through a working copy in the container and a save step after every output (PR #8) |
 | 11. 12. 2026 | **Google Drive connector required**; skills reach the files only through it, so storage, sync, backup and phone access come from Drive ([3.7](#37-requirement-the-data-lives-in-google-drive)) |
-| 16. 12. 2026 | **`marketingove-materialy` built on the VisuGenie MCP**: photos always first (upload all, select, order, edit), then floor plan, video, posts, site. Virtual staging allowed only labelled as a visualisation with the original beside it (replaces "virtual staging out" of 10. 12.) |
+| 16. 12. 2026 | **`marketingove-materialy` built on the VisuGenie MCP**: photos always first (upload all, select, order, edit), then floor plan, video, posts, site. Virtual staging allowed only labelled as a visualisation with the original beside it (replaces "virtual staging out" of 10. 12.). Confirmed by Anton; the skill asks up front: as-is with cleaned photos, or with staging views |
 | 16. 12. 2026 | VisuGenie project named by the address, not the folder name, because sites and posts read it and the client's surname must not leak |
 
 ---
