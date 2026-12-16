@@ -1,6 +1,6 @@
 ---
 name: marketingove-materialy
-description: Marketingové materiály k nemovitosti přes službu VisuGenie, v jednom vedeném postupu – výběr a pořadí fotek do inzerátu, úpravy fotek podle doporučení VisuGenie, video prohlídka z klipů, příspěvky na sociální sítě pro různé kanály a formáty, vizualizovaný půdorys z náčrtu nebo výkresu a web nemovitosti. Použij, když makléř chce „připravit marketing“, „upravit fotky“, „vybrat fotky do inzerátu“, „video prohlídku“, „příspěvek na Instagram / Facebook“, „půdorys“, „web nemovitosti“, „změň moje údaje / logo / barvy“ nebo zmíní VisuGenie. Vždy začíná fotkami; nic nezveřejní ani nezaplatí bez souhlasu.
+description: Marketing nemovitosti přes VisuGenie v jednom vedeném postupu: vybrat, seřadit a upravit fotky do inzerátu (vylepšit, vyčistit, virtuální home staging), video prohlídka a klipy z fotek, příspěvky a reels na Instagram a Facebook, půdorys z náčrtu a web nemovitosti. Použij vždy, když makléř chce „upravit / vylepšit fotky“, „vybrat fotky do inzerátu“, „marketing nemovitosti“, „video“, „příspěvek“, „post na sociální sítě“, „web / stránku nemovitosti“, „změnit moje údaje, logo, barvy“, nebo anglicky edit / enhance / stage listing photos, property video, social media post, property website, listing marketing; i když VisuGenie nezmíní. Nepiš vlastní kód ani artefakt, použij tento postup. Vždy začíná fotkami; nic nezveřejní ani nezaplatí bez souhlasu.
 ---
 
 # Marketingové materiály k nemovitosti

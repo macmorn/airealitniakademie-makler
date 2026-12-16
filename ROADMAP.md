@@ -101,6 +101,7 @@ airealitniakademie-makler/
     ├── napsat-inzerat/                  # portal fields + popis, compliance check
     │   └── scripts/ kontrola_inzeratu.py (+ test)
     ├── marketingove-materialy/          # photos, video, posts, floor plan, site via VisuGenie MCP
+    ├── pudorys/                         # thin entry point for floor plans; uses marketingove-materialy refs
     │   ├── references/ visugenie.md fotky.md vystupy.md
     │   └── scripts/ poradi.py (+ test) · assets/ fotky-priklad.json
     └── asistentka/                      # PR #5: mail, viewings, CRM, tasks
@@ -162,6 +163,7 @@ The CRM case record points to its folder through `nemovitosti.slozka`. **Two lis
 | `analyzovat-investici-do-nemovitosti` | built | `nemovitost.md`, evidence (rents), `oceneni.md` | `investice/` | `pruzkum-trhu`, `ocenit-nemovitost` |
 | `napsat-inzerat` | built | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | — |
 | `marketingove-materialy` | in progress | `nemovitost.md`, `inzerat.json`, `oceneni.md`, `makler.md`, `fotky/` | `fotky/upravene/`, `marketing/` | VisuGenie MCP; hands over to `napsat-inzerat` |
+| `pudorys` | in progress | sketch / scan in the folder or chat | `fotky/upravene/pudorys*`, `marketing/pudorys.md` | VisuGenie MCP |
 | `asistentka` | built | mail, calendar, CRM, `nemovitost.md`, `inzerat.md` | mail drafts, tentative holds, CRM, `stav.md`, `katastr.md`, `okoli.md`, `doklady/`, `fotky/` | `pruzkum-trhu`, `napsat-inzerat`, `ocenit-nemovitost` |
 | `hlidat-terminy` | planned | `doklady/` contracts, `nemovitost.md`, CRM | `terminy.md`, CRM tasks, mail draft for parties | — |
 | `prevzit-zakazku` (working name) | planned | `doklady/`, `nemovitost.md`, `makler.md`, `katastr.md` | `zakazka.md`, CRM tasks, mail draft to the owner | `hlidat-terminy` for contract dates |
@@ -657,6 +659,7 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 11. 12. 2026 | **Google Drive connector required**; skills reach the files only through it, so storage, sync, backup and phone access come from Drive ([3.7](#37-requirement-the-data-lives-in-google-drive)) |
 | 16. 12. 2026 | **`marketingove-materialy` built on the VisuGenie MCP**: photos always first (upload all, select, order, edit), then floor plan, video, posts, site. Virtual staging allowed only labelled as a visualisation with the original beside it (replaces "virtual staging out" of 10. 12.). Confirmed by Anton; the skill asks up front: as-is with cleaned photos, or with staging views |
 | 16. 12. 2026 | VisuGenie project named by the address, not the folder name, because sites and posts read it and the client's surname must not leak |
+| 16. 12. 2026 | Live test: "make a floor plan from this image" didn't trigger a skill. Descriptions rewritten with everyday Czech and English trigger words, and a thin `pudorys` skill added as its own entry point |
 
 ---
 

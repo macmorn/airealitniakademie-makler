@@ -177,6 +177,7 @@ dovednosti přijde později a bude bydlet ve stejné složce.
 | `analyzovat-investici-do-nemovitosti` | `nemovitost.md`, `pruzkum-trhu.json` (nájmy), `oceneni.md` | `investice/` | vlna 1 |
 | `napsat-inzerat` | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | vlna 1 |
 | `marketingove-materialy` | `nemovitost.md`, `inzerat.json`, `oceneni.md`, `makler.md`, fotky | `fotky/upravene/`, `marketing/` (`plan.md`, `fotky.json`, `pudorys.md`, `video/`, `prispevky/`, `web.md`) | vlna 3 |
+| `pudorys` | náčrt v `doklady/` nebo `fotky/` | `fotky/upravene/pudorys*.jpg`, `marketing/pudorys.md` | vlna 3 |
 | `hlidat-terminy` | `doklady/` (smlouvy) | `terminy.md` | vlna 2 |
 | `asistentka` | `nemovitost.md`, `inzerat.md` | `stav.md`, `katastr.md`, `okoli.md`, `doklady/`, `fotky/` | vlna 2 |
 

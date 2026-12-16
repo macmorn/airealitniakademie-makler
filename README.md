@@ -14,6 +14,7 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 | `analyzovat-investici-do-nemovitosti` | investiční analýza: peněžní tok, hypotéka, daně, PDF a XLSX |
 | `napsat-inzerat` | pole a popis pro portály s kontrolou povinných údajů |
 | `marketingove-materialy` | přes službu VisuGenie: výběr a pořadí fotek do inzerátu, úpravy fotek, video prohlídka, příspěvky na sociální sítě, vizualizovaný půdorys a web nemovitosti; vždy začíná fotkami |
+| `pudorys` | půdorys přes VisuGenie z náčrtu, skenu nebo výkresu: čistý výkres, plochy místností, snímek 2D / 3D |
 | `asistentka` | několikrát denně projde poštu (Gmail / Outlook), připraví koncepty odpovědí, naplánuje prohlídky podle kalendáře a dojezdů, vede přehled zakázek a klientů v artefaktu a hlídá, co zapadlo. Spusťte „nastav asistentku“. |
 
 ## Jak to drží pohromadě

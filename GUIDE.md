@@ -70,6 +70,7 @@ and usual commission, and saves them.
 | `napsat-inzerat` | portal fields and description with a compliance check |
 | `analyzovat-investici-do-nemovitosti` | investment analysis: cash flow, mortgage, tax, PDF and XLSX |
 | `asistentka` | mail (Gmail / Outlook), reply drafts, viewing slots, CRM overview, tasks and reminders |
+| `pudorys` | floor plan through VisuGenie from a sketch, scan or drawing: clean drawing, room areas, 2D / 3D snapshot |
 | `marketingove-materialy` | through VisuGenie: pick and order listing photos, edit them on VisuGenie's advice, then a video tour, social posts, a floor plan from a sketch and a property website |
 
 ## 3. Test path (about 60 minutes)
