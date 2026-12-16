@@ -108,9 +108,10 @@ Bez Disku i bez místní složky složky nezakládej a pokračuj s přílohami (
 | inzerát, popis, kontrolu inzerátu | `napsat-inzerat` |
 | investici, nájem pro investora, hypotéku | `analyzovat-investici-do-nemovitosti` |
 | poštu, odpovědi, prohlídky, kalendář, úkoly, přehled klientů | `asistentka` |
+| fotky do inzerátu, úpravy fotek, video, příspěvky, půdorys, web nemovitosti (VisuGenie) | `marketingove-materialy` |
 
 Typické pořadí u prodeje: průzkum trhu → ocenění → náborová nabídka → (podpis smlouvy) →
-inzerát. Každý krok čte výsledky předchozích ze složky, takže makléř nic nezadává dvakrát.
+inzerát a marketingové materiály. Každý krok čte výsledky předchozích ze složky, takže makléř nic nezadává dvakrát.
 
-Na věci, které plugin zatím neumí (hlídání termínů obchodu, marketingové materiály, web nemovitosti, úpravy fotek),
+Na věci, které plugin zatím neumí (hlídání termínů obchodu, letáky a exposé),
 odpověz jednou větou, že se připravují, a nabídni, s čím pomoct hned.

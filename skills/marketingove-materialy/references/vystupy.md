@@ -1,0 +1,125 @@
+# Další materiály: půdorys, video, příspěvky, web
+
+Všechny tyto materiály berou fotky z `marketing/fotky.json` (upravené, v pořadí inzerátu).
+Když fotky upravené nejsou, řekni jednou větou, že výsledek bude slabší, a nabídni je nejdřív
+upravit ([fotky.md](fotky.md)).
+
+## Plán
+
+`marketing/plan.md` drží, co makléř chce a jak daleko práce je. Přepisuje se celý.
+
+```markdown
+# Marketing – Vinohradská 12, Praha 2
+
+- Projekt VisuGenie: 1234
+- Datum: 16. 12. 2026
+
+| Materiál | Chce | Stav | Kde |
+|---|---|---|---|
+| Upravené fotky | ano | hotovo (18 fotek) | fotky/upravene/ |
+| Půdorys | ano | čeká na náčrt | |
+| Video prohlídka | ano | nezačato | |
+| Příspěvky | Instagram, Facebook | nezačato | |
+| Web nemovitosti | ano | nezačato | |
+
+Spotřebováno kreditů: 46
+K ověření: …
+```
+
+## Půdorys
+
+**Potřebuje** náčrt na papíře vyfocený shora, sken nebo digitální výkres. Fotky místností
+nestačí. Když náčrt není, řekni, jak ho připravit:
+
+- celá dispozice na jednom listu, ideálně na čtverečkovaném papíře, propiska nebo fix,
+- zdi jako silné čáry, dveře a okna vyznačené, každá místnost pojmenovaná,
+- rozměry nebo plochy místností, pokud je makléř zná (z dokladu, nebo změřené),
+- vyfotit kolmo shora za denního světla, celý list v záběru, bez stínu a bez perspektivy.
+
+**Postup:**
+
+1. Nahraj náčrt jako fotku do projektu. VisuGenie ho rozpozná jako půdorys a v
+   `get_photo_options` nabídne jeho akce: vyčištění do profesionálního výkresu, zařízení
+   nábytkem, 3D vizualizaci a čtení místností s plochami.
+2. **Čistý výkres první**, když jde o ruční náčrt: z něj vycházejí další kroky lépe.
+3. **Čtení místností** (`floorplan.read`, trvá několik minut): výsledné plochy podej přesně,
+   jak přišly, i se zdrojem (`written` z výkresu, `typed` zadané, `calculated` spočítané
+   z kresby). Nesčítej je a neopravuj. **Plochy z půdorysu nikdy nepřepisují plochy z dokladů**
+   (LV, kolaudace, prohlášení vlastníka): když se liší, ukaž obě a nech makléře rozhodnout.
+4. **Snímek půdorysu** (v aplikaci Snapshot): rychlá vizualizace přečteného půdorysu do
+   inzerátu. Má nastavení, co zobrazit a co skrýt (např. názvy místností, plochy, rozměry,
+   nábytek, popisky). Vypiš makléři nastavení, která konektor nabízí, doporuč čistou variantu
+   pro portál (názvy a plochy místností ano, technické značky ne) a na zbytek se zeptej
+   jednou otázkou. Když konektor snímek zatím nenabízí, řekni to a dej odkaz do aplikace
+   (`open_in_app`).
+5. Zařízení nábytkem a 3D: nabídni jako doplněk (stojí kredity), hlavně u prázdných bytů
+   a novostaveb. Je to vizualizace: v inzerátu s označením.
+6. Ulož do `fotky/upravene/` jako `pudorys.jpg`, `pudorys-zarizeny.jpg`, `pudorys-3d.jpg`
+   a plochy místností do `marketing/pudorys.md` se zdrojem každé plochy.
+
+Na Sreality patří půdorys nejdřív na 2. pozici fotek (viz [pořadí](fotky.md#3-seřadit)).
+
+## Video prohlídka
+
+Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v pořadí prohlídky.
+
+1. **Vyber 5–8 záběrů** z upravených fotek: příchod (dům nebo vchod), obývací část, kuchyň,
+   ložnice, koupelna, výhled nebo zahrada, závěr zvenku. Klip dělej vždy z **upraveného**
+   výsledku (`vysledek_asset_id`), ne z originálu.
+2. U každé fotky nabídni druhy klipů z `clips` s cenami; doporuč jeden pohyb kamery pro
+   celou prohlídku, ať na sebe záběry navazují. Klip s textem potřebuje nadpis: zeptej se.
+3. Ukaž seznam záběrů, druh, cenu a součet, po ano `run_actions`, pak `get_results`.
+4. Ulož klipy do `marketing/video/` jako `01-prichod.mp4`, `02-obyvaci-pokoj.mp4` …
+5. **Složení do jednoho videa** konektor zatím neumí. Řekni to a dej odkaz do aplikace
+   VisuGenie, kde se prohlídka z klipů složí (Video prohlídka). Klipy se dají použít hned
+   v příspěvcích (animovaný příspěvek, slot pro klip).
+6. Verze pro portál (Sreality přijímá video, ale bez reklamy): bez loga, kontaktů a textu
+   s výzvou. Verze pro sociální sítě smí mít značku makléře.
+
+## Příspěvky na sociální sítě
+
+1. **Zeptej se najednou** na příležitost (nově v nabídce, den otevřených dveří, sleva,
+   rezervováno, prodáno), kanály (Instagram, Facebook, …), statický nebo animovaný příspěvek
+   a jaký tón a styl chce (věcný, prémiový, rodinný …).
+2. `get_post_options` s projektem: kanály a jejich formáty (čtverec, na výšku 4:5, příběh
+   a reels 9:16, na šířku). Doporuč formáty podle kanálů a vyber 2–3 návrhy (šablony), které
+   sedí k příležitosti, stylu a počtu fotek. Makléř vybere.
+3. Do slotů dej upravené fotky: titulní fotku do hlavního, další podle pořadí inzerátu.
+   U animovaného příspěvku klipy z video prohlídky. Když návrh chce logo nebo portrét
+   makléře, zkontroluj, že je ve VisuGenie nahraný; jinak to řekni.
+4. Text: popis z `inzerat.md` jako `listing_text`, přání ke stylu do `brief` (konektor je
+   připojí k textu). Uveď cenu podle `terms` a po ano `create_post`, pak `get_post`
+   každých 30 sekund, dokud není text hotový.
+5. **Zkontroluj text a popisky** (captions) proti [pravidlům](../../../references/pravidla.md):
+   třída PENB (G, když průkaz chybí), jedna konečná cena, jméno makléře a firma s IČ
+   v popisku, žádné jméno vlastníka, žádné superlativy ani diskriminace. U fotek s vizualizací
+   věta „Ilustrační vizualizace“. Opravy přes `edit_post` (zdarma, nikdy znovu `create_post`).
+6. `render_post` pro všechny formáty najednou (na zkušebním tarifu je jen jedno stažení),
+   `get_post_files`, **prohlédni si náhledy sám** (oříznutý text, špatný výřez fotky,
+   nečitelná cena) a oprav, pak je ukaž makléři. Video: `render_post` s `video=true`,
+   trvá i několik minut.
+7. Ulož soubory do `marketing/prispevky/<datum>-<příležitost>/` (např.
+   `2026-12-16-nove-v-nabidce/instagram-4x5.jpg`) a popisky do `popisky.md` ve stejné složce.
+
+Nic se nezveřejňuje: makléř soubory a popisky vloží sám. Příspěvky pro sociální sítě
+nepoužívej jako fotky na portál (portály nechtějí text, logo ani portrét v fotkách).
+
+## Web nemovitosti
+
+Web dává smysl až nakonec: čerpá z upravených fotek, videa, půdorysu a údajů projektu.
+
+1. `list_property_sites`: volné místo pro web a cena AI textu. `get_property_site` pro projekt.
+2. Zkontroluj, že projekt má aktuální údaje (`update_project`): web je čte odtud.
+3. Ukaž cenu, po ano `generate_property_site` s jazykem (čeština), krátkým zadáním
+   (pro koho je nemovitost, co je na ní nejsilnější, tón) a fotkami v pořadí inzerátu
+   (`vysledek_asset_id` z `fotky.json`).
+4. `check_property_site_progress` každých 30 sekund, nejvýš pětkrát; pak řekni, že se ještě
+   píše. Hotový koncept shrň: nadpis, oddíly, fotky.
+5. Úpravy, které makléř chce, přes `edit_property_site` (zdarma). Celý text znovu negeneruj.
+6. **Zkontroluj povinné údaje:** třída PENB, konečná cena, makléř s firmou a IČ, u formuláře
+   věta o zpracování osobních údajů, žádné jméno vlastníka, vizualizace označené.
+7. `look_at_property_site` (i s `phone=true`), prohlédni obrazovky sám a oprav, co je špatně
+   (oříznutý text, slabá titulní fotka, opakující se oddíl). Pak popiš výsledek makléři.
+8. **Zveřejni jen na výslovný pokyn** (`publish_property_site`); první zveřejnění zabere
+   místo pro web. Odkaz `public_url` zapiš do `marketing/web.md` i do `plan.md`. Stažení
+   z webu (`unpublish_property_site`) taky jen na pokyn.

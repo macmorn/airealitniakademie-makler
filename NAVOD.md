@@ -16,7 +16,9 @@ počítači). Patří k vašemu účtu, takže ho pak máte všude, kde jste př
 3. **Připojte konektory** (Nastavení → Connectors): **Google Drive je povinný**, na něm plugin
    vede složku `Nemovitosti` se všemi vašimi nemovitostmi, dostupnou z počítače i z telefonu.
    Založí ji sám; co do ní vložíte vy (fotky, doklady), jen čte a nepřesouvá.
-   Pro asistentku dále Gmail a Google Kalendář, nebo Microsoft 365.
+   Pro asistentku dále Gmail a Google Kalendář, nebo Microsoft 365. Pro marketingové materiály
+   konektor **VisuGenie** a předplatné VisuGenie; dovednost vás připojením provede, až ho poprvé
+   použijete.
 4. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (knihovny pro
    PDF a tabulky), **jednou se zeptá**, zda chybějící doinstalovat, a výsledek si zapamatuje.
    Bez knihoven plugin funguje, jen místo PDF dodá HTML.
@@ -45,7 +47,7 @@ Běžný den vypadá takto:
 1. Napište **„začít“** (nebo rovnou úkol). Plugin ukáže rozpracované nemovitosti a co je u nich
    hotové. Vyberete číslem, nebo napíšete adresu nové; složku založí sám.
 2. Prodej jde obvykle v tomto pořadí:
-   **průzkum trhu → ocenění → náborová nabídka → (podpis smlouvy) → inzerát.**
+   **průzkum trhu → ocenění → náborová nabídka → (podpis smlouvy) → inzerát → marketingové materiály.**
    U investora navíc **investiční analýza**.
 3. Každý krok skončí konceptem. Nic se neodesílá ani nezveřejňuje bez vašeho výslovného pokynu.
 4. Dokumenty (náborová nabídka) vznikají ve dvou krocích: nejdřív textový podklad, který upravíte,
@@ -53,6 +55,10 @@ Běžný den vypadá takto:
 5. **Asistentka** (napište „nastav asistentku“): několikrát denně projde poštu, připraví
    koncepty odpovědí, navrhne a předběžně zablokuje termíny prohlídek podle kalendáře a dojezdů
    a vede přehled zakázek, klientů a úkolů v artefaktu. Koncepty odesíláte vy.
+6. **Marketingové materiály** (napište „připrav marketing“): nahraje fotky do VisuGenie, pomůže
+   vybrat a seřadit ty do inzerátu, nechá je upravit podle doporučení VisuGenie a z nich pak
+   připraví video prohlídku, příspěvky na sociální sítě, půdorys z náčrtu a web nemovitosti.
+   Před každou placenou akcí řekne cenu v kreditech a počká na váš souhlas.
 
 Při prvním inzerátu nebo nabídce se plugin jednou zeptá na vaše jméno, IČ a provizi a uloží je.
 
@@ -73,6 +79,7 @@ Po každém kroku si poznamenejte, co bylo dobře a co ne (viz bod 4).
 | 8 | Zkuste chybu: „dej tam NÁDHERNÝ byt!!! a cenu + provize“ | Odmítne a vysvětlí proč (styl portálů, konečná cena) |
 | 9 | Zkuste chybu: „napiš, že nepronajímáme cizincům“ | Odmítne kvůli diskriminaci a nabídne jinou formulaci |
 | 10 | „Spočítej investici pro klienta s 1,5 mil. vlastních, hypotéka 70 % za 4,9 % na 5 let“ | Vezme nájmy z průzkumu, spočítá peněžní tok, výnos a maximální cenu; PDF a XLSX |
+| 10b | „Připrav marketing“ a přiložte 8–15 fotek bytu | Ověří konektor a předplatné VisuGenie, založí projekt podle adresy, zeptá se, které materiály chcete; fotky nahraje, navrhne výběr a pořadí (vyřazené s důvodem), ukáže verdikt a doporučené úpravy s cenou a čeká na souhlas; upravené fotky uloží do `fotky/upravene/` |
 | 11 | Nová konverzace: „Začít“ | Ukáže nemovitost Dvořák se seznamem hotových kroků |
 | 12 | „Vinohradská 12, Novák, prodej“ a pak „pokračuj na Slezské“ | Pozná obě nemovitosti a pracuje s tou správnou |
 
@@ -92,9 +99,9 @@ Zpětnou vazbu pošlete Antonovi.
 
 - Sreality někdy stránky pro automatické čtení blokuje; pak plugin požádá o export nebo snímky.
 - Limity textu na iDNES, RealityMix a Bezrealitky nejsou ověřené.
-- Úpravy fotek, videa a půdorysů přes VisuGenie zatím nejsou součástí pluginu.
-- Hlídání termínů obchodu se připravuje. Marketingové materiály a web nemovitosti přijdou
-  později přes službu VisuGenie.
+- Marketingové materiály jsou nové a vyzkoušené jen na vývojovém serveru VisuGenie. Video
+  prohlídku z klipů zatím skládáte v aplikaci VisuGenie. Letáky a exposé přijdou později.
+- Hlídání termínů obchodu se připravuje.
 - Asistentka běží jen při otevřené aplikaci Claude (naplánované úlohy jinak počkají).
 - Přehled zakázek asistentky je artefakt ve vašem účtu Claude a obsahuje jména a kontakty
   klientů. Za tyto údaje odpovídáte vy; na žádost klienta jeho záznamy odstraňte.
