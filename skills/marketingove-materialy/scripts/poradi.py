@@ -82,7 +82,7 @@ def kontroluj(data: dict) -> dict:
             chyby.append(f"Vizualizace na pozici {f.get('poradi')} nemá ve výběru originál (pole „original“ = pořadí originálu).")
         elif orig.get("poradi") != f.get("poradi") - 1:
             upozorneni.append(f"Vizualizace na pozici {f.get('poradi')} nestojí hned za originálem (pozice {orig.get('poradi')}).")
-        upozorneni.append(f"Fotka {f.get('poradi')} ({f.get('mistnost', '')}) je vizualizace: štítek vizualizace ve VisuGenie a věta „Ilustrační vizualizace“.")
+        upozorneni.append(f"Fotka {f.get('poradi')} ({f.get('mistnost', '')}) je vizualizace: stažená kopie s popiskem (Přidat popisek) a věta „Ilustrační vizualizace“ v textu webu a příspěvků.")
 
     sirka = max(2, len(str(len(fotky))))
     nazvy = []
