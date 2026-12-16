@@ -126,8 +126,14 @@ a pošli makléře je vyplnit v aplikaci VisuGenie; pak pokračuj.
    a reels 9:16, na šířku). Doporuč formáty podle kanálů a vyber 2–3 návrhy (šablony), které
    sedí k příležitosti, stylu a počtu fotek. Makléř vybere.
 3. Do slotů dej upravené fotky: titulní fotku do hlavního, další podle pořadí inzerátu.
-   U animovaného příspěvku klipy z video prohlídky. Když návrh chce logo nebo portrét
-   makléře, musí být v profilu a značce (krok 0).
+   Když návrh chce logo nebo portrét makléře, musí být v profilu a značce (krok 0).
+   **Animovaný příspěvek potřebuje nejdřív klip**, který bude jeho pozadím:
+   - Je-li už klip z té fotky (video prohlídka, `project_clips` v `get_post_options`), použij ho.
+   - Jinak ho vytvoř dřív než příspěvek: z upravené fotky (`vysledek_asset_id`) přes
+     `get_photo_options` → `clips`, nabídni druh pohybu s cenou, po ano `run_actions`
+     a počkej na výsledek (`get_results`, minuta až dvě). Ulož ho do `marketing/video/`.
+   - Teprve pak `create_post` s `animated=true` a klipem v `clips` pro slot pozadí.
+   Cenu klipu řekni spolu s cenou příspěvku, ať makléř vidí celkový součet.
 4. Text: popis z `inzerat.md` jako `listing_text`, přání ke stylu do `brief` (konektor je
    připojí k textu). Uveď cenu podle `terms` a po ano `create_post`, pak `get_post`
    každých 30 sekund, dokud není text hotový.
