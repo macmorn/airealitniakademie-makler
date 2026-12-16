@@ -109,6 +109,7 @@ Bez Disku i bez místní složky složky nezakládej a pokračuj s přílohami (
 | investici, nájem pro investora, hypotéku | `analyzovat-investici-do-nemovitosti` |
 | poštu, odpovědi, prohlídky, kalendář, úkoly, přehled klientů | `asistentka` |
 | fotky do inzerátu, úpravy fotek, video, příspěvky, půdorys, web nemovitosti (VisuGenie) | `marketingove-materialy` |
+| změna vlastních údajů, loga nebo barev pro příspěvky a web | `marketingove-materialy` (jen profil a značka) |
 
 Typické pořadí u prodeje: průzkum trhu → ocenění → náborová nabídka → (podpis smlouvy) →
 inzerát a marketingové materiály. Každý krok čte výsledky předchozích ze složky, takže makléř nic nezadává dvakrát.

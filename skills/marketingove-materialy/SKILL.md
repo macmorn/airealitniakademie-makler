@@ -1,6 +1,6 @@
 ---
 name: marketingove-materialy
-description: Marketingové materiály k nemovitosti přes službu VisuGenie, v jednom vedeném postupu – výběr a pořadí fotek do inzerátu, úpravy fotek podle doporučení VisuGenie, video prohlídka z klipů, příspěvky na sociální sítě pro různé kanály a formáty, vizualizovaný půdorys z náčrtu nebo výkresu a web nemovitosti. Použij, když makléř chce „připravit marketing“, „upravit fotky“, „vybrat fotky do inzerátu“, „video prohlídku“, „příspěvek na Instagram / Facebook“, „půdorys“, „web nemovitosti“ nebo zmíní VisuGenie. Vždy začíná fotkami; nic nezveřejní ani nezaplatí bez souhlasu.
+description: Marketingové materiály k nemovitosti přes službu VisuGenie, v jednom vedeném postupu – výběr a pořadí fotek do inzerátu, úpravy fotek podle doporučení VisuGenie, video prohlídka z klipů, příspěvky na sociální sítě pro různé kanály a formáty, vizualizovaný půdorys z náčrtu nebo výkresu a web nemovitosti. Použij, když makléř chce „připravit marketing“, „upravit fotky“, „vybrat fotky do inzerátu“, „video prohlídku“, „příspěvek na Instagram / Facebook“, „půdorys“, „web nemovitosti“, „změň moje údaje / logo / barvy“ nebo zmíní VisuGenie. Vždy začíná fotkami; nic nezveřejní ani nezaplatí bez souhlasu.
 ---
 
 # Marketingové materiály k nemovitosti
@@ -41,6 +41,15 @@ Na Google Disku pracuj v [pracovní kopii](../../references/slozka.md#google-dis
 
 Když už část hotová je (`marketing/plan.md`, `marketing/fotky.json`), navaž tam, kde práce
 skončila, a jednou větou řekni kde. Nic hotového nedělej znovu, protože každá akce stojí kredity.
+
+## Jen změna údajů makléře
+
+Když makléř chce jen změnit své údaje („změnil se mi telefon“, „nové logo“, „jiné barvy“,
+„přešel jsem do jiné kanceláře“, „aktualizuj moje údaje“), nemovitost neurčuj a plán nedělej.
+Udělej krok 0, pak jen [profil a značku](references/vystupy.md#profil-makléře-a-značka-před-prvním-příspěvkem)
+s tím, co se změnilo, ulož do VisuGenie i do `makler.md` a řekni, že nové příspěvky a weby
+už použijí nové údaje. Už zveřejněný web se změní až po novém zveřejnění: nabídni ho, ale
+nezveřejňuj bez pokynu.
 
 ## 0. Konektor a předplatné
 

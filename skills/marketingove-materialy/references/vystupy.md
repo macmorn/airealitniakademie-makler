@@ -109,6 +109,9 @@ a značku nástroji konektoru pro účet a projdi je s makléřem:
 5. **Ulož** potvrzené údaje do VisuGenie a změny i do `makler.md` (adresa webu, barvy,
    kontakty), ať se na ně příště neptáš. Měň jen to, co makléř potvrdil.
 
+Stejný postup běží i kdykoli později, když makléř řekne, že se jeho údaje změnily
+([jen změna údajů](../SKILL.md#jen-změna-údajů-makléře)).
+
 Makléř může profil přeskočit; řekni jednou větou, co v příspěvku bude chybět (podpis, logo,
 barvy značky), a pokračuj. Když konektor nástroje pro profil a značku zatím nemá, řekni to
 a pošli makléře je vyplnit v aplikaci VisuGenie; pak pokračuj.
