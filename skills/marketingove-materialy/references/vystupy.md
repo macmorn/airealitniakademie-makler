@@ -1,6 +1,7 @@
 # Další materiály: půdorys, video, příspěvky, web
 
-Všechny tyto materiály berou fotky z `marketing/fotky.json` (upravené, v pořadí inzerátu).
+Všechny tyto materiály berou fotky z `marketing/fotky.json` a z Exposé projektu ve VisuGenie
+(upravené, v pořadí inzerátu).
 Když fotky upravené nejsou, řekni jednou větou, že výsledek bude slabší, a nabídni je nejdřív
 upravit ([fotky.md](fotky.md)).
 

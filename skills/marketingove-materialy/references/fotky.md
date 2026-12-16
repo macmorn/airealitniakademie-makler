@@ -79,6 +79,18 @@ Chyby oprav (titulní půdorys nebo vizualizace, PENB moc brzy, málo fotek, chy
 exteriér, duplicitní soubory, vizualizace bez originálu ve výběru). Upozornění makléři vysvětli. Skript vypíše i názvy souborů pro
 `fotky/upravene/` (`01-obyvaci-pokoj.jpg` …), ať se fotky na portál nahrávají ve správném pořadí.
 
+### Exposé ve VisuGenie
+
+Každý projekt má ve VisuGenie sekci **Exposé** (vybrané fotky v pořadí), **Koncepty**
+a **Archiv**. Potvrzený výběr a pořadí tam ulož nástrojem konektoru pro exposé, ať aplikace,
+web i příspěvky pracují se stejnou sadou: vybrané fotky do Exposé v pořadí z `fotky.json`,
+vyřazené do Konceptů (nic nemaž). Po úpravách nahraď v Exposé originál upraveným výsledkem
+a vizualizaci přidej hned za originál. Když makléř pořadí později změní, ulož ho na obě místa:
+`fotky.json` na Disku i Exposé ve VisuGenie.
+
+Když konektor nástroj pro exposé zatím nemá, řekni to jednou větou a sadu udržuj jen
+ve `fotky.json`; makléř ji může v aplikaci seřadit ručně.
+
 ## 4. Upravit podle VisuGenie
 
 Úpravy jsou to, co materiály posune nejvíc. Postupuj takhle:
@@ -95,7 +107,8 @@ exteriér, duplicitní soubory, vizualizace bez originálu ve výběru). Upozorn
 5. **Druhé kolo** podle přání makléře: `free_edit` pro změnu popsanou slovy (odstranit
    kabel, uklidit linku, zavřít WC prkénko). S rámečkem podle pokynů konektoru: rámeček si
    urči sám z obrázku a před spuštěním ho zkontroluj s mřížkou.
-6. Výsledky ulož (níže) a doplň do `fotky.json` `vysledek` a `vysledek_asset_id`.
+6. Výsledky ulož (níže), doplň do `fotky.json` `vysledek` a `vysledek_asset_id` a aktualizuj
+   [Exposé](#exposé-ve-visugenie).
 
 ### Poctivost úprav
 
@@ -124,6 +137,7 @@ Vizualizace dělej, jen když je makléř na začátku chtěl ([krok 2](../SKILL
   (`01-obyvaci-pokoj.jpg`, vizualizace `02-obyvaci-pokoj-vizualizace.jpg`). Fotka, která úpravu nepotřebovala, se zkopíruje pod stejným
   schématem, ať je ve složce celá sada pro portál.
 - Originály v `fotky/` zůstávají beze změny (Claude je nevytvořil, nesmí je měnit).
+- Exposé projektu ve VisuGenie drží stejný výběr a pořadí jako `fotky.json`.
 - `marketing/fotky.json` drží výběr, pořadí, `asset_id` originálu i výsledku a stav. Další
   materiály berou fotky odtud a nic se znovu nenahrává.
 - Po uložení řekni, kde sada leží, a že je připravená pro inzerát (`napsat-inzerat`).

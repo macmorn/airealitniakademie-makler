@@ -94,7 +94,9 @@ Nejdůležitější krok. Celý postup je v [fotky.md](references/fotky.md). V k
    a posoudí; to je podklad pro výběr.
 3. **Vyber a seřaď:** prohlédni každou fotku sám, vyřaď slabé a duplicitní, navrhni, které
    fotky půjdou ven (inzerát, exposé, web) a v jakém pořadí, a nech makléře potvrdit.
-   Vizualizace stojí hned za originálem téže místnosti. Zapiš do `marketing/fotky.json`.
+   Vizualizace stojí hned za originálem téže místnosti. Zapiš do `marketing/fotky.json`
+   a ulož výběr a pořadí i do sekce **Exposé** projektu ve VisuGenie
+   ([fotky.md](references/fotky.md#exposé-ve-visugenie)).
 4. **Zkontroluj pořadí skriptem** `scripts/poradi.py` (pravidla portálů, počty, názvy souborů).
 5. **Úpravy podle VisuGenie:** u každé vybrané fotky `get_photo_options`, verdikt
    a doporučené úpravy; navrhni dávku s cenou, po souhlasu `run_actions`, výsledky zkontroluj
