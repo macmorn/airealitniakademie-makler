@@ -120,8 +120,11 @@ a pošli makléře je vyplnit v aplikaci VisuGenie; pak pokračuj.
 
 0. **Značka:** před prvním příspěvkem [projdi profil a značku](#profil-makléře-a-značka-před-prvním-příspěvkem).
 1. **Zeptej se najednou** na příležitost (nově v nabídce, den otevřených dveří, sleva,
-   rezervováno, prodáno), kanály (Instagram, Facebook, …), statický nebo animovaný příspěvek
-   a jaký tón a styl chce (věcný, prémiový, rodinný …).
+   rezervováno, prodáno), kanály (Instagram, Facebook, …) a jaký tón a styl chce (věcný,
+   prémiový, rodinný …). **Výchozí je animovaný příspěvek s klipem v pozadí**: na sociálních
+   sítích upoutá víc než statický. Nabídni ho jako doporučení; statický dělej, jen když ho
+   makléř chce nebo návrh animaci nemá. Ze 2–3 návrhů v kroku 2 vybírej přednostně ty
+   s animací (`has_animation`).
 2. `get_post_options` s projektem: kanály a jejich formáty (čtverec, na výšku 4:5, příběh
    a reels 9:16, na šířku). Doporuč formáty podle kanálů a vyber 2–3 návrhy (šablony), které
    sedí k příležitosti, stylu a počtu fotek. Makléř vybere.

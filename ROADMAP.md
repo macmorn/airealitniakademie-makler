@@ -543,8 +543,8 @@ to `smlouva`.
   posts (first time: profile and brand as the app's social flow expects them — name, title, phone,
   e-mail, agency, headshot, transparent logo, colours imported from the realtor's website — filled
   or refreshed against `makler.md` and confirmed; also its own entry point any time the details
-  change, "změň moje údaje"; then occasion, channels, formats, 2–3 designs; an animated post first gets a clip made from the
-  edited photo as its background) → property site last → save and hand over.
+  change, "změň moje údaje"; then occasion, channels, formats, 2–3 designs; animated posts with a clip background are the
+  default (Anton, 16. 12.); the clip is reused or made from the edited photo first) → property site last → save and hand over.
 - **Writes:** `fotky/upravene/NN-<room>.jpg` in listing order, `marketing/plan.md`,
   `marketing/fotky.json`, `marketing/pudorys.md`, `marketing/video/`, `marketing/prispevky/<date>-<occasion>/`,
   `marketing/web.md`; registry output `marketing`.

@@ -77,7 +77,7 @@ Zeptej se jednou otázkou a nabídni všech pět materiálů s tím, co který p
 |---|---|---|
 | Upravené fotky do inzerátu | fotky nemovitosti | vždy; základ všeho ostatního |
 | Video prohlídka | upravené fotky | klipy z jednotlivých fotek, 5–8 záběrů |
-| Příspěvky na sociální sítě | upravené fotky, text inzerátu | kanály a formáty vybere makléř |
+| Příspěvky na sociální sítě | upravené fotky, text inzerátu | přednostně animované s klipem v pozadí; kanály a formáty vybere makléř |
 | Vizualizovaný půdorys | náčrt na papíře vyfocený, sken nebo výkres | čistý výkres, zařízení, 3D, plochy místností |
 | Web nemovitosti | fotky, ideálně i video a půdorys | placený AI text, zveřejnění jen na pokyn |
 
