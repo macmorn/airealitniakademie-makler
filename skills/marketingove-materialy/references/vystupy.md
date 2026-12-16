@@ -77,8 +77,37 @@ Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v p
 6. Verze pro portál (Sreality přijímá video, ale bez reklamy): bez loga, kontaktů a textu
    s výzvou. Verze pro sociální sítě smí mít značku makléře.
 
+## Značka makléře (před prvním příspěvkem)
+
+Příspěvky a web nesou barvy, logo a portrét makléře. Před **prvním** příspěvkem (a před webem,
+když ještě nebyl) zkontroluj značku týmu ve VisuGenie nástrojem konektoru pro značku:
+
+| Část | Co platí |
+|---|---|
+| Logo | **průhledné pozadí** (PNG nebo SVG), ne logo na bílém nebo barevném obdélníku |
+| Portrét / odznak makléře | aktuální fotka obličeje, klidné pozadí; jen když ho návrhy chtějí |
+| Barvy | hlavní, doplňková a podkladová barva značky |
+
+1. **Značka je hotová:** ukaž ji jednou větou (barvy kódem i slovy, logo, portrét ano / ne)
+   a zeptej se, jestli platí.
+2. **Značka chybí nebo je neúplná:** zeptej se na adresu webu makléře nebo kanceláře
+   (je-li v `makler.md`, převezmi ji). VisuGenie z webu navrhne barvy a logo. Návrh ukaž,
+   nech makléře potvrdit nebo opravit a teprve pak ho ulož do VisuGenie. Bez webu se zeptej
+   na barvy a logo přímo.
+3. **Logo zkontroluj:** když umíš spouštět kód, stáhni ho a ověř průhlednost
+   (`python3 -c "from PIL import Image; im=Image.open('<logo>'); print(im.mode, im.getextrema()[-1] if im.mode in ('RGBA','LA') else 'bez průhlednosti')"`).
+   Bez průhlednosti, nebo když jsou rohy loga plné barvy, řekni to a požádej o verzi
+   s průhledným pozadím (obvykle ji má grafik nebo jde stáhnout z webu jako PNG / SVG).
+   Neprůhledné logo do příspěvku nedávej.
+4. Adresu webu a potvrzené barvy zapiš do `makler.md` (značka do dokumentů), ať se na ně
+   příště neptáš.
+
+Když konektor nástroj pro značku zatím nemá, řekni to a pošli makléře nastavit značku
+v aplikaci VisuGenie (barvy, průhledné logo, portrét); pak pokračuj.
+
 ## Příspěvky na sociální sítě
 
+0. **Značka:** před prvním příspěvkem [nastav značku](#značka-makléře-před-prvním-příspěvkem).
 1. **Zeptej se najednou** na příležitost (nově v nabídce, den otevřených dveří, sleva,
    rezervováno, prodáno), kanály (Instagram, Facebook, …), statický nebo animovaný příspěvek
    a jaký tón a styl chce (věcný, prémiový, rodinný …).
@@ -87,7 +116,7 @@ Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v p
    sedí k příležitosti, stylu a počtu fotek. Makléř vybere.
 3. Do slotů dej upravené fotky: titulní fotku do hlavního, další podle pořadí inzerátu.
    U animovaného příspěvku klipy z video prohlídky. Když návrh chce logo nebo portrét
-   makléře, zkontroluj, že je ve VisuGenie nahraný; jinak to řekni.
+   makléře, musí být ve značce (krok 0).
 4. Text: popis z `inzerat.md` jako `listing_text`, přání ke stylu do `brief` (konektor je
    připojí k textu). Uveď cenu podle `terms` a po ano `create_post`, pak `get_post`
    každých 30 sekund, dokud není text hotový.
