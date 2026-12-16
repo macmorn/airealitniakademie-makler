@@ -85,8 +85,8 @@ Ve stejné otázce se zeptej na **podobu fotek**:
 
 - **jak je:** jen vyčistit a vylepšit fotky (světlo, barvy, rovné čáry, úklid drobností), nebo
 - **i s vizualizacemi:** k tomu ukázat, jak by nemovitost mohla vypadat (virtuální zařízení
-  prázdných místností, jiný nábytek, vizualizace po rekonstrukci). Vizualizace dostanou
-  ve VisuGenie štítek vizualizace a v inzerátu stojí vždy vedle originálu.
+  prázdných místností, jiný nábytek, vizualizace po rekonstrukci). Vizualizace stojí v inzerátu
+  vždy vedle originálu a stažená kopie nese popisek „Vizualizace“.
 
 Výběr zapiš do `marketing/plan.md` (vzor v [vystupy.md](references/vystupy.md#plán)).
 Když makléř chce web nebo příspěvky dřív, než jsou fotky upravené, řekni jednou větou, že
@@ -104,14 +104,14 @@ Nejdůležitější krok. Celý postup je v [fotky.md](references/fotky.md). V k
 3. **Vyber a seřaď:** prohlédni každou fotku sám, vyřaď slabé a duplicitní, navrhni, které
    fotky půjdou ven (inzerát, exposé, web) a v jakém pořadí, a nech makléře potvrdit.
    Vizualizace stojí hned za originálem téže místnosti. Zapiš do `marketing/fotky.json`
-   a ulož výběr a pořadí i do sekce **Exposé** projektu ve VisuGenie
-   ([fotky.md](references/fotky.md#exposé-ve-visugenie)).
+   a vybrané fotky zařaď i do sekce **Exposé** projektu ve VisuGenie
+   ([fotky.md](references/fotky.md#exposé-ve-visugenie)); pořadí drží jen `fotky.json`.
 4. **Zkontroluj pořadí skriptem** `scripts/poradi.py` (pravidla portálů, počty, názvy souborů).
 5. **Úpravy podle VisuGenie:** u každé vybrané fotky `get_photo_options`, verdikt
    a doporučené úpravy; navrhni dávku s cenou, po souhlasu `run_actions`, výsledky zkontroluj
    očima (`look_at_image`) a ulož do `fotky/upravene/` v pořadí inzerátu.
-6. **Vizualizace**, jen když je makléř chtěl: nad upravenou fotkou, se štítkem vizualizace,
-   zařazené do výběru hned za originál ([poctivost úprav](references/fotky.md#poctivost-úprav)).
+6. **Vizualizace**, jen když je makléř chtěl: nad upravenou fotkou, zařazené do výběru hned
+   za originál, stažená kopie s popiskem z akce „Přidat popisek“ ([poctivost úprav](references/fotky.md#poctivost-úprav)).
 7. **Druhé kolo** jen tam, kde to má smysl: volná úprava (`free_edit`) toho, co makléř popíše.
 
 Krok je hotový, až makléř řekne, že fotky jsou v pořádku. Pak nabídni další materiály z plánu.

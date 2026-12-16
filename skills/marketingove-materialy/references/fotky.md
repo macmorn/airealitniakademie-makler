@@ -81,12 +81,15 @@ exteriér, duplicitní soubory, vizualizace bez originálu ve výběru). Upozorn
 
 ### Exposé ve VisuGenie
 
-Každý projekt má ve VisuGenie sekci **Exposé** (vybrané fotky v pořadí), **Koncepty**
-a **Archiv**. Potvrzený výběr a pořadí tam ulož nástrojem konektoru pro exposé, ať aplikace,
-web i příspěvky pracují se stejnou sadou: vybrané fotky do Exposé v pořadí z `fotky.json`,
-vyřazené do Konceptů (nic nemaž). Po úpravách nahraď v Exposé originál upraveným výsledkem
-a vizualizaci přidej hned za originál. Když makléř pořadí později změní, ulož ho na obě místa:
-`fotky.json` na Disku i Exposé ve VisuGenie.
+Každý projekt má ve VisuGenie sekci **Exposé**, **Koncepty** a **Archiv**. Exposé říká jen,
+**které** fotky do nabídky patří, ne v jakém pořadí. Potvrzený výběr tam zařaď nástrojem
+konektoru pro exposé, ať aplikace pracuje se stejnou sadou: vybrané fotky do Exposé, vyřazené
+do Konceptů (nic nemaž). Po úpravách zařaď do Exposé upravené výsledky a vizualizace.
+
+**Pořadí drží jen `fotky.json`** na Disku. Názvy souborů v `fotky/upravene/` ho nesou pro portál;
+web má vlastní pořadí galerie, které mu předáš při tvorbě webu ([web](vystupy.md#web-nemovitosti)).
+Když makléř pořadí později změní, uprav `fotky.json`, přejmenuj kopie a nabídni srovnat
+galerii webu.
 
 Když konektor nástroj pro exposé zatím nemá, řekni to jednou větou a sadu udržuj jen
 ve `fotky.json`; makléř ji může v aplikaci seřadit ručně.
@@ -107,7 +110,7 @@ ve `fotky.json`; makléř ji může v aplikaci seřadit ručně.
 5. **Druhé kolo** podle přání makléře: `free_edit` pro změnu popsanou slovy (odstranit
    kabel, uklidit linku, zavřít WC prkénko). S rámečkem podle pokynů konektoru: rámeček si
    urči sám z obrázku a před spuštěním ho zkontroluj s mřížkou.
-6. Výsledky ulož (níže), doplň do `fotky.json` `vysledek` a `vysledek_asset_id` a aktualizuj
+6. Výsledky ulož (níže), doplň do `fotky.json` `vysledek` a `vysledek_asset_id` a zařaď je do
    [Exposé](#exposé-ve-visugenie).
 
 ### Poctivost úprav
@@ -121,9 +124,13 @@ Upravená fotka musí ukazovat skutečnou nemovitost. Klamavá inzerce je zakáz
 
 Vizualizace dělej, jen když je makléř na začátku chtěl ([krok 2](../SKILL.md#2-co-chcete-vytvořit)).
 
-- **Štítek ve VisuGenie:** každé vizualizaci nastav štítek vizualizace, který VisuGenie nabízí;
-  web a příspěvky podle něj obrázek označí samy. Když ho konektor zatím nenabízí, řekni to
-  a označení dopiš do popisku příspěvku a do textu webu ručně.
+- **Popisek na stažené kopii:** VisuGenie u obrázků žádný štítek vizualizace nevede. Popisek
+  „Vizualizace“ se dává jen na staženou kopii akcí **Přidat popisek** (v aplikaci „Add label“);
+  tu kopii ulož do `fotky/upravene/`. Když konektor akci zatím nenabízí, řekni to a pošli
+  makléře přidat popisek v aplikaci při stahování.
+- **Web a příspěvky popisek nenesou.** Na webu dej k vizualizaci do popisku obrázku nebo do
+  textu větu „Ilustrační vizualizace“ přes `edit_property_site`; u příspěvku ji dej do popisku
+  (caption) a do textu přes `edit_post`. Hlídej to sám, nic to neudělá za tebe.
 - **Ve `fotky.json`** dostane vizualizace vlastní řádek s `"vizualizace": true` a `"original"`
   = pořadí originálu téže místnosti. Originál musí být ve výběru taky, hned před ní.
 - **Obě fotky jdou ven spolu:** v inzerátu, exposé i na webu originál a vedle něj vizualizace
@@ -137,7 +144,7 @@ Vizualizace dělej, jen když je makléř na začátku chtěl ([krok 2](../SKILL
   (`01-obyvaci-pokoj.jpg`, vizualizace `02-obyvaci-pokoj-vizualizace.jpg`). Fotka, která úpravu nepotřebovala, se zkopíruje pod stejným
   schématem, ať je ve složce celá sada pro portál.
 - Originály v `fotky/` zůstávají beze změny (Claude je nevytvořil, nesmí je měnit).
-- Exposé projektu ve VisuGenie drží stejný výběr a pořadí jako `fotky.json`.
+- Exposé projektu ve VisuGenie drží stejný výběr jako `fotky.json` (bez pořadí).
 - `marketing/fotky.json` drží výběr, pořadí, `asset_id` originálu i výsledku a stav. Další
   materiály berou fotky odtud a nic se znovu nenahrává.
 - Po uložení řekni, kde sada leží, a že je připravená pro inzerát (`napsat-inzerat`).

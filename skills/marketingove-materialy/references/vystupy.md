@@ -1,7 +1,7 @@
 # Další materiály: půdorys, video, příspěvky, web
 
-Všechny tyto materiály berou fotky z `marketing/fotky.json` a z Exposé projektu ve VisuGenie
-(upravené, v pořadí inzerátu).
+Všechny tyto materiály berou fotky z `marketing/fotky.json` (upravené, v pořadí inzerátu);
+Exposé projektu ve VisuGenie obsahuje stejné fotky, ale pořadí nedrží.
 Když fotky upravené nejsou, řekni jednou větou, že výsledek bude slabší, a nabídni je nejdřív
 upravit ([fotky.md](fotky.md)).
 
@@ -58,7 +58,7 @@ nestačí. Když náčrt není, řekni, jak ho připravit:
 6. Ulož do `fotky/upravene/` jako `pudorys.jpg`, `pudorys-zarizeny.jpg`, `pudorys-3d.jpg`
    a plochy místností do `marketing/pudorys.md` se zdrojem každé plochy.
 
-Na Sreality patří půdorys nejdřív na 2. pozici fotek (viz [pořadí](fotky.md#3-seřadit)).
+Na Sreality patří půdorys nejdřív na 2. pozici fotek (viz [pořadí](fotky.md#3-seřadit-a-určit-co-jde-ven)).
 
 ## Video prohlídka
 
@@ -133,8 +133,8 @@ a pošli makléře je vyplnit v aplikaci VisuGenie; pak pokračuj.
    každých 30 sekund, dokud není text hotový.
 5. **Zkontroluj text a popisky** (captions) proti [pravidlům](../../../references/pravidla.md):
    třída PENB (G, když průkaz chybí), jedna konečná cena, jméno makléře a firma s IČ
-   v popisku, žádné jméno vlastníka, žádné superlativy ani diskriminace. Vizualizace jen se štítkem a s originálem
-   vedle; v popisku věta „Ilustrační vizualizace“. Opravy přes `edit_post` (zdarma, nikdy znovu `create_post`).
+   v popisku, žádné jméno vlastníka, žádné superlativy ani diskriminace. Vizualizace jen s originálem vedle a s větou
+   „Ilustrační vizualizace“ v popisku i v textu (příspěvek ji sám nepřidá). Opravy přes `edit_post` (zdarma, nikdy znovu `create_post`).
 6. `render_post` pro všechny formáty najednou (na zkušebním tarifu je jen jedno stažení),
    `get_post_files`, **prohlédni si náhledy sám** (oříznutý text, špatný výřez fotky,
    nečitelná cena) a oprav, pak je ukaž makléři. Video: `render_post` s `video=true`,
@@ -153,12 +153,13 @@ Web dává smysl až nakonec: čerpá z upravených fotek, videa, půdorysu a ú
 2. Zkontroluj, že projekt má aktuální údaje (`update_project`): web je čte odtud.
 3. Ukaž cenu, po ano `generate_property_site` s jazykem (čeština), krátkým zadáním
    (pro koho je nemovitost, co je na ní nejsilnější, tón) a fotkami v pořadí inzerátu
-   (`vysledek_asset_id` z `fotky.json`).
+   (`vysledek_asset_id` z `fotky.json`). Galerie webu má vlastní pořadí: po vygenerování
+   zkontroluj, že odpovídá `fotky.json`, a případně ho srovnej přes `edit_property_site`.
 4. `check_property_site_progress` každých 30 sekund, nejvýš pětkrát; pak řekni, že se ještě
    píše. Hotový koncept shrň: nadpis, oddíly, fotky.
 5. Úpravy, které makléř chce, přes `edit_property_site` (zdarma). Celý text znovu negeneruj.
 6. **Zkontroluj povinné údaje:** třída PENB, konečná cena, makléř s firmou a IČ, u formuláře
-   věta o zpracování osobních údajů, žádné jméno vlastníka, vizualizace se štítkem a s originálem vedle.
+   věta o zpracování osobních údajů, žádné jméno vlastníka, u každé vizualizace originál vedle a věta „Ilustrační vizualizace“ (web ji sám nepřidá).
 7. `look_at_property_site` (i s `phone=true`), prohlédni obrazovky sám a oprav, co je špatně
    (oříznutý text, slabá titulní fotka, opakující se oddíl). Pak popiš výsledek makléři.
 8. **Zveřejni jen na výslovný pokyn** (`publish_property_site`); první zveřejnění zabere
