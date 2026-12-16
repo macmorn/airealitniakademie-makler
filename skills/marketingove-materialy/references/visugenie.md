@@ -71,7 +71,8 @@ U každé fotky, o které mluvíš, řekni:
 1. **Co to je:** typ a jedna věta z `description`.
 2. **Verdikt** slovy VisuGenie (`verdict`). Když říká, že fotka je dobrá tak, jak je, řekni to.
 3. **Co jde udělat:** nejdřív `recommended` s důvodem a cenou, pak ostatní skupiny s cenami
-   (`other_edits`, `free_edit`, `clips`, u půdorysu jeho akce). Dlouhou skupinu jen pojmenuj
+   (`other_edits`, `free_edit`, `clips` jako dva druhy: pohyby kamery s navrženým pohybem
+   první a efekty, u půdorysu jeho akce). Dlouhou skupinu jen pojmenuj
    a nabídni vypsání.
 
 U víc fotek to dej do jedné tabulky (pořadí, místnost, verdikt, doporučené úpravy, cena),

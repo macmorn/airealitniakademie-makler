@@ -68,8 +68,16 @@ Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v p
 1. **Vyber 5–8 záběrů** z upravených fotek: příchod (dům nebo vchod), obývací část, kuchyň,
    ložnice, koupelna, výhled nebo zahrada, závěr zvenku. Klip dělej vždy z **upraveného**
    výsledku (`vysledek_asset_id`), ne z originálu.
-2. U každé fotky nabídni druhy klipů z `clips` s cenami; doporuč jeden pohyb kamery pro
-   celou prohlídku, ať na sebe záběry navazují. Klip s textem potřebuje nadpis: zeptej se.
+2. **Dva druhy klipů.** V `get_photo_options` má každá fotka `clips` se dvěma skupinami:
+   **pohyby kamery** (`camera_moves`, každý s větou `camera`, co kamera dělá) a **efekty**
+   (`effects`). Ukaž je makléři jako dva druhy, s cenami.
+   - **Navržený pohyb první:** `suggested_camera_move` říká směr (dopředu, dozadu, šikmo
+     vlevo, šikmo vpravo), proč (`why`) a co je blízko vlevo a vpravo. Má-li `action`, nabídni
+     ho jako doporučený klip. Má-li jen `note` (šikmý klip zatím neexistuje), řekni to a nabídni
+     nejbližší pohyb z `camera_moves`.
+   - Směr navrženého pohybu se u každé fotky liší podle prostoru; to je v pořádku. Pro
+     prohlídku dávej přednost pohybům kamery, efekty nabídni jako doplněk pro jednotlivé záběry. Klip s textem potřebuje nadpis: zeptej se.
+   - Klip vybereš tak, že jeho id akce předáš do `run_actions`.
 3. Ukaž seznam záběrů, druh, cenu a součet, po ano `run_actions`, pak `get_results`.
 4. Ulož klipy do `marketing/video/` jako `01-prichod.mp4`, `02-obyvaci-pokoj.mp4` …
 5. **Složení do jednoho videa** konektor zatím neumí. Řekni to a dej odkaz do aplikace
@@ -140,7 +148,8 @@ barvy značky), a pokračuj.
    **Animovaný příspěvek potřebuje nejdřív klip**, který bude jeho pozadím:
    - Je-li už klip z té fotky (video prohlídka, `project_clips` v `get_post_options`), použij ho.
    - Jinak ho vytvoř dřív než příspěvek: z upravené fotky (`vysledek_asset_id`) přes
-     `get_photo_options` → `clips`, nabídni druh pohybu s cenou, po ano `run_actions`
+     `get_photo_options` → `clips`, nabídni nejdřív `suggested_camera_move`, pak ostatní
+     pohyby kamery a efekty s cenami, po ano `run_actions`
      a počkej na výsledek (`get_results`, minuta až dvě). Ulož ho do `marketing/video/`.
    - Teprve pak `create_post` s `animated=true` a klipem v `clips` pro slot pozadí.
    Cenu klipu řekni spolu s cenou příspěvku, ať makléř vidí celkový součet.
