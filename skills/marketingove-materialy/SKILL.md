@@ -111,7 +111,7 @@ Nejdůležitější krok. Celý postup je v [fotky.md](references/fotky.md). V k
    a doporučené úpravy; navrhni dávku s cenou, po souhlasu `run_actions`, výsledky zkontroluj
    očima (`look_at_image`) a ulož do `fotky/upravene/` v pořadí inzerátu.
 6. **Vizualizace**, jen když je makléř chtěl: nad upravenou fotkou, zařazené do výběru hned
-   za originál, stažená kopie s popiskem z akce „Přidat popisek“ ([poctivost úprav](references/fotky.md#poctivost-úprav)).
+   za originál, stažená kopie s popiskem (`download_with_label`) ([poctivost úprav](references/fotky.md#poctivost-úprav)).
 7. **Druhé kolo** jen tam, kde to má smysl: volná úprava (`free_edit`) toho, co makléř popíše.
 
 Krok je hotový, až makléř řekne, že fotky jsou v pořádku. Pak nabídni další materiály z plánu.

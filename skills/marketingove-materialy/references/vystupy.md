@@ -47,12 +47,13 @@ nestačí. Když náčrt není, řekni, jak ho připravit:
    jak přišly, i se zdrojem (`written` z výkresu, `typed` zadané, `calculated` spočítané
    z kresby). Nesčítej je a neopravuj. **Plochy z půdorysu nikdy nepřepisují plochy z dokladů**
    (LV, kolaudace, prohlášení vlastníka): když se liší, ukaž obě a nech makléře rozhodnout.
-4. **Snímek půdorysu** (v aplikaci Snapshot): rychlá vizualizace přečteného půdorysu do
-   inzerátu. Má nastavení, co zobrazit a co skrýt (např. názvy místností, plochy, rozměry,
-   nábytek, popisky). Vypiš makléři nastavení, která konektor nabízí, doporuč čistou variantu
-   pro portál (názvy a plochy místností ano, technické značky ne) a na zbytek se zeptej
-   jednou otázkou. Když konektor snímek zatím nenabízí, řekni to a dej odkaz do aplikace
-   (`open_in_app`).
+4. **Snímek půdorysu** (v aplikaci Snapshot): rychlá a cenná vizualizace přečteného půdorysu
+   do inzerátu. `get_floor_plan_settings` vypíše, co jde zobrazit a skrýt (např. názvy
+   místností, plochy, rozměry, nábytek, popisky). Ukaž makléři nastavení slovy, doporuč čistou
+   variantu pro portál (názvy a plochy místností ano, technické značky ne) a na zbytek se zeptej
+   jednou otázkou. Uložená nastavení změň `change_floor_plan_settings`, snímek udělej
+   `snapshot_floor_plan(plan_id, switches, mode)` ve 2D, případně i 3D (`mode="3d"`, s kamerou
+   a řezem podle nabídky nástroje). Snímek si prohlédni dřív, než ho ukážeš.
 5. Zařízení nábytkem a 3D: nabídni jako doplněk (stojí kredity), hlavně u prázdných bytů
    a novostaveb. Je to vizualizace: v inzerátu s označením.
 6. Ulož do `fotky/upravene/` jako `pudorys.jpg`, `pudorys-zarizeny.jpg`, `pudorys-3d.jpg`
@@ -81,8 +82,9 @@ Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v p
 
 Příspěvky a web vyplňují údaje o makléři a kanceláři z účtu VisuGenie: jméno do podpisu,
 kontakt, logo, portrét a barvy. Aplikace je chce vyplněné dřív, než vznikne první příspěvek;
-dovednost dělá totéž. Před **prvním** příspěvkem (a před webem, když ještě nebyl) přečti profil
-a značku nástroji konektoru pro účet a projdi je s makléřem:
+dovednost dělá totéž. Před **prvním** příspěvkem (a před webem, když ještě nebyl) zavolej
+`get_brand_kit`: vrátí značku i údaje makléře a seznamy `missing` (chybí, barvy jsou povinné)
+a `worth_adding` (stojí za doplnění). Projdi je s makléřem:
 
 | Údaj | Kde ve VisuGenie | Co platí |
 |---|---|---|
@@ -99,22 +101,27 @@ a značku nástroji konektoru pro účet a projdi je s makléřem:
 2. **Vše vyplněné:** shrň to jedním blokem a zeptej se, jestli to pořád platí. Makléř, který
    změnil kancelář nebo telefon, to tady opraví.
 3. **Barvy a logo chybí:** zeptej se na adresu webu makléře nebo kanceláře (je-li v
-   `makler.md`, převezmi ji). VisuGenie z webu navrhne barvy a logo. Návrh ukaž, nech
+   `makler.md`, převezmi ji). `read_brand_from_website(url)` navrhne barvy a logo; nic
+   neukládá a smí ho volat jen správce týmu. Návrh ukaž, nech
    potvrdit nebo opravit a teprve pak ulož. Bez webu se zeptej na barvy a logo přímo.
 4. **Logo zkontroluj:** když umíš spouštět kód, stáhni ho a ověř průhlednost
    (`python3 -c "from PIL import Image; im=Image.open('<logo>'); print(im.mode, im.getextrema()[-1] if im.mode in ('RGBA','LA') else 'bez průhlednosti')"`).
    Bez průhlednosti, nebo když jsou rohy loga plné barvy, řekni to a požádej o verzi
    s průhledným pozadím (obvykle ji má grafik nebo jde stáhnout z webu jako PNG / SVG).
    Neprůhledné logo do příspěvku nedávej.
-5. **Ulož** potvrzené údaje do VisuGenie a změny i do `makler.md` (adresa webu, barvy,
-   kontakty), ať se na ně příště neptáš. Měň jen to, co makléř potvrdil.
+5. **Ulož** potvrzené údaje `set_brand_kit`: `colours` (primary, accent, surface), `logo_url`,
+   `photo_url` (portrét) a `badge` (first_name, last_name, professional_title, company_name,
+   phone_number, contact_email). Změny zapiš i do `makler.md` (adresa webu, barvy, kontakty),
+   ať se na ně příště neptáš. Měň jen to, co makléř potvrdil.
+
+`create_post` pak sám doplní do příspěvku jméno, pozici, telefon, e-mail a kancelář makléře
+a zapne portrét, stejně jako aplikace. IČ do popisku dáváš ty.
 
 Stejný postup běží i kdykoli později, když makléř řekne, že se jeho údaje změnily
 ([jen změna údajů](../SKILL.md#jen-změna-údajů-makléře)).
 
 Makléř může profil přeskočit; řekni jednou větou, co v příspěvku bude chybět (podpis, logo,
-barvy značky), a pokračuj. Když konektor nástroje pro profil a značku zatím nemá, řekni to
-a pošli makléře je vyplnit v aplikaci VisuGenie; pak pokračuj.
+barvy značky), a pokračuj.
 
 ## Příspěvky na sociální sítě
 
@@ -166,11 +173,13 @@ Web dává smysl až nakonec: čerpá z upravených fotek, videa, půdorysu a ú
    zkontroluj, že odpovídá `fotky.json`, a případně ho srovnej přes `edit_property_site`.
 4. `check_property_site_progress` každých 30 sekund, nejvýš pětkrát; pak řekni, že se ještě
    píše. Hotový koncept shrň: nadpis, oddíly, fotky.
-5. Úpravy, které makléř chce, přes `edit_property_site` (zdarma). Celý text znovu negeneruj.
-6. **Zkontroluj povinné údaje:** třída PENB, konečná cena, makléř s firmou a IČ, u formuláře
+5. **Barvy značky:** nový web je zatím sám nepřevezme. Nastav `config.theme` přes
+   `edit_property_site` podle barev z `get_brand_kit`.
+6. Úpravy, které makléř chce, přes `edit_property_site` (zdarma). Celý text znovu negeneruj.
+7. **Zkontroluj povinné údaje:** třída PENB, konečná cena, makléř s firmou a IČ, u formuláře
    věta o zpracování osobních údajů, žádné jméno vlastníka, u každé vizualizace originál vedle a věta „Ilustrační vizualizace“ (web ji sám nepřidá).
-7. `look_at_property_site` (i s `phone=true`), prohlédni obrazovky sám a oprav, co je špatně
+8. `look_at_property_site` (i s `phone=true`), prohlédni obrazovky sám a oprav, co je špatně
    (oříznutý text, slabá titulní fotka, opakující se oddíl). Pak popiš výsledek makléři.
-8. **Zveřejni jen na výslovný pokyn** (`publish_property_site`); první zveřejnění zabere
+9. **Zveřejni jen na výslovný pokyn** (`publish_property_site`); první zveřejnění zabere
    místo pro web. Odkaz `public_url` zapiš do `marketing/web.md` i do `plan.md`. Stažení
    z webu (`unpublish_property_site`) taky jen na pokyn.

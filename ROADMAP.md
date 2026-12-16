@@ -553,9 +553,14 @@ to `smlouva`.
   the original right before it; the label „Vizualizace“ goes only on downloaded copies via the app's Add label, sites and posts don't carry it so the skill writes it into captions and site text (Anton, 16. 12.); never hide defects or change views, layout or fixtures; § 4–5 zák.
   634/1992); floor-plan areas never override areas from documents; PENB, all-in price and broker
   with IČ in every post and on the site; nothing published without an explicit yes.
-- **Gaps on the connector side:** no tour assembly from clips (done in the VisuGenie app); the
-  floor-plan Snapshot with its show/hide settings and Add label on downloads, an Exposé write tool and account profile and brand tools (incl. colour import from URL) are being added to the MCP; untested live: posts,
-  site, clips, floor plan; no eval set yet.
+- **Connector tools used** (VisuGenie PR #230, 16. 12.): photos (`get_photo_options`, `run_actions`,
+  `get_results`, `free_edit`, `look_at_image`), Exposé (`get_expose`, `set_expose`, inclusion only),
+  `download_with_label` for staged copies, floor plan (`get_floor_plan_settings`,
+  `change_floor_plan_settings`, `snapshot_floor_plan`), brand (`get_brand_kit`,
+  `read_brand_from_website`, `set_brand_kit`), posts and site tools; new sites get brand colours
+  through `config.theme`.
+- **Gaps:** no tour assembly from clips (done in the VisuGenie app); untested live: posts, site,
+  clips, floor plan, brand, Exposé; no eval set yet.
 
 ### 5.10 Channels for `asistentka` (planned, wave 3)
 

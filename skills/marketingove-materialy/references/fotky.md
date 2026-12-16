@@ -82,17 +82,17 @@ exteriér, duplicitní soubory, vizualizace bez originálu ve výběru). Upozorn
 ### Exposé ve VisuGenie
 
 Každý projekt má ve VisuGenie sekci **Exposé**, **Koncepty** a **Archiv**. Exposé říká jen,
-**které** fotky do nabídky patří, ne v jakém pořadí. Potvrzený výběr tam zařaď nástrojem
-konektoru pro exposé, ať aplikace pracuje se stejnou sadou: vybrané fotky do Exposé, vyřazené
-do Konceptů (nic nemaž). Po úpravách zařaď do Exposé upravené výsledky a vizualizace.
+**které** fotky do nabídky patří, ne v jakém pořadí. Potvrzený výběr tam zařaď přes
+`set_expose(project_id, photo_ids, only_these=true)`, ať aplikace pracuje se stejnou sadou:
+vybrané fotky jdou do Exposé, ostatní z něj odejdou (nic se nemaže). Co v Exposé je, ukáže
+`get_expose(project_id)`; na začátku práce ho přečti a porovnej s `fotky.json`. Po úpravách zařaď do Exposé upravené výsledky a vizualizace.
 
 **Pořadí drží jen `fotky.json`** na Disku. Názvy souborů v `fotky/upravene/` ho nesou pro portál;
 web má vlastní pořadí galerie, které mu předáš při tvorbě webu ([web](vystupy.md#web-nemovitosti)).
 Když makléř pořadí později změní, uprav `fotky.json`, přejmenuj kopie a nabídni srovnat
 galerii webu.
 
-Když konektor nástroj pro exposé zatím nemá, řekni to jednou větou a sadu udržuj jen
-ve `fotky.json`; makléř ji může v aplikaci seřadit ručně.
+Stejné pořadí z `fotky.json` předávej i do slotů příspěvků a do galerie webu.
 
 ## 4. Upravit podle VisuGenie
 
@@ -125,9 +125,8 @@ Upravená fotka musí ukazovat skutečnou nemovitost. Klamavá inzerce je zakáz
 Vizualizace dělej, jen když je makléř na začátku chtěl ([krok 2](../SKILL.md#2-co-chcete-vytvořit)).
 
 - **Popisek na stažené kopii:** VisuGenie u obrázků žádný štítek vizualizace nevede. Popisek
-  „Vizualizace“ se dává jen na staženou kopii akcí **Přidat popisek** (v aplikaci „Add label“);
-  tu kopii ulož do `fotky/upravene/`. Když konektor akci zatím nenabízí, řekni to a pošli
-  makléře přidat popisek v aplikaci při stahování.
+  se dává jen na staženou kopii: `download_with_label(image_id, text="Vizualizace")` (v aplikaci
+  „Add label“). Tu kopii ulož do `fotky/upravene/` místo kopie bez popisku.
 - **Web a příspěvky popisek nenesou.** Na webu dej k vizualizaci do popisku obrázku nebo do
   textu větu „Ilustrační vizualizace“ přes `edit_property_site`; u příspěvku ji dej do popisku
   (caption) a do textu přes `edit_post`. Hlídej to sám, nic to neudělá za tebe.
