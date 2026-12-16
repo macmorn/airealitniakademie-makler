@@ -116,8 +116,8 @@ Postupy jsou v [vystupy.md](references/vystupy.md):
 - [Video prohlídka](references/vystupy.md#video-prohlídka): výběr záběrů z upravených fotek,
   klipy, verze pro portál bez reklamy.
 - [Příspěvky](references/vystupy.md#příspěvky-na-sociální-sítě): poprvé nejdřív
-  [značka](references/vystupy.md#značka-makléře-před-prvním-příspěvkem) (barvy, průhledné logo,
-  portrét, z webu makléře), pak příležitost, kanály,
+  [profil a značka](references/vystupy.md#profil-makléře-a-značka-před-prvním-příspěvkem)
+  (jméno, kontakt, kancelář, portrét, průhledné logo, barvy z webu makléře), pak příležitost, kanály,
   formáty, 2–3 návrhy, povinné údaje (PENB, cena, makléř s IČ).
 - [Web nemovitosti](references/vystupy.md#web-nemovitosti): text od VisuGenie, úpravy
   zdarma, kontrola očima, zveřejnění jen na výslovný pokyn.

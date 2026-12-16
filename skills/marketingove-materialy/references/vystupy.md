@@ -77,37 +77,45 @@ Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v p
 6. Verze pro portál (Sreality přijímá video, ale bez reklamy): bez loga, kontaktů a textu
    s výzvou. Verze pro sociální sítě smí mít značku makléře.
 
-## Značka makléře (před prvním příspěvkem)
+## Profil makléře a značka (před prvním příspěvkem)
 
-Příspěvky a web nesou barvy, logo a portrét makléře. Před **prvním** příspěvkem (a před webem,
-když ještě nebyl) zkontroluj značku týmu ve VisuGenie nástrojem konektoru pro značku:
+Příspěvky a web vyplňují údaje o makléři a kanceláři z účtu VisuGenie: jméno do podpisu,
+kontakt, logo, portrét a barvy. Aplikace je chce vyplněné dřív, než vznikne první příspěvek;
+dovednost dělá totéž. Před **prvním** příspěvkem (a před webem, když ještě nebyl) přečti profil
+a značku nástroji konektoru pro účet a projdi je s makléřem:
 
-| Část | Co platí |
-|---|---|
-| Logo | **průhledné pozadí** (PNG nebo SVG), ne logo na bílém nebo barevném obdélníku |
-| Portrét / odznak makléře | aktuální fotka obličeje, klidné pozadí; jen když ho návrhy chtějí |
-| Barvy | hlavní, doplňková a podkladová barva značky |
+| Údaj | Kde ve VisuGenie | Co platí |
+|---|---|---|
+| Jméno a příjmení | profil | jak se makléř podepisuje |
+| Pracovní pozice | profil | např. „realitní makléř“ |
+| Telefon a kontaktní e-mail | profil | pracovní, ne soukromé |
+| Kancelář (firma) | profil | jak se uvádí v inzerci; IČ drží `makler.md` a do popisku ho dáváš ty |
+| Portrét (odznak makléře) | značka | aktuální fotka obličeje, klidné pozadí; jen když ho návrhy chtějí |
+| Logo | značka | **průhledné pozadí** (PNG nebo SVG), ne logo na bílém nebo barevném obdélníku |
+| Barvy | značka | hlavní, doplňková a podkladová |
 
-1. **Značka je hotová:** ukaž ji jednou větou (barvy kódem i slovy, logo, portrét ano / ne)
-   a zeptej se, jestli platí.
-2. **Značka chybí nebo je neúplná:** zeptej se na adresu webu makléře nebo kanceláře
-   (je-li v `makler.md`, převezmi ji). VisuGenie z webu navrhne barvy a logo. Návrh ukaž,
-   nech makléře potvrdit nebo opravit a teprve pak ho ulož do VisuGenie. Bez webu se zeptej
-   na barvy a logo přímo.
-3. **Logo zkontroluj:** když umíš spouštět kód, stáhni ho a ověř průhlednost
+1. **Porovnej s `makler.md`.** Co ve VisuGenie chybí, doplň z `makler.md` a ukaž makléři
+   ke schválení. Co se liší (jiný telefon, jiná firma), ukaž obě hodnoty a nech vybrat.
+2. **Vše vyplněné:** shrň to jedním blokem a zeptej se, jestli to pořád platí. Makléř, který
+   změnil kancelář nebo telefon, to tady opraví.
+3. **Barvy a logo chybí:** zeptej se na adresu webu makléře nebo kanceláře (je-li v
+   `makler.md`, převezmi ji). VisuGenie z webu navrhne barvy a logo. Návrh ukaž, nech
+   potvrdit nebo opravit a teprve pak ulož. Bez webu se zeptej na barvy a logo přímo.
+4. **Logo zkontroluj:** když umíš spouštět kód, stáhni ho a ověř průhlednost
    (`python3 -c "from PIL import Image; im=Image.open('<logo>'); print(im.mode, im.getextrema()[-1] if im.mode in ('RGBA','LA') else 'bez průhlednosti')"`).
    Bez průhlednosti, nebo když jsou rohy loga plné barvy, řekni to a požádej o verzi
    s průhledným pozadím (obvykle ji má grafik nebo jde stáhnout z webu jako PNG / SVG).
    Neprůhledné logo do příspěvku nedávej.
-4. Adresu webu a potvrzené barvy zapiš do `makler.md` (značka do dokumentů), ať se na ně
-   příště neptáš.
+5. **Ulož** potvrzené údaje do VisuGenie a změny i do `makler.md` (adresa webu, barvy,
+   kontakty), ať se na ně příště neptáš. Měň jen to, co makléř potvrdil.
 
-Když konektor nástroj pro značku zatím nemá, řekni to a pošli makléře nastavit značku
-v aplikaci VisuGenie (barvy, průhledné logo, portrét); pak pokračuj.
+Makléř může profil přeskočit; řekni jednou větou, co v příspěvku bude chybět (podpis, logo,
+barvy značky), a pokračuj. Když konektor nástroje pro profil a značku zatím nemá, řekni to
+a pošli makléře je vyplnit v aplikaci VisuGenie; pak pokračuj.
 
 ## Příspěvky na sociální sítě
 
-0. **Značka:** před prvním příspěvkem [nastav značku](#značka-makléře-před-prvním-příspěvkem).
+0. **Značka:** před prvním příspěvkem [projdi profil a značku](#profil-makléře-a-značka-před-prvním-příspěvkem).
 1. **Zeptej se najednou** na příležitost (nově v nabídce, den otevřených dveří, sleva,
    rezervováno, prodáno), kanály (Instagram, Facebook, …), statický nebo animovaný příspěvek
    a jaký tón a styl chce (věcný, prémiový, rodinný …).
@@ -116,7 +124,7 @@ v aplikaci VisuGenie (barvy, průhledné logo, portrét); pak pokračuj.
    sedí k příležitosti, stylu a počtu fotek. Makléř vybere.
 3. Do slotů dej upravené fotky: titulní fotku do hlavního, další podle pořadí inzerátu.
    U animovaného příspěvku klipy z video prohlídky. Když návrh chce logo nebo portrét
-   makléře, musí být ve značce (krok 0).
+   makléře, musí být v profilu a značce (krok 0).
 4. Text: popis z `inzerat.md` jako `listing_text`, přání ke stylu do `brief` (konektor je
    připojí k textu). Uveď cenu podle `terms` a po ano `create_post`, pak `get_post`
    každých 30 sekund, dokud není text hotový.

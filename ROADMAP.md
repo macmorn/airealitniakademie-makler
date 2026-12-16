@@ -539,8 +539,9 @@ to `smlouva`.
   one priced batch and a yes; selection and order also saved to the project's Exposé section in
   VisuGenie (rejects to Drafts) → floor plan (sketch / scan / drawing; clean-up, Snapshot with
   show/hide settings, read rooms, furnish, 3D) → video tour (clips from edited photos) → social
-  posts (first time: brand setup, colours and logo imported from the realtor's website and
-  confirmed, logo must be transparent; then occasion, channels, formats, 2–3 designs) → property site last → save and hand over.
+  posts (first time: profile and brand as the app's social flow expects them — name, title, phone,
+  e-mail, agency, headshot, transparent logo, colours imported from the realtor's website — filled
+  or refreshed against `makler.md` and confirmed; then occasion, channels, formats, 2–3 designs) → property site last → save and hand over.
 - **Writes:** `fotky/upravene/NN-<room>.jpg` in listing order, `marketing/plan.md`,
   `marketing/fotky.json`, `marketing/pudorys.md`, `marketing/video/`, `marketing/prispevky/<date>-<occasion>/`,
   `marketing/web.md`; registry output `marketing`.
@@ -550,7 +551,7 @@ to `smlouva`.
   634/1992); floor-plan areas never override areas from documents; PENB, all-in price and broker
   with IČ in every post and on the site; nothing published without an explicit yes.
 - **Gaps on the connector side:** no tour assembly from clips (done in the VisuGenie app); the
-  floor-plan Snapshot with its show/hide settings and the visualisation tag, an Exposé write tool and brand kit read / import from URL are being added to the MCP; untested live: posts,
+  floor-plan Snapshot with its show/hide settings and the visualisation tag, an Exposé write tool and account profile and brand tools (incl. colour import from URL) are being added to the MCP; untested live: posts,
   site, clips, floor plan; no eval set yet.
 
 ### 5.10 Channels for `asistentka` (planned, wave 3)
