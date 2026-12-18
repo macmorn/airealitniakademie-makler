@@ -363,6 +363,7 @@ Delete this file and `docs/research/`; final pass on README / NAVOD / GUIDE; ver
 
 ### 4.7 Next: new skills and extensions from the flow notes (order open)
 
+**Feedback inbox** ([5.12](#512-feedback-inbox--wishes-missing-features-and-issues-v1-core), v1 core).
 `inzerce` (v1 = a ready package for manual entry or the agency's export software), `asistentka`
 extensions (morning briefing per viewing, feedback dictated in a new chat and matched by calendar,
 structured buyer requirements and matching, weekly owner report, stale-listing case, `problem` mail
@@ -614,6 +615,30 @@ to `smlouva`.
 
 ---
 
+### 5.12 Feedback inbox — wishes, missing features and issues (v1 core)
+
+Agreed 18. 12. 2026 as part of the first iteration's core. Every pilot conversation becomes input for
+the roadmap without anyone copying chats by hand.
+
+- **Connector tool `send_feedback`** (VisuGenie MCP, free, answers at once): `kind`
+  (`bug` / `missing_feature` / `wish` / `praise`), `text` (the realtor's words, summarised),
+  `skill` (e.g. `marketingove-materialy`), optional `tool` (the connector tool it concerns),
+  `project_id`, client (Claude / ChatGPT, from the audit log's user agent). Linked to the signed-in user
+  and team so the team can follow up.
+- **Backend:** a `Feedback` model with a Django admin inbox: status (new / seen / planned / done /
+  won't do), filters by kind and skill, a count of similar reports. Optional e-mail or Slack ping for
+  new bugs. The MCP audit log (`mcp_tool_call` lines) feeds a second list of repeated tool failures
+  nobody reported.
+- **Shared rule in every skill** (`references/pravidla.md`): when the realtor asks for something the
+  pack can't do, or a step fails, offer once „Mám to předat týmu jako přání?“ / „… jako chybu?“ and
+  send only after a yes. Also on request any time: „nahlas chybu“, „chtěl bych, aby to umělo …“.
+- **Privacy:** the report carries the realtor's wish in their words, never client data (no names,
+  addresses, e-mails or phones of owners and buyers, no listing text); the skill strips it before
+  sending and shows the summary first.
+- **Works everywhere** the connector works (Claude app, Claude Code, Cowork, ChatGPT). Without the
+  connector the skill tells the realtor where to write instead (support e-mail, to be set).
+- **Status:** spec only; to build on VisuGenie `feature/mcp-connector` and in `pravidla.md`.
+
 ## 6. Definition of done for a skill
 
 1. `SKILL.md` in Czech, reads `pravidla` / `styl` / `slozka` (and `slovnik` where relevant), starts
@@ -636,8 +661,8 @@ it) and gives the realtor a ready listing package to enter by hand or through th
 v2: the CRM moves behind the VisuGenie MCP (works in Claude and ChatGPT, phone and computer) and
 VisuGenie registers as Sreality export software (XML-RPC import, `import.sreality.cz/RPC2`).
 `references/crm.md` stays the contract, so skills don't change when the backend does. Email: Gmail
-and Outlook connectors; Seznam mail needs forwarding (wave 3). Unchecked: which agency tools
-(Realman, Poski, Realitní Správce, …) have public APIs.
+and Outlook connectors; Seznam mail needs forwarding (wave 3). Agency software APIs (Realman, Poski,
+Realitní Správce, …) are out of scope for now (Anton, 18. 12.).
 
 Still to settle for v2:
 
@@ -711,6 +736,8 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 18. 12. 2026 | **Credits as a budget per property:** estimated from asset bundles, approved once, spent freely, more asked for when used up |
 | 18. 12. 2026 | **Tone is a choice:** learned from 2–3 of the realtor's past listings and saved in `makler.md` (and memory), or picked for the property's audience; portal rules still apply |
 | 18. 12. 2026 | **Video v1 = VisuGenie only** (walkthrough tools, 16:9 and 9:16); no FFmpeg; complex video later via a code environment and an external video skill, HeyGen next iteration |
+| 18. 12. 2026 | **Agency software APIs excluded for now** (Realman, Poski, Realitní Správce) |
+| 18. 12. 2026 | **Feedback inbox is v1 core:** `send_feedback` connector tool, Django admin inbox, offered by every skill after a yes, no client data ([5.12](#512-feedback-inbox--wishes-missing-features-and-issues-v1-core)) |
 | 18. 12. 2026 | **CRM:** artifact in v1, VisuGenie CRM and Sreality export designed for v2 ([7.1](#71-crm-backend-v1-decided-v2-to-design)) |
 
 ---
