@@ -110,8 +110,8 @@ a výsledek nabídne ke stažení se stejným názvem souboru, jaký by měl ve 
 
 ## Profil makléře
 
-V pracovním kořeni leží `makler.md`: jméno, firma, IČ, obvyklá provize a značka do
-dokumentů. Zakládá ho dovednost `zacit` nebo první dovednost, která ho potřebuje;
+V pracovním kořeni leží `makler.md`: jméno, firma, IČ, obvyklá provize, značka do
+dokumentů a **Tón** textů (z jeho starších inzerátů, zapisuje `napsat-inzerat`). Zakládá ho dovednost `zacit` nebo první dovednost, která ho potřebuje;
 ostatní ho čtou a na tyto údaje se znovu neptají.
 
 ## Název složky

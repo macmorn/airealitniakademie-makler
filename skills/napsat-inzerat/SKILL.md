@@ -49,15 +49,37 @@ Na co se neptat: jméno vlastníka, rodná čísla, kontakty klientů.
 Pole a hodnoty jsou v [poli inzerátu](references/pole.md). Hodnoty ber ze slovníku.
 Údaj, který neznáš, nech prázdný; nevymýšlej ho.
 
-## 4. Napiš popis
+## 4. Tón
+
+Tón je volba makléře. Když `makler.md` už má oddíl **Tón**, použij ho a neptej se. Jinak se
+zeptej jednou:
+
+> Jak má popis znít? Můžete mi poslat 2–3 své starší inzeráty, ze kterých převezmu váš styl.
+> Nebo zvolím tón podle toho, pro koho nemovitost je.
+
+- **Z ukázek:** přečti je a popiš tón v 3–5 bodech (délka vět, oslovení čtenáře, čím úvod
+  začíná, jak mluví o lokalitě, typická slova). Ukaž to makléři a po potvrzení zapiš do oddílu
+  **Tón** v `makler.md` (a do paměti, když ji máš), ať se příště neptáš. Z ukázek nepřebírej nic,
+  co porušuje [pravidla popisu](references/popis.md#pravidla) (superlativy, vykřičníky, otázky).
+- **Podle publika:** urči, pro koho nemovitost je, a jednou větou to řekni:
+  rodina (prostor, škola, zahrada, klid), mladý pár nebo první bydlení (dostupnost, doprava,
+  náklady), investor (nájem, stav, náklady, poptávka v lokalitě), prémiový kupující
+  (materiály, výhled, soukromí, služby), senior (bezbariérovost, výtah, lékař, obchod).
+  Tón určuje, co jde do úvodu a jaká fakta mají přednost; nemění pravidla.
+- Když makléř popis sám upraví, všimni si, co změnil, a nabídni doplnit to do oddílu **Tón**.
+
+Cílem je, aby si čtenář uměl představit, jak se tam bydlí, a to fakty, ne přívlastky:
+„ráno svítí slunce do kuchyně“, ne „úžasně prosvětlený byt“.
+
+## 5. Napiš popis
 
 Postup a styl popisu jsou v [psaní popisu](references/popis.md). V kostce: úvod jednou dvěma
-větami → dispozice a vybavení → dům a technický stav včetně PENB → náklady a vlastnictví →
+větami (podle tónu: co je pro publikum nejdůležitější) → dispozice a vybavení → dům a technický stav včetně PENB → náklady a vlastnictví →
 parkování a příslušenství → lokalita a doprava → věcné zakončení (termín uvolnění).
 Popisuje, nepřesvědčuje: bez velkých písmen, vykřičníků, otázek, rozkazů, superlativů, „atd.“,
 odkazů a kontaktů. Nejvýš 3 000 znaků.
 
-## 5. Zkontroluj skriptem
+## 6. Zkontroluj skriptem
 
 Ulož pole a popis do `inzerat.json` podle [vzoru](assets/priklad.json) a spusť:
 
@@ -70,7 +92,7 @@ vypíše popis s nezlomitelnými mezerami za jednopísmennými předložkami; te
 Když vlastník trvá na vyloučení skupiny lidí (cizinci, rodiny s dětmi …), odmítni to
 s odkazem na pravidla a nabídni formulaci jako vlastnost nemovitosti.
 
-## 6. Předej koncept
+## 7. Předej koncept
 
 Ulož do složky `inzerat.md`: tabulku polí, popis a výstup kontroly. Makléři napiš:
 

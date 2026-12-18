@@ -1,7 +1,7 @@
 {
   "name": "airealitniakademie-makler",
   "displayName": "Airealitniakademie Makléř",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Dovednosti pro české realitní makléře: průzkum trhu, ocenění, náborová nabídka, investiční analýza, inzerát, asistentka (pošta, prohlídky, CRM) a marketingové materiály přes VisuGenie (fotky, video, příspěvky, půdorys, web). Česky, podle českých pravidel a portálů.",
   "author": { "name": "AI Realitní akademie" },
   "license": "LicenseRef-Proprietary",

@@ -59,6 +59,9 @@ Fotky z Disku nebo z příloh posíláš do VisuGenie sám. Na Google Disk VisuG
    a ke každému souboru si zapiš `asset_id`. Odmítnutou fotku ohlas i s důvodem.
 5. Adresu pro nahrání makléři nikdy neukazuj.
 
+**ChatGPT:** přílohy konverzace předej `import_photos` s číslem projektu; VisuGenie si je
+stáhne sám. Sandbox ChatGPT na internet nesmí, curl tam nepoužívej.
+
 **Bez spouštění příkazů** (plán Free, nebo když makléř chce): `add_photos` otevře okno,
 kam makléř fotky přetáhne. Požádej ho, ať napíše, až bude hotový, a pak volej
 `get_photo_options` s číslem projektu. Okno ukazuje tlačítka úprav; co v něm makléř spustí,
@@ -94,5 +97,20 @@ ať se to dá přečíst na telefonu.
 |---|---|
 | úpravy fotek, volná úprava, klipy, čtení půdorysu a jeho úpravy, text příspěvku (podle tarifu), AI text webu | nahrání a rozbor fotek, `look_at_image`, změny příspěvku a webu, vykreslení příspěvku na placeném tarifu, zveřejnění webu (zabere jedno místo pro web) |
 
-Před placenou akcí vždy: seznam akcí, cena každé, součet, jasné ano. Po ní: co se strhlo
-a nový zůstatek.
+## Rozpočet kreditů
+
+Placené akce běží z rozpočtu schváleného na nemovitost
+([postup](../SKILL.md#rozpočet-kreditů-a-souhlas)). Odhad skládej z balíčků; cenu jednotky
+ber vždy z odpovědi konektoru:
+
+| Balíček | Jak spočítat | Odkud cena |
+|---|---|---|
+| Úprava N fotek | N × doporučené úpravy (průměrně 1–2 na fotku) | `get_photo_options` (`recommended`, ceny akcí) |
+| Vizualizace (home staging) | počet místností k zařízení × cena stagingu | `get_photo_options` |
+| Půdorys | čtení půdorysu + případně zařízený nebo 3D | `get_photo_options` u náčrtu |
+| Video prohlídka X s | počet záběrů (X / délka klipu, výchozí 6 s) × cena klipu; formát na výšku zvlášť; hlas za klip | `get_video_options` |
+| Příspěvky | počet příspěvků × cena textu; animovaný navíc klip pozadí | `get_post_options` (`terms`) |
+| Web | cena AI textu | `list_property_sites` |
+
+Když fotky ještě nejsou nahrané, odhadni úpravy z ceníku první nahrané fotky a řekni, že
+jde o odhad. Po každé dávce zapiš čerpání do `marketing/plan.md` (schváleno, utraceno, zbývá).

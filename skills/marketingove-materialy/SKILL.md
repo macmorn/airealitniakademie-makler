@@ -76,7 +76,7 @@ Zeptej se jednou otázkou a nabídni všech pět materiálů s tím, co který p
 | Materiál | Potřebuje | Poznámka |
 |---|---|---|
 | Upravené fotky do inzerátu | fotky nemovitosti | vždy; základ všeho ostatního |
-| Video prohlídka | upravené fotky | klipy z jednotlivých fotek, 5–8 záběrů |
+| Video prohlídka | upravené fotky | hotové video z klipů s hudbou, volitelně hlas a titulky; na šířku i na výšku (reels) |
 | Příspěvky na sociální sítě | upravené fotky, text inzerátu | přednostně animované s klipem v pozadí; kanály a formáty vybere makléř |
 | Vizualizovaný půdorys | náčrt na papíře vyfocený, sken nebo výkres | čistý výkres, zařízení, 3D, plochy místností |
 | Web nemovitosti | fotky, ideálně i video a půdorys | placený AI text, zveřejnění jen na pokyn |
@@ -89,6 +89,8 @@ Ve stejné otázce se zeptej na **podobu fotek**:
   vždy vedle originálu a stažená kopie nese popisek „Vizualizace“.
 
 Výběr zapiš do `marketing/plan.md` (vzor v [vystupy.md](references/vystupy.md#plán)).
+Hned potom odhadni cenu plánu a nech schválit **rozpočet kreditů** na nemovitost
+([rozpočet](#rozpočet-kreditů-a-souhlas)).
 Když makléř chce web nebo příspěvky dřív, než jsou fotky upravené, řekni jednou větou, že
 výsledek bude slabší, a doporuč nejdřív fotky. Rozhodnutí je jeho.
 
@@ -108,8 +110,9 @@ Nejdůležitější krok. Celý postup je v [fotky.md](references/fotky.md). V k
    ([fotky.md](references/fotky.md#exposé-ve-visugenie)); pořadí drží jen `fotky.json`.
 4. **Zkontroluj pořadí skriptem** `scripts/poradi.py` (pravidla portálů, počty, názvy souborů).
 5. **Úpravy podle VisuGenie:** u každé vybrané fotky `get_photo_options`, verdikt
-   a doporučené úpravy; navrhni dávku s cenou, po souhlasu `run_actions`, výsledky zkontroluj
-   očima (`look_at_image`) a ulož do `fotky/upravene/` v pořadí inzerátu.
+   a doporučené úpravy; dávku spusť `run_actions` v rámci rozpočtu, každý výsledek zkontroluj
+   očima (`look_at_image`): stavba místnosti (zdi, okna, dveře) se nesmí změnit. Nepovedený
+   výsledek jednou oprav sám (`free_edit`), pak ulož do `fotky/upravene/` v pořadí inzerátu.
 6. **Vizualizace**, jen když je makléř chtěl: nad upravenou fotkou, zařazené do výběru hned
    za originál, stažená kopie s popiskem (`download_with_label`) ([poctivost úprav](references/fotky.md#poctivost-úprav)).
 7. **Druhé kolo** jen tam, kde to má smysl: volná úprava (`free_edit`) toho, co makléř popíše.
@@ -131,14 +134,29 @@ Postupy jsou v [vystupy.md](references/vystupy.md):
 - [Web nemovitosti](references/vystupy.md#web-nemovitosti): text od VisuGenie, úpravy
   zdarma, kontrola očima, zveřejnění jen na výslovný pokyn.
 
-## Peníze a souhlas
+## Rozpočet kreditů a souhlas
 
-- Před každou placenou akcí vypiš akce, cenu každé a součet v kreditech a počkej na jasné ano.
-  Jedno ano platí pro jednu dávku. Po spuštění řekni, kolik se strhlo a jaký je zůstatek.
-- Ceny ber jen z odpovědí konektoru. Nic nevymýšlej a nehádej, proč něco doporučené není.
-- Když kredity nestačí, řekni kolik chybí a že se dobíjejí v aplikaci VisuGenie.
-- Nic nezveřejňuj a nikam neposílej. Příspěvky makléř vkládá sám, web zveřejníš jen na jeho
-  výslovný pokyn.
+Kredity se neschvalují po jednotlivých dávkách, ale **jednou na nemovitost jako rozpočet**:
+
+1. **Odhad:** po kroku 2 sečti cenu plánu podle balíčků v [visugenie.md](references/visugenie.md#rozpočet-kreditů)
+   (např. „úprava 10 fotek“, „video prohlídka 30 s“, „2 příspěvky“). Ceny ber jen
+   z odpovědí konektoru (`get_photo_options`, `get_video_options`, `get_post_options`,
+   `list_property_sites`), nic nevymýšlej. Odhad ukaž po materiálech, se součtem a se
+   zůstatkem z `check_subscription`.
+2. **Schválení:** zeptej se jednou: „Schválíte na tuto nemovitost rozpočet <součet> kreditů?“
+   Makléř může částku změnit. Schválený rozpočet a čerpání zapiš do `marketing/plan.md`.
+3. **Čerpání:** v rámci rozpočtu spouštěj placené akce bez dalšího ptaní, ale před každou
+   dávkou jednou větou řekni, co spouštíš a kolik to stojí, a po ní, kolik zbývá z rozpočtu.
+   Jedno automatické opakování nepovedeného výsledku (změněná stavba místnosti, deformace)
+   se počítá do rozpočtu; druhé opakování téže fotky jen se souhlasem.
+4. **Vyčerpání:** když by další akce rozpočet překročila, zastav se, řekni, co je hotové,
+   co zbývá a kolik je potřeba, a požádej o navýšení. Bez nového schválení nic placeného
+   nespouštěj.
+5. Když kredity na účtu nestačí ani na schválený rozpočet, řekni, kolik chybí a že se dobíjejí
+   v aplikaci VisuGenie.
+
+Nic nezveřejňuj a nikam neposílej. Příspěvky makléř vkládá sám, web zveřejníš jen na jeho
+výslovný pokyn. Rozpočet se týká kreditů, ne zveřejnění.
 
 ## 8. Uložit a předat
 

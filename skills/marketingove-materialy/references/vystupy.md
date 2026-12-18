@@ -23,7 +23,7 @@ upravit ([fotky.md](fotky.md)).
 | Příspěvky | Instagram, Facebook | nezačato | |
 | Web nemovitosti | ano | nezačato | |
 
-Spotřebováno kreditů: 46
+Rozpočet kreditů: schváleno 120 (16. 12.), utraceno 46, zbývá 74
 K ověření: …
 ```
 
@@ -63,27 +63,41 @@ Na Sreality patří půdorys nejdřív na 2. pozici fotek (viz [pořadí](fotky.
 
 ## Video prohlídka
 
-Video prohlídka je série krátkých klipů z jednotlivých fotek, za sebou v pořadí prohlídky.
+Video prohlídka je jedno hotové video: klip z každé vybrané fotky, za sebou v pořadí
+prohlídky, s hudbou, volitelně s hlasem a titulky. Celé vzniká ve VisuGenie
+(`get_video_options`, `create_walkthrough`, `get_walkthrough`, `add_voiceover`, `redo_shot`).
+Video si nestříhej ani neskládej sám kódem. Složitější video (vlastní záběry makléře,
+dron s vyznačeným domem, animované popisky) tato verze neumí: řekni to jednou větou
+a nabídni prohlídku z fotek.
 
-1. **Vyber 5–8 záběrů** z upravených fotek: příchod (dům nebo vchod), obývací část, kuchyň,
-   ložnice, koupelna, výhled nebo zahrada, závěr zvenku. Klip dělej vždy z **upraveného**
-   výsledku (`vysledek_asset_id`), ne z originálu.
-2. **Dva druhy klipů.** V `get_photo_options` má každá fotka `clips` se dvěma skupinami:
-   **pohyby kamery** (`camera_moves`, každý s větou `camera`, co kamera dělá) a **efekty**
-   (`effects`). Ukaž je makléři jako dva druhy, s cenami.
-   - **Navržený pohyb první:** `suggested_camera_move` říká směr (dopředu, dozadu, šikmo
-     vlevo, šikmo vpravo), proč (`why`) a co je blízko vlevo a vpravo. Má-li `action`, nabídni
-     ho jako doporučený klip. Má-li jen `note` (šikmý klip zatím neexistuje), řekni to a nabídni
-     nejbližší pohyb z `camera_moves`.
-   - Směr navrženého pohybu se u každé fotky liší podle prostoru; to je v pořádku. Pro
-     prohlídku dávej přednost pohybům kamery, efekty nabídni jako doplněk pro jednotlivé záběry. Klip s textem potřebuje nadpis: zeptej se.
-   - Klip vybereš tak, že jeho id akce předáš do `run_actions`.
-3. Ukaž seznam záběrů, druh, cenu a součet, po ano `run_actions`, pak `get_results`.
-4. Ulož klipy do `marketing/video/` jako `01-prichod.mp4`, `02-obyvaci-pokoj.mp4` …
-5. **Složení do jednoho videa** konektor zatím neumí. Řekni to a dej odkaz do aplikace
-   VisuGenie, kde se prohlídka z klipů složí (Video prohlídka). Klipy se dají použít hned
-   v příspěvcích (animovaný příspěvek, slot pro klip).
-6. Verze pro portál (Sreality přijímá video, ale bez reklamy): bez loga, kontaktů a textu
+1. **Vyber záběry** z upravených fotek (`vysledek_asset_id`, nikdy originál), v pořadí
+   prohlídky. Do videa patří prostory, které prodávají životní styl: příchod (dům nebo vchod),
+   obývací část, kuchyň, ložnice, balkon nebo terasa s výhledem, zahrada, bazén, parkování,
+   závěr zvenku. **Vynech** záchod, chodbu, technickou místnost a sklep, pokud nejsou
+   zvláštností nemovitosti. Obvykle 5–8 záběrů; délka videa = počet záběrů × délka klipu
+   (výchozí 6 s, takže 30 s ≈ 5 záběrů).
+2. **Možnosti:** `get_video_options` vrátí hudbu, hlasy a jazyky, tóny, styly titulků, formáty,
+   limity a klipy, které prohlídka přijme (`clips_allowed`), s cenou za klip.
+3. **Pohyb ke každému záběru:** z `get_photo_options` vezmi `suggested_camera_move`. Má-li
+   `action` a ta je v `clips_allowed`, použij ji. Jinak vyber nejbližší pohyb kamery; `still`
+   (fotka bez pohybu) je zdarma a hodí se pro půdorys nebo detail.
+4. **Formát:** na šířku 16:9 pro portál a web, na výšku 9:16 pro reels a příběhy. Každý formát
+   je samostatné video a platí se zvlášť: nabídni oba jen tam, kde je makléř použije.
+5. **Ukaž plán:** seznam záběrů (pořadí, místnost, pohyb), hudbu, formát, cenu za klip a součet.
+   V rámci rozpočtu pak `create_walkthrough(project_id, shots=[{asset_id, action, seconds}],
+   music_id, aspect_ratio)` a jednou větou řekni, co se spustilo a kolik zbývá.
+6. **Čekej** přes `get_walkthrough` (každých 30–60 s): `making_clips`, `stitching`, `ready`.
+   Když některý záběr selže, kredity za něj se vrátí; nabídni `redo_shot` se stejným nebo jiným
+   pohybem. Hotové video si prohlédni (náhled klipů) dřív, než ho ukážeš.
+7. **Hlas a titulky** (volitelně): `add_voiceover` bez `script` napíše text z popisu projektu
+   zdarma (předej `description` z `inzerat.md`, když projekt popis nemá). Text ukaž makléři,
+   zkontroluj ho proti [pravidlům](../../../references/pravidla.md) (žádné superlativy, žádné jméno
+   vlastníka, cena jen konečná) a po schválení zavolej znovu se `script` (placené za klip).
+   Čeština má zatím jeden hlas.
+8. **Ulož** video do `marketing/video/` jako `prohlidka-16x9.mp4` a `prohlidka-9x16.mp4`;
+   odkazy na jednotlivé klipy z `get_walkthrough` si zapiš, hodí se do příspěvků
+   (animovaný příspěvek, slot pro klip).
+9. **Verze pro portál** (Sreality přijímá video, ale bez reklamy): bez loga, kontaktů a textu
    s výzvou. Verze pro sociální sítě smí mít značku makléře.
 
 ## Profil makléře a značka (před prvním příspěvkem)
@@ -166,6 +180,15 @@ barvy značky), a pokračuj.
    trvá i několik minut.
 7. Ulož soubory do `marketing/prispevky/<datum>-<příležitost>/` (např.
    `2026-12-16-nove-v-nabidce/instagram-4x5.jpg`) a popisky do `popisky.md` ve stejné složce.
+
+8. **Reels:** video prohlídka na výšku (9:16, viz [video](#video-prohlídka)) je hotový reel.
+   K němu napiš **tři scénáře** krátkých videí z textu inzerátu, každý jiným úhlem (např.
+   „tři věci, které na tomhle bytě překvapí“, „den v tomhle bytě“, „co dostanete za tuto cenu“):
+   háček v první větě, 3–5 záběrů s textem na obrazovce, závěr s kontaktem makléře. Jen
+   ověřené údaje z inzerátu, bez superlativů. Ulož je do `popisky.md` u příspěvků; natáčí
+   je makléř.
+9. **Další příležitosti:** při slevě (`price_reduced`), dni otevřených dveří (`open_house`)
+   a prodeji (`sold`) nabídni příspěvek s touto příležitostí stejným postupem.
 
 Nic se nezveřejňuje: makléř soubory a popisky vloží sám. Příspěvky pro sociální sítě
 nepoužívej jako fotky na portál (portály nechtějí text, logo ani portrét v fotkách).
