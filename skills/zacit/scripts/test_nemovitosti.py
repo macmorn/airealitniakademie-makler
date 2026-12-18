@@ -84,6 +84,12 @@ class TestNemovitosti(unittest.TestCase):
         self.assertEqual(radek["posledni_zmena"], n.dnes())
         self.assertFalse(radek["chybi_na_disku"])
 
+    def test_zaznamenat_marketing(self):
+        self.spust("zalozit", "--adresa", "Vinohradská 12, Praha 2", "--klient", "Novák")
+        self.assertEqual(self.spust("zaznamenat", "Novák – Vinohradská 12", "--vystup", "marketing")[0], 0)
+        _, out = self.spust("seznam", "--json")
+        self.assertEqual(json.loads(out)[0]["hotovo"], ["marketing"])
+
     def test_zaznamenat_neznamy_vystup(self):
         self.spust("zalozit", "--adresa", "Vinohradská 12, Praha 2", "--klient", "Novák")
         self.assertEqual(self.spust("zaznamenat", "Novák – Vinohradská 12", "--vystup", "letak")[0], 2)

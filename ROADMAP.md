@@ -5,7 +5,8 @@ changes a skill updates this file in the same PR. It is a working document for t
 the plugin, not for realtors: **delete it before the plugin is published** (realtor-facing text lives
 in `README.md`, `NAVOD.md` and `GUIDE.md`). The same goes for `docs/research/`.
 
-Last updated 11. 12. 2026. State described: `main` after PR #8 (version 0.6.0). Written in English;
+Last updated 18. 12. 2026. State described: `main` after PR #8 (version 0.6.0) plus the
+`marketingove-materialy` PR (0.7.0). Written in English;
 skill texts stay Czech.
 
 Contents: [1 Goal and focus](#1-goal-and-focus) · [2 Principles](#2-principles) ·
@@ -29,9 +30,11 @@ together.
 **Not in this plugin for now:** marketing materials (leták, exposé, social posts), the property
 website, photo / video / floor-plan work. These will run through the VisuGenie service and its MCP
 connector and join later (see [4.5](#45-parked-runs-through-the-visugenie-service-and-mcp)).
+**Update 16. 12. 2026:** the connector runs on VisuGenie's dev server, so `marketingove-materialy`
+is being built now ([5.11](#511-marketingove-materialy--marketing-through-visugenie-in-progress)). Flyers and exposés stay out.
 
 **CRM: in, but its backend is open.** The CRM from PR #5 is accepted as the working version. Where
-it finally runs and how its data is structured on the backend side stay open (see [7.1](#71-crm-backend-open)).
+it finally runs and how its data is structured on the backend side stay open (see [7.1](#71-crm-backend-v1-decided-v2-to-design)).
 
 **Data on phone and computer alike.** The realtor and Claude reach the realtor's data from the
 phone and from the computer. The property folders live in the realtor's Google Drive, not on one
@@ -69,7 +72,7 @@ These are already written into the shared files; this is the short version.
 
 ## 3. Structure
 
-### 3.1 The plugin repository (main, 0.6.0)
+### 3.1 The plugin repository (main, 0.6.0; + marketing PR 0.7.0)
 
 ```
 airealitniakademie-makler/
@@ -97,6 +100,10 @@ airealitniakademie-makler/
     │   └── scripts/ engine.py report.py export_xlsx.py test_kontrolni.py
     ├── napsat-inzerat/                  # portal fields + popis, compliance check
     │   └── scripts/ kontrola_inzeratu.py (+ test)
+    ├── marketingove-materialy/          # photos, video, posts, floor plan, site via VisuGenie MCP
+    ├── pudorys/                         # thin entry point for floor plans; uses marketingove-materialy refs
+    │   ├── references/ visugenie.md fotky.md vystupy.md
+    │   └── scripts/ poradi.py (+ test) · assets/ fotky-priklad.json
     └── asistentka/                      # PR #5: mail, viewings, CRM, tasks
         ├── assets/crm.html              # CRM artifact template
         ├── references/ nastaveni.md beh.md prohlidky.md ukoly.md crm.md
@@ -143,7 +150,7 @@ Nemovitosti/
 | **Connected services** | Mail (Gmail / Outlook), calendar | The realtor | Messages, drafts, appointments |
 
 The CRM case record points to its folder through `nemovitosti.slozka`. **Two lists of cases exist**
-(registry and CRM); keeping them in step is an open point ([7.1](#71-crm-backend-open)).
+(registry and CRM); keeping them in step is an open point ([7.1](#71-crm-backend-v1-decided-v2-to-design)).
 
 ### 3.4 Skills: what each reads, writes and calls
 
@@ -155,6 +162,8 @@ The CRM case record points to its folder through `nemovitosti.slozka`. **Two lis
 | `nabidka-pro-prodavajici` | built | all of the above, `makler.md` | `nabidka/` | `ocenit-nemovitost` |
 | `analyzovat-investici-do-nemovitosti` | built | `nemovitost.md`, evidence (rents), `oceneni.md` | `investice/` | `pruzkum-trhu`, `ocenit-nemovitost` |
 | `napsat-inzerat` | built | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | — |
+| `marketingove-materialy` | in progress | `nemovitost.md`, `inzerat.json`, `oceneni.md`, `makler.md`, `fotky/` | `fotky/upravene/`, `marketing/` | VisuGenie MCP; hands over to `napsat-inzerat` |
+| `pudorys` | in progress | sketch / scan in the folder or chat | `fotky/upravene/pudorys*`, `marketing/pudorys.md` | VisuGenie MCP |
 | `asistentka` | built | mail, calendar, CRM, `nemovitost.md`, `inzerat.md` | mail drafts, tentative holds, CRM, `stav.md`, `katastr.md`, `okoli.md`, `doklady/`, `fotky/` | `pruzkum-trhu`, `napsat-inzerat`, `ocenit-nemovitost` |
 | `hlidat-terminy` | planned | `doklady/` contracts, `nemovitost.md`, CRM | `terminy.md`, CRM tasks, mail draft for parties | — |
 | `prevzit-zakazku` (working name) | planned | `doklady/`, `nemovitost.md`, `makler.md`, `katastr.md` | `zakazka.md`, CRM tasks, mail draft to the owner | `hlidat-terminy` for contract dates |
@@ -167,7 +176,7 @@ The CRM phases from PR #5 are the spine. Each phase lists who helps, built (✓)
 |---|---|---|
 | `nabor` Nábor | Owner contact, meeting, price, pitch | ✓ `zacit` (new case) · ✓ `pruzkum-trhu` · ✓ `ocenit-nemovitost` · ✓ `nabidka-pro-prodavajici` · ✓ `asistentka` (owner mail → "new case?") |
 | `smlouva` Podpis smlouvy | Smlouva o RZ, katastr extract, exclusivity, documents, AML | ○ `prevzit-zakazku` · ○ `hlidat-terminy` (withdrawal windows, exclusivity end) · ✓ `asistentka` (tasks from mail) |
-| `priprava` Příprava | Listing text, photos | ✓ `napsat-inzerat` (assistant drafts it on phase change) · photos parked (VisuGenie) |
+| `priprava` Příprava | Listing text, photos | ✓ `napsat-inzerat` (assistant drafts it on phase change) · ◐ `marketingove-materialy` (photos, video, posts, floor plan, site via VisuGenie) |
 | `inzerce` Inzerce a prohlídky | Enquiries, viewings, feedback, owner updates, price review | ✓ `asistentka` (replies, slots, holds, feedback, owner summary, price podklad via `ocenit-nemovitost`) |
 | `rezervace` Rezervace | Reservation contract, fee, mortgage | ○ `hlidat-terminy` (clauses, dates) · ✓ `asistentka` (phase proposal, tasks) |
 | `prevod` Kupní smlouva a převod | Kupní smlouva, úschova, návrh na vklad, vklad, payout | ○ `hlidat-terminy` |
@@ -269,6 +278,24 @@ Drive app) all come from Drive, so the plugin builds none of that itself.
 7. A local folder (Claude Code) skips the copy; without Drive and folders, skills use attachments.
 ---
 
+### 3.8 Skill hierarchy: one entry, seven phases (agreed direction, 18. 12. 2026)
+
+From the 17. 12. flow notes ("Real Estate Agent Skill – Flow") and the evaluation doc
+(https://claude.ai/artifact/UMNHJGkGWUdDdhy4aSH7XS). Small single-purpose skills stay; `zacit` is
+the one entry point and knows the phases; skills hand over through the property folder and the CRM.
+
+| Phase | Skills | Notes sections | State |
+|---|---|---|---|
+| Entry | `zacit`: grows a full onboarding run (VisuGenie, mail, calendar, Drive, brand, tone, CRM, assistant cadence) | 1 | built, onboarding to extend |
+| 1 Win the listing | `pruzkum-trhu`, `ocenit-nemovitost`, `nabidka-pro-prodavajici` (+ staging preview from the owner's photos) | 2 | built; Tom's pitch skill to compare |
+| 2 Take it on | `prevzit-zakazku`: document checklist (LV, PENB, contract), material plan, credit budget | 3 | planned (wave 2c) |
+| 3 Market it | `napsat-inzerat` (tone choice), `marketingove-materialy`, `pudorys` | 4–9 | built |
+| 4 Publish it | `inzerce`: listing package for the portal or export software, listings kanban | 10 | new |
+| 5 Sell it | `asistentka` (+ morning briefing, feedback, buyer matching, weekly owner report, stale listing, urgent mail), `analyzovat-investici-do-nemovitosti` | 11–14, 17, 19 | built, extensions new |
+| 6 Close | `hlidat-terminy` (+ handover protocol with meter readings) | 18 | planned (wave 2b) |
+| 7 Aftercare | `pece-o-klienty`: sold post, review request, one-year check-in, birthdays | 15 | new |
+| Ongoing | `obsah-na-site`: real estate news as carousel posts on a schedule | 16 | new |
+
 ## 4. Roadmap
 
 ### 4.1 Done
@@ -314,10 +341,15 @@ Order and why:
 1. **Seznam mail** for `asistentka` (most common Czech freemail; no connector): IMAP or forwarding to
    Gmail — test which works.
 2. **WhatsApp** for `asistentka`: read a chat export (.txt / .zip) on request; drafts only.
-3. **CRM backend decision** ([7.1](#71-crm-backend-open)) once pilots have used it.
+3. **CRM backend decision** ([7.1](#71-crm-backend-v1-decided-v2-to-design)) once pilots have used it.
 4. Pilot feedback round across all skills (real enquiry e-mails, real contracts, real documents).
 
-### 4.5 Parked: runs through the VisuGenie service and MCP
+### 4.5 Now in parallel: runs through the VisuGenie service and MCP
+
+**16. 12. 2026:** the connector runs on dev (VisuGenie draft PR #230, steps 1–5), so the overarching
+skill `marketingove-materialy` is being written ([5.11](#511-marketingove-materialy--marketing-through-visugenie-in-progress)).
+Earlier text kept for the agreements it records:
+
 
 `marketingove-materialy`, `web-nemovitosti`, photo edits, clips, floor plans. They join when the
 VisuGenie connector runs again (its spike is VisuGenie PR #227, not running anywhere since 9. 12. 2026).
@@ -328,6 +360,15 @@ name; the photo skill gets a Czech wording line.
 ### 4.6 Before publishing
 
 Delete this file and `docs/research/`; final pass on README / NAVOD / GUIDE; version 1.0.0; pilot sign-off.
+
+### 4.7 Next: new skills and extensions from the flow notes (order open)
+
+`inzerce` (v1 = a ready package for manual entry or the agency's export software), `asistentka`
+extensions (morning briefing per viewing, feedback dictated in a new chat and matched by calendar,
+structured buyer requirements and matching, weekly owner report, stale-listing case, `problem` mail
+category), `pece-o-klienty`, `obsah-na-site`, `zacit` onboarding. SMS: text for the realtor to copy
+in v1. Backend asks for VisuGenie: staging fly-in clip, property-site visit analytics, sign-up
+through the connector.
 
 ---
 
@@ -516,6 +557,51 @@ to `smlouva`.
 **Writes.** `zakazka.md` (checklist with statuses and sources), CRM tasks, contract dates handed to
 `hlidat-terminy`.
 
+### 5.11 `marketingove-materialy` — marketing through VisuGenie (in progress)
+
+- **Triggers:** "připrav marketing", "uprav fotky", "vyber fotky do inzerátu", "video prohlídka",
+  "příspěvek na Instagram", "půdorys", "web nemovitosti", VisuGenie.
+- **Flow:** connector check (guide the realtor to add it if missing; no bundled copy) →
+  `check_subscription` → property and one VisuGenie project per property, named by the address,
+  never the client's surname → which of five materials, and as-is or with virtual staging → **photos always first**: upload all,
+  select, order (`poradi.py` checks portal rules and names files), edit on VisuGenie's advice with
+  one priced batch and a yes; selection also put into the project's Exposé section in VisuGenie
+  (rejects to Drafts; Exposé keeps inclusion, not order — order lives in `fotky.json`, the site
+  gallery has its own) → floor plan (sketch / scan / drawing; clean-up, Snapshot with
+  show/hide settings, read rooms, furnish, 3D) → video tour (clips from edited photos) → social
+  posts (first time: profile and brand as the app's social flow expects them — name, title, phone,
+  e-mail, agency, headshot, transparent logo, colours imported from the realtor's website — filled
+  or refreshed against `makler.md` and confirmed; also its own entry point any time the details
+  change, "změň moje údaje"; then occasion, channels, formats, 2–3 designs; animated posts with a clip background are the
+  default (Anton, 16. 12.); the clip is reused or made from the edited photo first) → property site last → save and hand over.
+- **Writes:** `fotky/upravene/NN-<room>.jpg` in listing order, `marketing/plan.md`,
+  `marketing/fotky.json`, `marketing/pudorys.md`, `marketing/video/`, `marketing/prispevky/<date>-<occasion>/`,
+  `marketing/web.md`; registry output `marketing`.
+- **Credits (Anton, 18. 12.):** the skill estimates the plan from asset bundles (e.g. 10 photos,
+  a 30 s video), the realtor approves **a budget per property**, the skill spends it without asking
+  per batch, reports each spend and what is left, and asks for more when it runs out. One automatic
+  retry of a failed result counts against the budget.
+- **Video (Anton, 18. 12.):** v1 is VisuGenie only: the walkthrough tools (`get_video_options`,
+  `create_walkthrough`, `get_walkthrough`, `add_voiceover`, `redo_shot`; VisuGenie PR #232) make the
+  room tour, 16:9 and 9:16 (reels). No FFmpeg. Anything more complex later goes to an environment that
+  runs code (HyperFrames, an external video skill); HeyGen in the next iteration. Shot rules: living
+  room, kitchen, bedroom, balcony and view, garden, pool, parking; skip toilet and hallway.
+- **Social additions:** vertical walkthrough as the reel, three reel scripts from the listing text,
+  posts for `price_reduced`, `open_house` and `sold`.
+- **Rules:** look at every result before judging it;
+  honest edits (light, colour, lines, sky fine; staging only labelled „Ilustrační vizualizace“ with
+  the original right before it; the label „Vizualizace“ goes only on downloaded copies via the app's Add label, sites and posts don't carry it so the skill writes it into captions and site text (Anton, 16. 12.); never hide defects or change views, layout or fixtures; § 4–5 zák.
+  634/1992); floor-plan areas never override areas from documents; PENB, all-in price and broker
+  with IČ in every post and on the site; nothing published without an explicit yes.
+- **Connector tools used** (VisuGenie PR #230, 16. 12.): photos (`get_photo_options`, `run_actions`,
+  `get_results`, `free_edit`, `look_at_image`), Exposé (`get_expose`, `set_expose`, inclusion only),
+  `download_with_label` for staged copies, floor plan (`get_floor_plan_settings`,
+  `change_floor_plan_settings`, `snapshot_floor_plan`), brand (`get_brand_kit`,
+  `read_brand_from_website`, `set_brand_kit`), posts and site tools; new sites get brand colours
+  through `config.theme`.
+- **Gaps:** walkthrough tools need PR #232 merged and deployed; untested live: posts, site,
+  clips, floor plan, brand, Exposé; no eval set yet.
+
 ### 5.10 Channels for `asistentka` (planned, wave 3)
 
 - **Seznam:** test IMAP (`imap.seznam.cz:993`, app password — unverified) against forwarding to
@@ -543,9 +629,17 @@ to `smlouva`.
 
 ## 7. Open questions
 
-### 7.1 CRM backend (open)
+### 7.1 CRM backend (v1 decided, v2 to design)
 
-Accepted as working: the artifact-database CRM from PR #5. Open, to settle after pilots:
+**Decided (Anton, 18. 12. 2026):** v1 keeps the artifact-database CRM (Claude only; ChatGPT can't open
+it) and gives the realtor a ready listing package to enter by hand or through their export software.
+v2: the CRM moves behind the VisuGenie MCP (works in Claude and ChatGPT, phone and computer) and
+VisuGenie registers as Sreality export software (XML-RPC import, `import.sreality.cz/RPC2`).
+`references/crm.md` stays the contract, so skills don't change when the backend does. Email: Gmail
+and Outlook connectors; Seznam mail needs forwarding (wave 3). Unchecked: which agency tools
+(Realman, Poski, Realitní Správce, …) have public APIs.
+
+Still to settle for v2:
 
 - **Where it runs:** claude.ai artifact database (now) / VisuGenie backend behind the MCP connector /
   file in `Nemovitosti/` on Google Drive. Must work on the phone and the computer
@@ -609,6 +703,15 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 11. 12. 2026 | **Install through Add marketplace** in the Claude app from this repository (`macmorn/airealitniakademie-makler`); Claude Code commands only for developers |
 | 11. 12. 2026 | Skills work on Drive through a working copy in the container and a save step after every output (PR #8) |
 | 11. 12. 2026 | **Google Drive connector required**; skills reach the files only through it, so storage, sync, backup and phone access come from Drive ([3.7](#37-requirement-the-data-lives-in-google-drive)) |
+| 16. 12. 2026 | **`marketingove-materialy` built on the VisuGenie MCP**: photos always first (upload all, select, order, edit), then floor plan, video, posts, site. Virtual staging allowed only labelled as a visualisation with the original beside it (replaces "virtual staging out" of 10. 12.). Confirmed by Anton; the skill asks up front: as-is with cleaned photos, or with staging views |
+| 16. 12. 2026 | VisuGenie project named by the address, not the folder name, because sites and posts read it and the client's surname must not leak |
+| 16. 12. 2026 | Live test: "make a floor plan from this image" didn't trigger a skill. Descriptions rewritten with everyday Czech and English trigger words, and a thin `pudorys` skill added as its own entry point |
+
+| 18. 12. 2026 | **Skill hierarchy:** `zacit` as the one entry and onboarding, seven phases plus an ongoing news skill ([3.8](#38-skill-hierarchy-one-entry-seven-phases-agreed-direction-18-12-2026)) |
+| 18. 12. 2026 | **Credits as a budget per property:** estimated from asset bundles, approved once, spent freely, more asked for when used up |
+| 18. 12. 2026 | **Tone is a choice:** learned from 2–3 of the realtor's past listings and saved in `makler.md` (and memory), or picked for the property's audience; portal rules still apply |
+| 18. 12. 2026 | **Video v1 = VisuGenie only** (walkthrough tools, 16:9 and 9:16); no FFmpeg; complex video later via a code environment and an external video skill, HeyGen next iteration |
+| 18. 12. 2026 | **CRM:** artifact in v1, VisuGenie CRM and Sreality export designed for v2 ([7.1](#71-crm-backend-v1-decided-v2-to-design)) |
 
 ---
 

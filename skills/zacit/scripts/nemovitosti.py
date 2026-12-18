@@ -34,6 +34,7 @@ VYSTUPY = (
     ("nabidka", "náborová nabídka"),
     ("investice", "investice"),
     ("inzerat.md", "inzerát"),
+    ("marketing", "marketing"),
 )
 ZAKAZANE_ZNAKY = re.compile(r'[\\/:*?"<>|]')
 
@@ -237,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("slozka")
     p = sub.add_parser("zaznamenat")
     p.add_argument("slozka")
-    p.add_argument("--vystup", default="", help="pruzkum-trhu, oceneni, nabidka, investice nebo inzerat")
+    p.add_argument("--vystup", default="", help="pruzkum-trhu, oceneni, nabidka, investice, inzerat nebo marketing")
     args = parser.parse_args(argv)
     koren = Path(args.koren)
 

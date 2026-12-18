@@ -70,7 +70,7 @@ Každá dovednost končí uložením, i když ji makléř přeruší po prvním 
    aktuální verzi z Disku. Když se od stažení změnila, zopakuj svou změnu (`zalozit`, `uzavrit`,
    `zaznamenat`) nad aktuální verzí a ulož tu. Nikdy nepřepisuj rejstřík starší kopií.
 3. **Zaznamenej práci:** `<cesta ke skillu>/../zacit/scripts/nemovitosti.py --koren "<kořen>" zaznamenat "<složka>" [--vystup <výstup>]`
-   (`pruzkum-trhu`, `oceneni`, `nabidka`, `investice`, `inzerat`), ať přehled ukáže, co je hotové.
+   (`pruzkum-trhu`, `oceneni`, `nabidka`, `investice`, `inzerat`, `marketing`), ať přehled ukáže, co je hotové.
    Na Disku to udělej před krokem 2.
 4. Jednou větou řekni, co se uložilo a kam („Uloženo na Google Disk: Nemovitosti/Novák –
    Vinohradská 12/oceneni.md“). Když uložení selže, řekni to a nabídni soubor ke stažení.
@@ -110,8 +110,8 @@ a výsledek nabídne ke stažení se stejným názvem souboru, jaký by měl ve 
 
 ## Profil makléře
 
-V pracovním kořeni leží `makler.md`: jméno, firma, IČ, obvyklá provize a značka do
-dokumentů. Zakládá ho dovednost `zacit` nebo první dovednost, která ho potřebuje;
+V pracovním kořeni leží `makler.md`: jméno, firma, IČ, obvyklá provize, značka do
+dokumentů a **Tón** textů (z jeho starších inzerátů, zapisuje `napsat-inzerat`). Zakládá ho dovednost `zacit` nebo první dovednost, která ho potřebuje;
 ostatní ho čtou a na tyto údaje se znovu neptají.
 
 ## Název složky
@@ -135,7 +135,7 @@ Novák – Vinohradská 12/
 ├── investice/                 # karta a analýzy pro investory
 ├── inzerat.json               # pole a popis pro kontrolu (napsat-inzerat)
 ├── inzerat.md                 # pole pro portály + popis (napsat-inzerat)
-├── marketing/                 # leták, exposé, příspěvky
+├── marketing/                 # plán, výběr fotek, video, příspěvky, web (marketingove-materialy)
 ├── stav.md                    # stav zakázky (asistentka, přepisuje se)
 ├── katastr.md                 # veřejné údaje z katastru (asistentka)
 ├── okoli.md                   # veřejné údaje o okolí a územním plánu (asistentka)
@@ -176,7 +176,8 @@ dovednosti přijde později a bude bydlet ve stejné složce.
 | `nabidka-pro-prodavajici` | vše výše, `oceneni.md`, `makler.md` | `nabidka/` | vlna 1 |
 | `analyzovat-investici-do-nemovitosti` | `nemovitost.md`, `pruzkum-trhu.json` (nájmy), `oceneni.md` | `investice/` | vlna 1 |
 | `napsat-inzerat` | `nemovitost.md`, doklady, `oceneni.md`, `makler.md` | `inzerat.json`, `inzerat.md` | vlna 1 |
-| `marketingove-materialy` | `inzerat.md`, fotky | `marketing/` | vlna 2 |
+| `marketingove-materialy` | `nemovitost.md`, `inzerat.json`, `oceneni.md`, `makler.md`, fotky | `fotky/upravene/`, `marketing/` (`plan.md`, `fotky.json`, `pudorys.md`, `video/`, `prispevky/`, `web.md`) | vlna 3 |
+| `pudorys` | náčrt v `doklady/` nebo `fotky/` | `fotky/upravene/pudorys*.jpg`, `marketing/pudorys.md` | vlna 3 |
 | `hlidat-terminy` | `doklady/` (smlouvy) | `terminy.md` | vlna 2 |
 | `asistentka` | `nemovitost.md`, `inzerat.md` | `stav.md`, `katastr.md`, `okoli.md`, `doklady/`, `fotky/` | vlna 2 |
 

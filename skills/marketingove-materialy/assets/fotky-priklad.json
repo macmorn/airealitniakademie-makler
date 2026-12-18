@@ -1,0 +1,75 @@
+{
+  "datum": "2026-12-16",
+  "projekt_visugenie": 1234,
+  "druh_nemovitosti": "byt",
+  "fotky": [
+    {
+      "poradi": 1,
+      "soubor": "fotky/IMG_2041.jpg",
+      "mistnost": "obývací pokoj",
+      "typ": "interier",
+      "asset_id": "a1",
+      "verdikt": "Tmavší, doporučeno zesvětlit.",
+      "upravy": [
+        "zesvětlení"
+      ],
+      "vysledek": "fotky/upravene/01-obyvaci-pokoj.jpg",
+      "vysledek_asset_id": "r1",
+      "vizualizace": false
+    },
+    {
+      "poradi": 2,
+      "soubor": "fotky/IMG_2043.jpg",
+      "mistnost": "kuchyň",
+      "typ": "interier",
+      "asset_id": "a2"
+    },
+    {
+      "poradi": 3,
+      "soubor": "fotky/IMG_2050.jpg",
+      "mistnost": "ložnice",
+      "typ": "interier",
+      "asset_id": "a3"
+    },
+    {
+      "poradi": 4,
+      "soubor": "fotky/upravene/03-loznice.jpg",
+      "mistnost": "ložnice",
+      "typ": "interier",
+      "asset_id": "r3v",
+      "vizualizace": true,
+      "original": 3
+    },
+    {
+      "poradi": 5,
+      "soubor": "fotky/IMG_2055.jpg",
+      "mistnost": "koupelna",
+      "typ": "interier",
+      "asset_id": "a4"
+    },
+    {
+      "poradi": 6,
+      "soubor": "fotky/IMG_2060.jpg",
+      "mistnost": "dům",
+      "typ": "exterier",
+      "asset_id": "a5"
+    },
+    {
+      "poradi": 7,
+      "soubor": "fotky/pudorys.jpg",
+      "mistnost": "půdorys",
+      "typ": "pudorys",
+      "asset_id": "a6"
+    }
+  ],
+  "vyrazene": [
+    {
+      "soubor": "fotky/IMG_2042.jpg",
+      "duvod": "duplicita"
+    },
+    {
+      "soubor": "fotky/IMG_2051.jpg",
+      "duvod": "rozmazaná"
+    }
+  ]
+}

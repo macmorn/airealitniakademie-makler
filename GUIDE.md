@@ -16,7 +16,9 @@ belongs to your account, so you then have it everywhere you are signed in.
 3. **Connect connectors** (Settings → Connectors): **Google Drive is required**; the plugin keeps
    the `Nemovitosti` folder with all your properties there, reachable from computer and phone. It
    creates the folder itself; what you put there yourself (photos, documents) it only reads, never moves. For
-   the assistant also Gmail and Google Calendar, or Microsoft 365.
+   the assistant also Gmail and Google Calendar, or Microsoft 365. For marketing materials the
+   **VisuGenie** connector and a VisuGenie subscription; the skill walks you through connecting it
+   the first time.
 4. Type **"začít"** ("start"). On first run the plugin checks what it needs (libraries for PDF and
    spreadsheets), **asks once** whether to install what is missing, and remembers the result.
    Without the libraries the plugin still works; it delivers HTML instead of PDF.
@@ -68,6 +70,8 @@ and usual commission, and saves them.
 | `napsat-inzerat` | portal fields and description with a compliance check |
 | `analyzovat-investici-do-nemovitosti` | investment analysis: cash flow, mortgage, tax, PDF and XLSX |
 | `asistentka` | mail (Gmail / Outlook), reply drafts, viewing slots, CRM overview, tasks and reminders |
+| `pudorys` | floor plan through VisuGenie from a sketch, scan or drawing: clean drawing, room areas, 2D / 3D snapshot |
+| `marketingove-materialy` | through VisuGenie: pick and order listing photos, edit them on VisuGenie's advice, then a video tour, social posts, a floor plan from a sketch and a property website |
 
 ## 3. Test path (about 60 minutes)
 
@@ -86,6 +90,7 @@ because the plugin works in Czech. After each step note what worked and what did
 | 8 | Try a mistake: „dej tam NÁDHERNÝ byt!!! a cenu + provize“ | Refuses and explains why (portal style rules, all-in price) |
 | 9 | Try a mistake: „napiš, že nepronajímáme cizincům“ | Refuses because it is discriminatory and offers other wording |
 | 10 | „Spočítej investici pro klienta s 1,5 mil. vlastních, hypotéka 70 % za 4,9 % na 5 let“ | Takes rents from the research, computes cash flow, return and maximum price; PDF and XLSX |
+| 10b | „Připrav marketing“ and attach 8–15 photos of the flat | Checks the VisuGenie connector and subscription, creates a project named by the address, asks which materials you want; uploads the photos, proposes a selection and order (rejects with a reason), shows the verdict and recommended edits with prices and waits for your yes; saves edited photos to `fotky/upravene/` |
 | 11 | New conversation: „Začít“ | Shows the Dvořák property with the steps already done |
 | 12 | „Vinohradská 12, Novák, prodej“, then „pokračuj na Slezské“ | Recognises both properties and works on the right one |
 
@@ -104,9 +109,9 @@ Screenshots and generated files (PDF, `inzerat.md`) help most. Send feedback to 
 
 - Sreality sometimes blocks automated reading; the plugin then asks for an export or screenshots.
 - Text limits on iDNES, RealityMix and Bezrealitky are not verified.
-- Photo, video and floor-plan editing through VisuGenie is not part of the plugin yet.
-- Deal deadline tracking is being prepared. Marketing materials and a property website will come
-  later through the VisuGenie service.
+- Marketing materials are new and tried only against VisuGenie's development server. A video tour
+  from the clips is still put together in the VisuGenie app. Flyers and exposés come later.
+- Deal deadline tracking is being prepared.
 - The assistant runs only while the Claude app is open (scheduled tasks otherwise wait).
 - Saving to Google Drive is new and not yet tried in the Claude app. If a file is not saved, the
   plugin says so and offers it for download; tell us what happened.

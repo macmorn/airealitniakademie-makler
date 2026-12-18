@@ -13,6 +13,8 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 | `nabidka-pro-prodavajici` | náborová nabídka pro vlastníka: podklad → PDF |
 | `analyzovat-investici-do-nemovitosti` | investiční analýza: peněžní tok, hypotéka, daně, PDF a XLSX |
 | `napsat-inzerat` | pole a popis pro portály s kontrolou povinných údajů |
+| `marketingove-materialy` | přes službu VisuGenie: výběr a pořadí fotek do inzerátu, úpravy fotek, video prohlídka, příspěvky na sociální sítě, vizualizovaný půdorys a web nemovitosti; vždy začíná fotkami |
+| `pudorys` | půdorys přes VisuGenie z náčrtu, skenu nebo výkresu: čistý výkres, plochy místností, snímek 2D / 3D |
 | `asistentka` | několikrát denně projde poštu (Gmail / Outlook), připraví koncepty odpovědí, naplánuje prohlídky podle kalendáře a dojezdů, vede přehled zakázek a klientů v artefaktu a hlídá, co zapadlo. Spusťte „nastav asistentku“. |
 
 ## Jak to drží pohromadě
@@ -50,7 +52,7 @@ claude --plugin-dir .
 ## Testy
 
 ```bash
-for s in zacit pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat asistentka; do
+for s in zacit pruzkum-trhu ocenit-nemovitost nabidka-pro-prodavajici napsat-inzerat asistentka marketingove-materialy; do
   python3 -m unittest discover -s "skills/$s/scripts"
 done
 python3 skills/analyzovat-investici-do-nemovitosti/scripts/test_kontrolni.py
@@ -66,8 +68,8 @@ Chrome v systému nebo WeasyPrint. Skripty běží i v cloudovém kontejneru apl
 1. `hlidat-terminy` (termíny obchodu z českých smluv), pak převzetí zakázky.
 2. Seznam a WhatsApp pro asistentku; rozhodnutí, kde poběží přehled zakázek (CRM).
 
-Marketingové materiály, web nemovitosti a úpravy fotek, videa a půdorysů přijdou přes službu
-VisuGenie, až bude spuštěný její konektor. Plán a pořadí práce: [ROADMAP.md](ROADMAP.md).
+Marketingové materiály potřebují připojený konektor VisuGenie a předplatné VisuGenie;
+dovednost makléře připojením provede. Letáky a exposé přijdou později. Plán a pořadí práce: [ROADMAP.md](ROADMAP.md).
 
 ## Zdroje a licence
 
