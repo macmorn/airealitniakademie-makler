@@ -637,9 +637,11 @@ the roadmap without anyone copying chats by hand.
   sending and shows the summary first.
 - **Works everywhere** the connector works (Claude app, Claude Code, Cowork, ChatGPT). Without the
   connector the skill tells the realtor where to write instead (support e-mail, to be set).
-- **Status:** the skill rule is in `references/pravidla.md` ("Přání a chyby pro tým", 19. 12.); until
-  the tool exists, reports are kept in `<kořen>/zpetna-vazba.md`. The tool and the inbox are still to
-  build on VisuGenie `feature/mcp-connector`.
+- **Status:** the skill rule is in `references/pravidla.md` ("Přání a chyby pro tým", 19. 12.); without
+  the tool, reports are kept in `<kořen>/zpetna-vazba.md`. Built 19. 12. on VisuGenie
+  `feature/mcp-connector`: `send_feedback`, the `Feedback` model and admin inbox; a report can also
+  name the `asset_id` it happened on. Not built yet: e-mail/Slack ping for new bugs, the list of
+  repeated tool failures from the audit log.
 
 ## 6. Definition of done for a skill
 

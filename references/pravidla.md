@@ -130,8 +130,8 @@ Co makléři chybí nebo co nefunguje, předáváme týmu, aby se z toho stala d
    „Mám to předat týmu jako přání?“ (nebo „… jako chybu?“). Neodbíhej od práce a nevnucuj to.
 2. **Kdykoli na požádání:** „nahlas chybu“, „pošli přání“, „chtěl bych, aby to umělo …“.
 3. **Co se posílá:** druh (`bug`, `missing_feature`, `wish`, `praise`), jedna až tři věty
-   slovy makléře, dovednost (např. `marketingove-materialy`), případně nástroj konektoru a číslo
-   projektu VisuGenie. Shrnutí nejdřív ukaž a pošli **až po ano**.
+   slovy makléře, dovednost (např. `marketingove-materialy`), případně nástroj konektoru, číslo
+   projektu VisuGenie a `asset_id` fotky, klipu nebo videa, na kterém se chyba stala. Shrnutí nejdřív ukaž a pošli **až po ano**.
 4. **Bez údajů klientů:** žádná jména, adresy, e-maily, telefony vlastníků ani zájemců, žádný
    text inzerátu ani obsah e-mailů. Když makléř popisuje konkrétní zakázku, zobecni ji
    („u bytu 2+kk v Praze“).
