@@ -5,8 +5,7 @@ Mluví česky, vyká a řídí se českými pravidly a portály. (English versio
 
 ## 1. Instalace
 
-Plugin je stavěný pro **aplikaci Claude**. V **ChatGPT** zatím poběží jen část (konektor VisuGenie
-a jednotlivé dovednosti), viz [1b](#1b-chatgpt).
+Plugin je stavěný pro **aplikaci Claude**. ChatGPT přijde později, viz [1b](#1b-chatgpt-později).
 
 ### 1a. Aplikace Claude (bez Claude Code)
 
@@ -39,29 +38,12 @@ kde jste přihlášeni.
 Dovednosti najdete i ručně: v konverzaci napište „/“ nebo klikněte na „+“. Nové verze vydáváme
 do stejného úložiště. V aplikaci Claude v telefonu plugin zatím ověřujeme.
 
-### 1b. ChatGPT
+### 1b. ChatGPT (později)
 
-**Zatím nevyzkoušeno.** ChatGPT nemá artefakty Claude, takže tam nepoběží přehled zakázek (CRM)
-asistentky, a jeho prostředí pro kód nesmí na internet. Fungovat by měl konektor VisuGenie
-(fotky, video, půdorys, příspěvky, web) a dovednosti nahrané jednotlivě.
-
-**Co je potřeba:** plán ChatGPT **Business, Enterprise nebo Edu**. Vlastní konektory s úpravami
-(nejen čtením) a nahrávání vlastních dovedností jsou podle OpenAI jen tam; na Plus a Pro je to
-omezené nebo nejisté. Ve firemním účtu konektory a nahrávání dovedností povoluje správce.
-Jen v prohlížeči (chatgpt.com), ne v aplikaci v telefonu.
-
-1. **Připojte VisuGenie:** v levém panelu **Plugins** → **+** → **Add custom MCP server** →
-   adresa `https://dev-visugenie.three-one-four.com/mcp`, ověření **OAuth**, potvrďte upozornění
-   → **Create as a plugin** → přihlaste se účtem VisuGenie. ChatGPT pak vypíše nástroje
-   (`check_subscription`, `get_photo_options` …).
-2. **Připojte Google Drive** (Plugins → Google Drive → Connect), když chcete pracovat se složkou
-   `Nemovitosti`.
-3. **Nahrajte dovednosti:** **Plugins** → záložka **Skills** → **Add** (nebo Create) → **Upload
-   from your computer** a vyberte ZIP dovednosti. Balíčky ZIP pro ChatGPT (každá dovednost
-   zvlášť i se sdílenými pravidly) **teprve připravujeme**; do té doby jde bez dovedností použít
-   samotný konektor VisuGenie, který má vlastní pokyny.
-4. V konverzaci napište **@** a vyberte VisuGenie nebo dovednost, případně jen popište, co chcete.
-   **Fotky přiložte přímo do konverzace**; konektor si je převezme (`import_photos`).
+Teď se soustředíme na aplikaci Claude. V ChatGPT už funguje **samotný konektor VisuGenie**
+(přidaný jako vlastní MCP server, vyzkoušeno 16. 12. 2026 i v aplikaci ChatGPT na počítači);
+fotky se do něj přikládají přímo do konverzace. Dovednosti tohoto pluginu pro ChatGPT zatím
+nebalíme a přehled zakázek (CRM) tam nepoběží. Návod doplníme, až to bude hotové.
 
 ### Pro vývojáře: Claude Code
 
@@ -138,7 +120,7 @@ Zpětnou vazbu pošlete Antonovi.
 - Limity textu na iDNES, RealityMix a Bezrealitky nejsou ověřené.
 - Marketingové materiály jsou nové a vyzkoušené jen na vývojovém serveru VisuGenie. Letáky
   a exposé přijdou později.
-- ChatGPT je zatím nevyzkoušený a bez přehledu zakázek; balíčky dovedností pro něj připravujeme.
+- V ChatGPT zatím funguje jen konektor VisuGenie, ne dovednosti pluginu.
 - Hlídání termínů obchodu se připravuje.
 - Asistentka běží jen při otevřené aplikaci Claude (naplánované úlohy jinak počkají).
 - Přehled zakázek asistentky je artefakt ve vašem účtu Claude a obsahuje jména a kontakty

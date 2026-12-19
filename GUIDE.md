@@ -5,8 +5,7 @@ It speaks Czech, uses the formal "vy", and follows Czech rules and portals. (Cze
 
 ## 1. Install
 
-The plugin is built for the **Claude app**. In **ChatGPT** only part of it runs for now (the
-VisuGenie connector and single skills); see [1b](#1b-chatgpt).
+The plugin is built for the **Claude app**. ChatGPT comes later; see [1b](#1b-chatgpt-later).
 
 ### 1a. Claude app (without Claude Code)
 
@@ -40,29 +39,12 @@ you are signed in.
 You can also pick a skill by hand: type "/" or click "+" in a chat. New versions are released to
 the same repository. The Claude phone app is still being verified.
 
-### 1b. ChatGPT
+### 1b. ChatGPT (later)
 
-**Not tested yet.** ChatGPT has no Claude artifacts, so the assistant's CRM does not run there,
-and its code sandbox has no internet. The VisuGenie connector (photos, video, floor plan, posts,
-site) and skills uploaded one by one should work.
-
-**You need** a ChatGPT **Business, Enterprise or Edu** plan. According to OpenAI, custom connectors
-with write actions and uploading your own skills are available there; on Plus and Pro they are
-limited or unclear. In a company workspace an admin allows connectors and skill uploads. Browser
-(chatgpt.com) only, not the phone app.
-
-1. **Connect VisuGenie:** in the left sidebar **Plugins** → **+** → **Add custom MCP server** →
-   URL `https://dev-visugenie.three-one-four.com/mcp`, authentication **OAuth**, accept the warning
-   → **Create as a plugin** → sign in with your VisuGenie account. ChatGPT then lists the tools
-   (`check_subscription`, `get_photo_options` …).
-2. **Connect Google Drive** (Plugins → Google Drive → Connect) if you want to work with the
-   `Nemovitosti` folder.
-3. **Upload skills:** **Plugins** → **Skills** tab → **Add** (or Create) → **Upload from your
-   computer** and choose a skill ZIP. ZIP packages for ChatGPT (one per skill, with the shared
-   rules inside) are **still being prepared**; until then the VisuGenie connector works on its own
-   with its built-in instructions.
-4. In a chat type **@** and pick VisuGenie or a skill, or just describe what you want. **Attach
-   photos straight to the chat**; the connector takes them over (`import_photos`).
+The focus now is the Claude app. In ChatGPT the **VisuGenie connector on its own** already works
+(added as a custom MCP server, tried on 16 Dec 2026, also in the ChatGPT desktop app); photos are
+attached straight to the chat. This plugin's skills are not packaged for ChatGPT yet and the CRM
+does not run there. These steps will follow once that is ready.
 
 ### For developers: Claude Code
 
@@ -149,7 +131,7 @@ Screenshots and generated files (PDF, `inzerat.md`) help most. Send feedback to 
 - Text limits on iDNES, RealityMix and Bezrealitky are not verified.
 - Marketing materials are new and tried only against VisuGenie's development server. Flyers and
   exposés come later.
-- ChatGPT is not tested yet and has no CRM; skill packages for it are being prepared.
+- In ChatGPT only the VisuGenie connector works so far, not the plugin's skills.
 - Deal deadline tracking is being prepared.
 - The assistant runs only while the Claude app is open (scheduled tasks otherwise wait).
 - Saving to Google Drive is new and not yet tried in the Claude app. If a file is not saved, the
