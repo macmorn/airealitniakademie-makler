@@ -370,8 +370,9 @@ and GUIDE 1b, untested.
 `inzerce` (v1 = a ready package for manual entry or the agency's export software), `asistentka`
 extensions (morning briefing per viewing, feedback dictated in a new chat and matched by calendar,
 structured buyer requirements and matching, weekly owner report, stale-listing case, `problem` mail
-category), `pece-o-klienty`, `obsah-na-site`, `zacit` onboarding. SMS: text for the realtor to copy
-in v1. Backend asks for VisuGenie: staging fly-in clip, property-site visit analytics, sign-up
+category), `pece-o-klienty`, `zacit` onboarding. SMS: text for the realtor to copy in v1.
+**After the pilot** (Anton, 19. 12.): `obsah-na-site` (news carousel), an SMS gateway, and real portal
+or export-software integration (v1 `inzerce` only builds the ready package). Backend asks for VisuGenie: staging fly-in clip, property-site visit analytics, sign-up
 through the connector.
 
 ---
@@ -743,6 +744,7 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 18. 12. 2026 | **Video v1 = VisuGenie only** (walkthrough tools, 16:9 and 9:16); no FFmpeg; complex video later via a code environment and an external video skill, HeyGen next iteration |
 | 18. 12. 2026 | **Agency software APIs excluded for now** (Realman, Poski, Realitní Správce) |
 | 18. 12. 2026 | **Feedback inbox is v1 core:** `send_feedback` connector tool, Django admin inbox, offered by every skill after a yes, no client data ([5.12](#512-feedback-inbox--wishes-missing-features-and-issues-v1-core)) |
+| 19. 12. 2026 | **After the pilot:** news carousel (`obsah-na-site`), SMS gateway (v1 drafts text to copy), real portal integration (v1 `inzerce` = ready listing package) |
 | 19. 12. 2026 | **Branches:** structural changes go through `feature/<topic>` branches and pull requests into `main`; `main` is what realtors install ([CONTRIBUTING.md](CONTRIBUTING.md)) |
 | 18. 12. 2026 | **CRM:** artifact in v1, VisuGenie CRM and Sreality export designed for v2 ([7.1](#71-crm-backend-v1-decided-v2-to-design)) |
 
