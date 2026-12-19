@@ -5,26 +5,63 @@ Mluví česky, vyká a řídí se českými pravidly a portály. (English versio
 
 ## 1. Instalace
 
-Plugin se instaluje v **aplikaci Claude** (claude.ai v prohlížeči nebo aplikace Claude na
-počítači). Patří k vašemu účtu, takže ho pak máte všude, kde jste přihlášeni.
+Plugin je stavěný pro **aplikaci Claude**. V **ChatGPT** zatím poběží jen část (konektor VisuGenie
+a jednotlivé dovednosti), viz [1b](#1b-chatgpt).
+
+### 1a. Aplikace Claude (bez Claude Code)
+
+Platí pro claude.ai v prohlížeči, aplikaci Claude na počítači (záložka Chat) a Cowork, na všech
+plánech (Free, Pro, Max, Team, Enterprise). Plugin patří k vašemu účtu, takže ho pak máte všude,
+kde jste přihlášeni.
 
 1. **Zapněte spouštění kódu:** Nastavení → Capabilities → **Code execution and file creation**.
-   Bez něj dovednosti neběží.
-2. **Přidejte plugin:** v levém panelu **Customize → Plugins → Add → Add marketplace → Add from
-   a repository**, zadejte `macmorn/airealitniakademie-makler` a potvrďte. Pak u pluginu
+   Bez něj dovednosti neběží. V Team a Enterprise ho zapíná správce (Organization settings →
+   Library → Policy).
+2. **Přidejte plugin:** v levém panelu **Plugins** (dříve Customize; nebo claude.ai/customize) →
+   **Add** → **Add marketplace** → **Add from a repository**, zadejte
+   `macmorn/airealitniakademie-makler` a potvrďte. Pak na záložce **Discover** u pluginu
    **Airealitniakademie Makléř** klikněte na **Add**.
-3. **Připojte konektory** (Nastavení → Connectors): **Google Drive je povinný**, na něm plugin
-   vede složku `Nemovitosti` se všemi vašimi nemovitostmi, dostupnou z počítače i z telefonu.
-   Založí ji sám; co do ní vložíte vy (fotky, doklady), jen čte a nepřesouvá.
-   Pro asistentku dále Gmail a Google Kalendář, nebo Microsoft 365. Pro marketingové materiály
-   konektor **VisuGenie** a předplatné VisuGenie; dovednost vás připojením provede, až ho poprvé
-   použijete.
-4. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (knihovny pro
+3. **Připojte Google Drive** (Nastavení → Connectors): je povinný. Plugin na něm vede složku
+   `Nemovitosti` se všemi nemovitostmi, dostupnou z počítače i z telefonu. Založí ji sám; co do ní
+   vložíte vy (fotky, doklady), jen čte a nepřesouvá.
+4. **Pro asistentku** připojte Gmail a Google Kalendář, nebo Microsoft 365.
+5. **Pro marketing připojte VisuGenie** (potřebuje předplatné VisuGenie): Nastavení → Connectors →
+   **Add custom connector**, název `VisuGenie`, adresa `https://dev-visugenie.three-one-four.com/mcp`
+   (zatím vývojová, před vydáním se změní), pak **Connect** a přihlášení účtem VisuGenie. V Team
+   a Enterprise konektor přidává správce, vy se jen připojíte. Dovednost vás tím provede i sama.
+6. **Povolte nahrávání fotek:** Nastavení → Capabilities → u spouštění kódu **Additional allowed
+   domains** → přidejte `upload-dev-visugenie.three-one-four.com`. Pak začněte **novou konverzaci**.
+   Bez toho jde fotky nahrát oknem, které dovednost otevře.
+7. Napište **„začít“**. Při prvním spuštění plugin sám zkontroluje, co potřebuje (knihovny pro
    PDF a tabulky), **jednou se zeptá**, zda chybějící doinstalovat, a výsledek si zapamatuje.
    Bez knihoven plugin funguje, jen místo PDF dodá HTML.
 
-Nové verze vydáváme do stejného úložiště. V aplikaci Claude v telefonu by plugin měl být také,
-protože patří k účtu; to teprve ověřujeme.
+Dovednosti najdete i ručně: v konverzaci napište „/“ nebo klikněte na „+“. Nové verze vydáváme
+do stejného úložiště. V aplikaci Claude v telefonu plugin zatím ověřujeme.
+
+### 1b. ChatGPT
+
+**Zatím nevyzkoušeno.** ChatGPT nemá artefakty Claude, takže tam nepoběží přehled zakázek (CRM)
+asistentky, a jeho prostředí pro kód nesmí na internet. Fungovat by měl konektor VisuGenie
+(fotky, video, půdorys, příspěvky, web) a dovednosti nahrané jednotlivě.
+
+**Co je potřeba:** plán ChatGPT **Business, Enterprise nebo Edu**. Vlastní konektory s úpravami
+(nejen čtením) a nahrávání vlastních dovedností jsou podle OpenAI jen tam; na Plus a Pro je to
+omezené nebo nejisté. Ve firemním účtu konektory a nahrávání dovedností povoluje správce.
+Jen v prohlížeči (chatgpt.com), ne v aplikaci v telefonu.
+
+1. **Připojte VisuGenie:** v levém panelu **Plugins** → **+** → **Add custom MCP server** →
+   adresa `https://dev-visugenie.three-one-four.com/mcp`, ověření **OAuth**, potvrďte upozornění
+   → **Create as a plugin** → přihlaste se účtem VisuGenie. ChatGPT pak vypíše nástroje
+   (`check_subscription`, `get_photo_options` …).
+2. **Připojte Google Drive** (Plugins → Google Drive → Connect), když chcete pracovat se složkou
+   `Nemovitosti`.
+3. **Nahrajte dovednosti:** **Plugins** → záložka **Skills** → **Add** (nebo Create) → **Upload
+   from your computer** a vyberte ZIP dovednosti. Balíčky ZIP pro ChatGPT (každá dovednost
+   zvlášť i se sdílenými pravidly) **teprve připravujeme**; do té doby jde bez dovedností použít
+   samotný konektor VisuGenie, který má vlastní pokyny.
+4. V konverzaci napište **@** a vyberte VisuGenie nebo dovednost, případně jen popište, co chcete.
+   **Fotky přiložte přímo do konverzace**; konektor si je převezme (`import_photos`).
 
 ### Pro vývojáře: Claude Code
 
@@ -99,8 +136,9 @@ Zpětnou vazbu pošlete Antonovi.
 
 - Sreality někdy stránky pro automatické čtení blokuje; pak plugin požádá o export nebo snímky.
 - Limity textu na iDNES, RealityMix a Bezrealitky nejsou ověřené.
-- Marketingové materiály jsou nové a vyzkoušené jen na vývojovém serveru VisuGenie. Video
-  prohlídku z klipů zatím skládáte v aplikaci VisuGenie. Letáky a exposé přijdou později.
+- Marketingové materiály jsou nové a vyzkoušené jen na vývojovém serveru VisuGenie. Letáky
+  a exposé přijdou později.
+- ChatGPT je zatím nevyzkoušený a bez přehledu zakázek; balíčky dovedností pro něj připravujeme.
 - Hlídání termínů obchodu se připravuje.
 - Asistentka běží jen při otevřené aplikaci Claude (naplánované úlohy jinak počkají).
 - Přehled zakázek asistentky je artefakt ve vašem účtu Claude a obsahuje jména a kontakty

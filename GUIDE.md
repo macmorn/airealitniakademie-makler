@@ -5,26 +5,64 @@ It speaks Czech, uses the formal "vy", and follows Czech rules and portals. (Cze
 
 ## 1. Install
 
-Install the plugin in the **Claude app** (claude.ai in the browser or the Claude desktop app). It
-belongs to your account, so you then have it everywhere you are signed in.
+The plugin is built for the **Claude app**. In **ChatGPT** only part of it runs for now (the
+VisuGenie connector and single skills); see [1b](#1b-chatgpt).
+
+### 1a. Claude app (without Claude Code)
+
+For claude.ai in the browser, the Claude desktop app (Chat tab) and Cowork, on every plan (Free,
+Pro, Max, Team, Enterprise). The plugin belongs to your account, so you then have it everywhere
+you are signed in.
 
 1. **Turn on code execution:** Settings → Capabilities → **Code execution and file creation**.
-   Skills do not run without it.
-2. **Add the plugin:** in the left sidebar **Customize → Plugins → Add → Add marketplace → Add from
-   a repository**, enter `macmorn/airealitniakademie-makler` and confirm. Then click **Add** on
+   Skills do not run without it. On Team and Enterprise an admin turns it on (Organization
+   settings → Library → Policy).
+2. **Add the plugin:** in the left sidebar **Plugins** (formerly Customize; or claude.ai/customize)
+   → **Add** → **Add marketplace** → **Add from a repository**, enter
+   `macmorn/airealitniakademie-makler` and confirm. Then on the **Discover** tab click **Add** on
    **Airealitniakademie Makléř**.
-3. **Connect connectors** (Settings → Connectors): **Google Drive is required**; the plugin keeps
-   the `Nemovitosti` folder with all your properties there, reachable from computer and phone. It
-   creates the folder itself; what you put there yourself (photos, documents) it only reads, never moves. For
-   the assistant also Gmail and Google Calendar, or Microsoft 365. For marketing materials the
-   **VisuGenie** connector and a VisuGenie subscription; the skill walks you through connecting it
-   the first time.
-4. Type **"začít"** ("start"). On first run the plugin checks what it needs (libraries for PDF and
+3. **Connect Google Drive** (Settings → Connectors): required. The plugin keeps the `Nemovitosti`
+   folder with all your properties there, reachable from computer and phone. It creates the
+   folder itself; what you put there yourself (photos, documents) it only reads, never moves.
+4. **For the assistant** connect Gmail and Google Calendar, or Microsoft 365.
+5. **For marketing connect VisuGenie** (needs a VisuGenie subscription): Settings → Connectors →
+   **Add custom connector**, name `VisuGenie`, URL `https://dev-visugenie.three-one-four.com/mcp`
+   (development server for now; it changes before release), then **Connect** and sign in with
+   your VisuGenie account. On Team and Enterprise an admin adds the connector and you only connect.
+   The skill also walks you through this.
+6. **Allow photo uploads:** Settings → Capabilities → under code execution **Additional allowed
+   domains** → add `upload-dev-visugenie.three-one-four.com`. Then start a **new chat**. Without it,
+   photos go in through the upload window the skill opens.
+7. Type **"začít"** ("start"). On first run the plugin checks what it needs (libraries for PDF and
    spreadsheets), **asks once** whether to install what is missing, and remembers the result.
    Without the libraries the plugin still works; it delivers HTML instead of PDF.
 
-New versions are released to the same repository. Because the plugin belongs to your account it
-should also be in the Claude phone app; we are still verifying that.
+You can also pick a skill by hand: type "/" or click "+" in a chat. New versions are released to
+the same repository. The Claude phone app is still being verified.
+
+### 1b. ChatGPT
+
+**Not tested yet.** ChatGPT has no Claude artifacts, so the assistant's CRM does not run there,
+and its code sandbox has no internet. The VisuGenie connector (photos, video, floor plan, posts,
+site) and skills uploaded one by one should work.
+
+**You need** a ChatGPT **Business, Enterprise or Edu** plan. According to OpenAI, custom connectors
+with write actions and uploading your own skills are available there; on Plus and Pro they are
+limited or unclear. In a company workspace an admin allows connectors and skill uploads. Browser
+(chatgpt.com) only, not the phone app.
+
+1. **Connect VisuGenie:** in the left sidebar **Plugins** → **+** → **Add custom MCP server** →
+   URL `https://dev-visugenie.three-one-four.com/mcp`, authentication **OAuth**, accept the warning
+   → **Create as a plugin** → sign in with your VisuGenie account. ChatGPT then lists the tools
+   (`check_subscription`, `get_photo_options` …).
+2. **Connect Google Drive** (Plugins → Google Drive → Connect) if you want to work with the
+   `Nemovitosti` folder.
+3. **Upload skills:** **Plugins** → **Skills** tab → **Add** (or Create) → **Upload from your
+   computer** and choose a skill ZIP. ZIP packages for ChatGPT (one per skill, with the shared
+   rules inside) are **still being prepared**; until then the VisuGenie connector works on its own
+   with its built-in instructions.
+4. In a chat type **@** and pick VisuGenie or a skill, or just describe what you want. **Attach
+   photos straight to the chat**; the connector takes them over (`import_photos`).
 
 ### For developers: Claude Code
 
@@ -109,8 +147,9 @@ Screenshots and generated files (PDF, `inzerat.md`) help most. Send feedback to 
 
 - Sreality sometimes blocks automated reading; the plugin then asks for an export or screenshots.
 - Text limits on iDNES, RealityMix and Bezrealitky are not verified.
-- Marketing materials are new and tried only against VisuGenie's development server. A video tour
-  from the clips is still put together in the VisuGenie app. Flyers and exposés come later.
+- Marketing materials are new and tried only against VisuGenie's development server. Flyers and
+  exposés come later.
+- ChatGPT is not tested yet and has no CRM; skill packages for it are being prepared.
 - Deal deadline tracking is being prepared.
 - The assistant runs only while the Claude app is open (scheduled tasks otherwise wait).
 - Saving to Google Drive is new and not yet tried in the Claude app. If a file is not saved, the

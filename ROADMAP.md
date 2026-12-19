@@ -363,6 +363,9 @@ Delete this file and `docs/research/`; final pass on README / NAVOD / GUIDE; ver
 
 ### 4.7 Next: new skills and extensions from the flow notes (order open)
 
+**ChatGPT skill packages:** one ZIP per skill with the shared `references/` copied in and links
+rewritten (ChatGPT uploads single skills, Business / Enterprise / Edu); install steps are in NAVOD
+and GUIDE 1b, untested.
 **Feedback inbox** ([5.12](#512-feedback-inbox--wishes-missing-features-and-issues-v1-core), v1 core).
 `inzerce` (v1 = a ready package for manual entry or the agency's export software), `asistentka`
 extensions (morning briefing per viewing, feedback dictated in a new chat and matched by calendar,

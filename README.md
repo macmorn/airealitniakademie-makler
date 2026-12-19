@@ -52,9 +52,10 @@ souhlasem a bez údajů klientů).
 ## Instalace
 
 Podrobný návod k instalaci, práci a testování je v [NAVOD.md](NAVOD.md) (anglicky [GUIDE.md](GUIDE.md)).
-V aplikaci Claude: **Customize → Plugins → Add → Add marketplace → Add from a repository**,
+V aplikaci Claude: **Plugins (dříve Customize) → Add → Add marketplace → Add from a repository**,
 zadat `macmorn/airealitniakademie-makler` a u pluginu kliknout na **Add** (zapnuté spouštění kódu,
-připojený konektor Google Drive).
+připojený konektor Google Drive). Postup pro ChatGPT (zatím nevyzkoušený) je v
+[NAVOD.md, část 1b](NAVOD.md#1b-chatgpt).
 
 V Claude Code:
 
