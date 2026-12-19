@@ -3,7 +3,7 @@
 Plugin pro Claude, který provází českého realitního makléře běžnou prací při prodeji
 a pronájmu. Česky, podle českých pravidel a portálů.
 
-Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
+Stav: **verze 0.7 (před pilotem)**. Začněte dovedností `zacit`.
 
 | Dovednost | K čemu |
 |---|---|
@@ -16,6 +16,26 @@ Stav: **první verze (vlna 1)**. Začněte dovedností `zacit`.
 | `marketingove-materialy` | přes službu VisuGenie: výběr a pořadí fotek do inzerátu, úpravy fotek, video prohlídka, příspěvky na sociální sítě, vizualizovaný půdorys a web nemovitosti; vždy začíná fotkami |
 | `pudorys` | půdorys přes VisuGenie z náčrtu, skenu nebo výkresu: čistý výkres, plochy místností, snímek 2D / 3D |
 | `asistentka` | několikrát denně projde poštu (Gmail / Outlook), připraví koncepty odpovědí, naplánuje prohlídky podle kalendáře a dojezdů, vede přehled zakázek a klientů v artefaktu a hlídá, co zapadlo. Spusťte „nastav asistentku“. |
+
+## Jak dovednosti navazují
+
+Jeden vstup a sedm fází zakázky. Každá fáze čte složku nemovitosti a výsledek do ní ukládá,
+takže další fáze navazuje bez opakovaných otázek.
+
+| Fáze | Dovednosti | Stav |
+|---|---|---|
+| Začátek | `zacit`: menu, nemovitosti, profil makléře; později celé úvodní nastavení (VisuGenie, pošta, kalendář, Disk, značka, tón) | hotovo |
+| 1. Získat zakázku | `pruzkum-trhu` → `ocenit-nemovitost` → `nabidka-pro-prodavajici` | hotovo |
+| 2. Převzít zakázku | `prevzit-zakazku`: smlouva, doklady, PENB, plán materiálů, rozpočet kreditů | plánováno |
+| 3. Marketing | `napsat-inzerat`, `marketingove-materialy`, `pudorys` | hotovo |
+| 4. Zveřejnit | `inzerce`: hotový balíček pro portál nebo exportní software, přehled zakázek | nové |
+| 5. Prodat | `asistentka` (pošta, prohlídky, zpětná vazba, zájemci), `analyzovat-investici-do-nemovitosti` | hotovo, rozšíření nová |
+| 6. Uzavřít | `hlidat-terminy`: rezervace, kupní smlouva, úschova, vklad, předání | plánováno |
+| 7. Péče po prodeji | `pece-o-klienty`: příspěvek „prodáno“, recenze, ozvat se po roce, narozeniny | nové |
+| Průběžně | `obsah-na-site`: novinky z trhu jako příspěvky | po pilotu |
+
+Co plugin neumí nebo co nefunguje, nabídne předat týmu jako přání nebo chybu (jen s vaším
+souhlasem a bez údajů klientů).
 
 ## Jak to drží pohromadě
 
@@ -65,11 +85,21 @@ Chrome v systému nebo WeasyPrint. Skripty běží i v cloudovém kontejneru apl
 
 ## Další vlny
 
-1. `hlidat-terminy` (termíny obchodu z českých smluv), pak převzetí zakázky.
-2. Seznam a WhatsApp pro asistentku; rozhodnutí, kde poběží přehled zakázek (CRM).
+1. Schránka přání a chyb (`send_feedback` v konektoru VisuGenie) jako součást první verze.
+2. `hlidat-terminy` (termíny obchodu z českých smluv), pak `prevzit-zakazku`.
+3. `inzerce`, rozšíření asistentky (ranní přehled, párování zájemců, týdenní zpráva vlastníkovi),
+   `pece-o-klienty`.
+4. Seznam a WhatsApp pro asistentku. Přehled zakázek (CRM) zůstává v první verzi artefaktem
+   v Claude; ve druhé verzi se přesune do VisuGenie.
 
 Marketingové materiály potřebují připojený konektor VisuGenie a předplatné VisuGenie;
 dovednost makléře připojením provede. Letáky a exposé přijdou později. Plán a pořadí práce: [ROADMAP.md](ROADMAP.md).
+
+## Pro vývojáře
+
+Jak na pluginu pracovat, větve a pull requesty: [CONTRIBUTING.md](CONTRIBUTING.md). Změny struktury
+jdou přes větev `feature/<téma>` a pull request do `main`. Cíle, hierarchie dovedností, plán,
+specifikace a log rozhodnutí: [ROADMAP.md](ROADMAP.md).
 
 ## Zdroje a licence
 

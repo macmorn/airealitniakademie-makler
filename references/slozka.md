@@ -12,6 +12,7 @@ Všechny nemovitosti makléře leží v jedné složce **`Nemovitosti/`** (praco
 Nemovitosti/
 ├── nemovitosti.json           # rejstřík: zdroj pravdy o tom, jaké nemovitosti existují
 ├── makler.md                  # profil makléře
+├── zpetna-vazba.md            # přání a chyby pro tým, když konektor nemá send_feedback
 ├── asistentka.md              # nastavení asistentky
 ├── .asistentka/               # pracovní soubory asistentky
 ├── Novák – Vinohradská 12/

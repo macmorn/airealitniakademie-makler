@@ -5,8 +5,8 @@ changes a skill updates this file in the same PR. It is a working document for t
 the plugin, not for realtors: **delete it before the plugin is published** (realtor-facing text lives
 in `README.md`, `NAVOD.md` and `GUIDE.md`). The same goes for `docs/research/`.
 
-Last updated 18. 12. 2026. State described: `main` after PR #8 (version 0.6.0) plus the
-`marketingove-materialy` PR (0.7.0). Written in English;
+Last updated 19. 12. 2026. State described: `main` after PR #10 (version 0.7.2). How to work on
+the repository (branches, pull requests, tests): [CONTRIBUTING.md](CONTRIBUTING.md). Written in English;
 skill texts stay Czech.
 
 Contents: [1 Goal and focus](#1-goal-and-focus) · [2 Principles](#2-principles) ·
@@ -72,14 +72,14 @@ These are already written into the shared files; this is the short version.
 
 ## 3. Structure
 
-### 3.1 The plugin repository (main, 0.6.0; + marketing PR 0.7.0)
+### 3.1 The plugin repository (main, 0.7.2)
 
 ```
 airealitniakademie-makler/
 ├── .claude-plugin/
-│   ├── plugin.json                      # airealitniakademie-makler, 0.6.0
+│   ├── plugin.json                      # airealitniakademie-makler, 0.7.2
 │   └── marketplace.json                 # marketplace "airealitniakademie"
-├── README.md · NAVOD.md (cs) · GUIDE.md (en)
+├── README.md · NAVOD.md (cs) · GUIDE.md (en) · CONTRIBUTING.md (builders)
 ├── ROADMAP.md                           # this file; deleted before publishing
 ├── docs/research/                       # research report + notes; deleted before publishing
 ├── references/                          # shared by every skill
@@ -637,7 +637,9 @@ the roadmap without anyone copying chats by hand.
   sending and shows the summary first.
 - **Works everywhere** the connector works (Claude app, Claude Code, Cowork, ChatGPT). Without the
   connector the skill tells the realtor where to write instead (support e-mail, to be set).
-- **Status:** spec only; to build on VisuGenie `feature/mcp-connector` and in `pravidla.md`.
+- **Status:** the skill rule is in `references/pravidla.md` ("Přání a chyby pro tým", 19. 12.); until
+  the tool exists, reports are kept in `<kořen>/zpetna-vazba.md`. The tool and the inbox are still to
+  build on VisuGenie `feature/mcp-connector`.
 
 ## 6. Definition of done for a skill
 
@@ -738,6 +740,7 @@ phone app has; none says uploaded skills or plugins show up on the phone — tes
 | 18. 12. 2026 | **Video v1 = VisuGenie only** (walkthrough tools, 16:9 and 9:16); no FFmpeg; complex video later via a code environment and an external video skill, HeyGen next iteration |
 | 18. 12. 2026 | **Agency software APIs excluded for now** (Realman, Poski, Realitní Správce) |
 | 18. 12. 2026 | **Feedback inbox is v1 core:** `send_feedback` connector tool, Django admin inbox, offered by every skill after a yes, no client data ([5.12](#512-feedback-inbox--wishes-missing-features-and-issues-v1-core)) |
+| 19. 12. 2026 | **Branches:** structural changes go through `feature/<topic>` branches and pull requests into `main`; `main` is what realtors install ([CONTRIBUTING.md](CONTRIBUTING.md)) |
 | 18. 12. 2026 | **CRM:** artifact in v1, VisuGenie CRM and Sreality export designed for v2 ([7.1](#71-crm-backend-v1-decided-v2-to-design)) |
 
 ---
